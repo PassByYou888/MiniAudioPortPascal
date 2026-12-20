@@ -1,0 +1,63 @@
+# ===========================================================================
+# MiniAudioPortPascal demo build script (pascal make / pmmake)
+#
+#   pmmake demos\pmmake.pms
+#   pmmake demos\pmmake.pms --build --mode=Release
+#
+# Discovers every Lazarus demo (.lpr) under lazarus\ and every Delphi demo
+# (.dpr) under delphi\, regenerates all .lpi / .dproj project files beside
+# them, and can build the projects.  Paths in this script are relative to this
+# script's folder; pmmake rewrites them relative to each generated project so
+# the repository stays relocatable.
+#
+# The library lives in ..\src relative to this script.  Lazarus .lpi files
+# embed it as a relative search path.  Delphi .dproj files intentionally stay
+# free of unit search paths (emitpaths = off): build them with the Delphi
+# global library path, or set DCC_UnitSearchPath to src\ plus the shared demo
+# helper folder(s) before building.
+# ===========================================================================
+
+defaults begin
+  kind        = auto;
+  optimize    = 2;
+  debuginfo   = on;
+  modes       = Debug, Release;
+  defaultmode = Release;
+
+  # Library and shared demo helper units, relative to this script folder.
+  unitpath    = '..\src',
+                'lazarus\MiniAudio_Demo\Common',
+                'lazarus\MiniAudio_Demo',
+                'lazarus\MP3_Demo',
+                'lazarus\aac_demo',
+                'lazarus\flac_demo',
+                'lazarus\Opus_demo',
+                'delphi\MP3_Demo';
+  # Keep Delphi projects free of search paths: the author builds with global
+  # library paths / DCC_UnitSearchPath, so .dproj carries standard settings.
+  emitpaths   = off;
+  scan        = off;
+  platforms   = win64;
+end
+
+# Lazarus / FPC demos: suite\project\*.lpr -> .lpi, built with lazbuild.
+discover 'lazarus' begin
+  depth    = 3;
+  kinds    = lpi;
+  missing  = generate;
+  existing = replace;
+  kind     = auto;
+  output   = 'bin\lazarus';
+  intdir   = '..\..\..\build\lazarus\${project}';
+end
+
+# Delphi / VCL demos: suite\project\*.dpr -> .dproj, built with msbuild.
+discover 'delphi' begin
+  depth    = 3;
+  kinds    = dproj;
+  missing  = generate;
+  existing = replace;
+  kind     = auto;
+  output   = 'bin\delphi';
+  intdir   = '..\..\..\build\delphi\${project}';
+end
