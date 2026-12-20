@@ -1,4 +1,4 @@
-# MiniAudioPortPascal — LLM & automation index
+﻿# MiniAudioPortPascal — LLM & automation index
 
 > Repository: https://github.com/PassByYou888/MiniAudioPortPascal
 > Language: Pascal (Delphi 13 / FPC 3.2.2 + Lazarus 4.8), Windows x64 compile-verified
@@ -23,7 +23,7 @@ MiniAudioPortPascal 是将广受欢迎的 C 语言音频库 miniaudio（上游 G
 - Demos: 31 projects = 20 LPI (Lazarus/FPC) + 11 DPROJ (Delphi/VCL)
   - Delphi: MiniAudio_Demo 5, MP3_Demo 6
   - Lazarus: MiniAudio_Demo 5, MP3_Demo 6, aac_demo 4, flac_demo 4, Opus_demo 1
-- Screenshots: 31 PNGs under demos/screenshots/{delphi,lazarus}/<group>/; all 31 are embedded at the end of the root README.md / README_en.md
+- Screenshots: 31 JPGs (quality 50) under demos/screenshots/{delphi,lazarus}/<group>/; all 31 are embedded at the end of the root README.md / README_en.md with a per-image caption
 - Upstream miniaudio: https://github.com/mackron/miniaudio (about 7.8k stars, 671 forks by late 2026); single-header C library about 83,000 lines in 0.11.26, about 1,187 MA_API entry points
 - Core MiniAudio port size: 35 MA.MiniAudio.*.pas units, about 22,675 lines of pure Pascal; six backends (WASAPI, WinMM, ALSA, CoreAudio, AAudio, Null)
 - Build script: demos/pmmake.pms (generates/regenerates projects; optional --build --mode=Release)
@@ -112,13 +112,13 @@ pmmake demos\pmmake.pms --build --mode=Release
 - src/ — library source and includes (MA.* namespace)
 - demos/pmmake.pms — Pascal Make script for 31 projects
 - demos/README.md / demos/README_en.md — demo list, build notes, verification record, and links to the screenshot gallery at the end of the root READMEs
-- demos/screenshots/delphi/MiniAudio_Demo/ — 5 PNGs
-- demos/screenshots/delphi/MP3_Demo/ — 6 PNGs
-- demos/screenshots/lazarus/MiniAudio_Demo/ — 5 PNGs
-- demos/screenshots/lazarus/MP3_Demo/ — 6 PNGs
-- demos/screenshots/lazarus/aac_demo/ — 4 PNGs
-- demos/screenshots/lazarus/flac_demo/ — 4 PNGs
-- demos/screenshots/lazarus/Opus_demo/ — 1 PNG
+- demos/screenshots/delphi/MiniAudio_Demo/ — 5 JPGs
+- demos/screenshots/delphi/MP3_Demo/ — 6 JPGs
+- demos/screenshots/lazarus/MiniAudio_Demo/ — 5 JPGs
+- demos/screenshots/lazarus/MP3_Demo/ — 6 JPGs
+- demos/screenshots/lazarus/aac_demo/ — 4 JPGs
+- demos/screenshots/lazarus/flac_demo/ — 4 JPGs
+- demos/screenshots/lazarus/Opus_demo/ — 1 JPG
 - demos/delphi/MiniAudio_Demo/ — 5 Delphi VCL demo projects
 - demos/delphi/MP3_Demo/ — 6 Delphi VCL demo projects
 - demos/lazarus/MiniAudio_Demo/ — 5 Lazarus LCL demo projects
@@ -126,6 +126,9 @@ pmmake demos\pmmake.pms --build --mode=Release
 - demos/lazarus/aac_demo/ — 4 Lazarus LCL demo projects
 - demos/lazarus/flac_demo/ — 4 Lazarus LCL demo projects
 - demos/lazarus/Opus_demo/ — 1 Lazarus LCL demo project
+- source-data/README.md / source-data/README_en.md — notes on the original CodeBuilder and PascalUnitRewriter inputs
+- source-data/codebuilder/MiniAudioPortPascal.code_cfg — CodeBuilder export config (23 rules: src closure + demos/assets)
+- source-data/pascal-unit-rewriter/ — job.json (193 Z.* -> MA.* rules), MiniAudioPortPascal.OX2 (workspace model) and MiniAudioPortPascal_Model.OX2 (PRP execution model: 3 streams, 193 Unit rules)
 - docs/README.md / docs/README_en.md — documentation index
 - docs/miniaudio.md — MiniAudio port overview: API, unit list, build matrix, tests, limits
 - docs/miniaudio-coverage.md — feature coverage and uncovered items
@@ -137,8 +140,8 @@ pmmake demos\pmmake.pms --build --mode=Release
 - Demo list and build guide: demos/README.md (Chinese) / demos/README_en.md (English)
 - Full 31-image gallery (Chinese): end of README.md, section "全部 Demo 界面截图" / anchor #全部-demo-界面截图
 - Full 31-image gallery (English): end of README_en.md, section "All demo screenshots" / anchor #all-demo-screenshots
-- The gallery is grouped by framework (Delphi / Lazarus) and library (MiniAudio, MP3, AAC, FLAC, Opus) and placed at the end of the root READMEs so it does not interrupt reading.
-- Screenshot source: existing UI screenshots from the original Delphi and Lazarus demo sets. UI titles/log text still show original Z.* wording; code references use MA.*.
+- The gallery is grouped by framework (Delphi / Lazarus) and library (MiniAudio, MP3, AAC, FLAC, Opus) and placed at the end of the root READMEs; every image is directly embedded (no link out) with one caption line above it explaining what the demo/tool does.
+- Screenshot source: existing UI screenshots from the original Delphi and Lazarus demo sets, converted from PNG to JPG at quality 50 using a converter compiled from the X:\Render MemoryRaster raster library; original PNGs were deleted. UI titles/log text still show original Z.* wording; code references use MA.*.
 - Demo audio assets are retained under demos/**/Binary; build/run outputs (.exe, .log, .dcu, .ppu, etc.) are not committed.
 
 ## Verification record / 验证记录
@@ -152,7 +155,8 @@ Date: 2026-12-20, Windows x64 (AIBASE1).
 5. PascalRewriteModelCli generated 193 Z.* -> MA.* rules; PRP renamed library units/includes and updated unit/uses/{$I} in demos; PRP log ended with "done.".
 6. pmmake regenerated the 31 projects; post-rename compile passed 31/31 (FPC 3.2.2 / Lazarus 4.8; Delphi 13 / Studio 37.0 Win64).
 7. Compile tests only; demo runtime tests were not run in this round.
-8. Full 31-screenshot collection copied into demos/screenshots/ and embedded at the end of README.md / README_en.md (root gallery; demos/README*.md link to it); README.md, README_en.md, demos/README*.md, docs/README*.md and llms.txt added; .gitignore adjusted so screenshots are tracked.
+8. Full 31-screenshot collection copied into demos/screenshots/, converted to JPG quality 50 with a converter compiled from X:\Render MemoryRaster, original PNGs deleted, and all 31 directly embedded at the end of README.md / README_en.md with a per-image caption; README.md, README_en.md, demos/README*.md, docs/README*.md and llms.txt added; .gitignore adjusted so screenshots are tracked.
+9. Original inputs published under source-data/: CodeBuilder export config (MiniAudioPortPascal.code_cfg) and PascalUnitRewriter job.json + workspace / PRP model OX2 files.
 
 ## Limits and caveats / 边界与注意事项
 
