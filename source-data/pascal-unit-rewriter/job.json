@@ -1,0 +1,784 @@
+{
+  "schema": "pascal-unit-rewrite/v1",
+  "name": "MiniAudioPortPascal",
+  "description": "Rename Z.* namespace to MA.* across MiniAudioPortPascal",
+  "source_dir": "R:\\MiniAudioPortPascal",
+  "workspace_output": "C:\\Temp\\miniaudio_ma2\\rewrite\\MiniAudioPortPascal.OX2",
+  "model_output": "C:\\Temp\\miniaudio_ma2\\rewrite\\MiniAudioPortPascal_Model.OX2",
+  "units": [
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.AAC.BitIO.pas",
+      "new_name": "MA.AAC.BitIO.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.AAC.Decoder.pas",
+      "new_name": "MA.AAC.Decoder.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.AAC.Encoder.pas",
+      "new_name": "MA.AAC.Encoder.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.AAC.Filterbank.pas",
+      "new_name": "MA.AAC.Filterbank.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.AAC.Huffman.pas",
+      "new_name": "MA.AAC.Huffman.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.AAC.M4A.pas",
+      "new_name": "MA.AAC.M4A.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.AAC.pas",
+      "new_name": "MA.AAC.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.AAC.Tables.inc",
+      "new_name": "MA.AAC.Tables.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.AAC.Tables.pas",
+      "new_name": "MA.AAC.Tables.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.AAC.Types.pas",
+      "new_name": "MA.AAC.Types.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.AES.pas",
+      "new_name": "MA.AES.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.BulletMovementEngine.pas",
+      "new_name": "MA.BulletMovementEngine.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cadencer.pas",
+      "new_name": "MA.Cadencer.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_BaseDefine.inc",
+      "new_name": "MA.Cipher.imp_BaseDefine.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_Misc.inc",
+      "new_name": "MA.Cipher.imp_Misc.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_QuantumCryptography.inc",
+      "new_name": "MA.Cipher.imp_QuantumCryptography.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TBlowfish.inc",
+      "new_name": "MA.Cipher.imp_TBlowfish.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TCipher_Tool.inc",
+      "new_name": "MA.Cipher.imp_TCipher_Tool.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TCipher.inc",
+      "new_name": "MA.Cipher.imp_TCipher.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TDES.inc",
+      "new_name": "MA.Cipher.imp_TDES.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_test.inc",
+      "new_name": "MA.Cipher.imp_test.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_THashMD5.inc",
+      "new_name": "MA.Cipher.imp_THashMD5.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TLBC.inc",
+      "new_name": "MA.Cipher.imp_TLBC.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TMars.inc",
+      "new_name": "MA.Cipher.imp_TMars.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TParallelCipher.inc",
+      "new_name": "MA.Cipher.imp_TParallelCipher.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TRC6.inc",
+      "new_name": "MA.Cipher.imp_TRC6.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TRijndael.inc",
+      "new_name": "MA.Cipher.imp_TRijndael.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TSerpent.inc",
+      "new_name": "MA.Cipher.imp_TSerpent.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TSHA1.inc",
+      "new_name": "MA.Cipher.imp_TSHA1.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TSHA256.inc",
+      "new_name": "MA.Cipher.imp_TSHA256.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TSHA3.inc",
+      "new_name": "MA.Cipher.imp_TSHA3.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TSHA512.inc",
+      "new_name": "MA.Cipher.imp_TSHA512.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_TTwofish.inc",
+      "new_name": "MA.Cipher.imp_TTwofish.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.imp_XXTEA.inc",
+      "new_name": "MA.Cipher.imp_XXTEA.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.intf_TRijndael_Tables.inc",
+      "new_name": "MA.Cipher.intf_TRijndael_Tables.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Cipher.pas",
+      "new_name": "MA.Cipher.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Compress.pas",
+      "new_name": "MA.Compress.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.API.inc",
+      "new_name": "MA.Core.API.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.Atomic.inc",
+      "new_name": "MA.Core.Atomic.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.AtomVar.inc",
+      "new_name": "MA.Core.AtomVar.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.BigList.inc",
+      "new_name": "MA.Core.BigList.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.Compatible.inc",
+      "new_name": "MA.Core.Compatible.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.ComputeThread.inc",
+      "new_name": "MA.Core.ComputeThread.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.CPS.inc",
+      "new_name": "MA.Core.CPS.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.Critical.inc",
+      "new_name": "MA.Core.Critical.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.DelphiParallelFor.inc",
+      "new_name": "MA.Core.DelphiParallelFor.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.Endian.inc",
+      "new_name": "MA.Core.Endian.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.FPCParallelFor.inc",
+      "new_name": "MA.Core.FPCParallelFor.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.Hash_Pair.inc",
+      "new_name": "MA.Core.Hash_Pair.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.Hash_Tool.inc",
+      "new_name": "MA.Core.Hash_Tool.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.Intermediate.inc",
+      "new_name": "MA.Core.Intermediate.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.MT19937.inc",
+      "new_name": "MA.Core.MT19937.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.OrderData.inc",
+      "new_name": "MA.Core.OrderData.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.pas",
+      "new_name": "MA.Core.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.SoftSynchronize.inc",
+      "new_name": "MA.Core.SoftSynchronize.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.ThreadPost.inc",
+      "new_name": "MA.Core.ThreadPost.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Core.Timer.inc",
+      "new_name": "MA.Core.Timer.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Define.inc",
+      "new_name": "MA.Define.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Delphi.JsonDataObjects.pas",
+      "new_name": "MA.Delphi.JsonDataObjects.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.DFE.pas",
+      "new_name": "MA.DFE.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Diagnostics.pas",
+      "new_name": "MA.Diagnostics.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Expression.pas",
+      "new_name": "MA.Expression.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Expression.Sequence.pas",
+      "new_name": "MA.Expression.Sequence.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.FLAC.BitIO.pas",
+      "new_name": "MA.FLAC.BitIO.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.FLAC.CRC.pas",
+      "new_name": "MA.FLAC.CRC.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.FLAC.Decoder.pas",
+      "new_name": "MA.FLAC.Decoder.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.FLAC.Encoder.pas",
+      "new_name": "MA.FLAC.Encoder.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.FLAC.MD5.pas",
+      "new_name": "MA.FLAC.MD5.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.FLAC.Metadata.pas",
+      "new_name": "MA.FLAC.Metadata.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.FLAC.pas",
+      "new_name": "MA.FLAC.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.FLAC.Types.pas",
+      "new_name": "MA.FLAC.Types.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.FPC.GenericList.pas",
+      "new_name": "MA.FPC.GenericList.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.FragmentBuffer.pas",
+      "new_name": "MA.FragmentBuffer.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Geometry.Low.pas",
+      "new_name": "MA.Geometry.Low.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Geometry.RectPacking.inc",
+      "new_name": "MA.Geometry.RectPacking.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Geometry.Rotation.pas",
+      "new_name": "MA.Geometry.Rotation.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Geometry.Split.Body.inc",
+      "new_name": "MA.Geometry.Split.Body.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Geometry.Split.Header.inc",
+      "new_name": "MA.Geometry.Split.Header.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Geometry.Split.Test.inc",
+      "new_name": "MA.Geometry.Split.Test.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Geometry2D.pas",
+      "new_name": "MA.Geometry2D.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Geometry3D.pas",
+      "new_name": "MA.Geometry3D.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.HashHours.Templet.pas",
+      "new_name": "MA.HashHours.Templet.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.HashList.Templet.pas",
+      "new_name": "MA.HashList.Templet.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.HashMinutes.Templet.pas",
+      "new_name": "MA.HashMinutes.Templet.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Instance.Tool.pas",
+      "new_name": "MA.Instance.Tool.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Int128.pas",
+      "new_name": "MA.Int128.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.IOThread.pas",
+      "new_name": "MA.IOThread.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Json_delphi.inc",
+      "new_name": "MA.Json_delphi.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Json_fpc.inc",
+      "new_name": "MA.Json_fpc.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Json.pas",
+      "new_name": "MA.Json.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Line2D.Templet.pas",
+      "new_name": "MA.Line2D.Templet.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.LinearAction.pas",
+      "new_name": "MA.LinearAction.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.ListEngine.pas",
+      "new_name": "MA.ListEngine.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.LZ4_Pas.pas",
+      "new_name": "MA.LZ4_Pas.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.LZ4_Pas.Test.pas",
+      "new_name": "MA.LZ4_Pas.Test.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Matched.Templet.pas",
+      "new_name": "MA.Matched.Templet.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MD5.pas",
+      "new_name": "MA.MD5.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MediaCenter.pas",
+      "new_name": "MA.MediaCenter.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MemoryStream.pas",
+      "new_name": "MA.MemoryStream.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.AAC.pas",
+      "new_name": "MA.MiniAudio.AAC.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Backend.AAudio.pas",
+      "new_name": "MA.MiniAudio.Backend.AAudio.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Backend.ALSA.pas",
+      "new_name": "MA.MiniAudio.Backend.ALSA.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Backend.CoreAudio.pas",
+      "new_name": "MA.MiniAudio.Backend.CoreAudio.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Backend.Null.pas",
+      "new_name": "MA.MiniAudio.Backend.Null.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Backend.WASAPI.pas",
+      "new_name": "MA.MiniAudio.Backend.WASAPI.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Backend.WinMM.pas",
+      "new_name": "MA.MiniAudio.Backend.WinMM.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.ChannelConverter.pas",
+      "new_name": "MA.MiniAudio.ChannelConverter.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Convert.pas",
+      "new_name": "MA.MiniAudio.Convert.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.DataSource.pas",
+      "new_name": "MA.MiniAudio.DataSource.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Decoder.pas",
+      "new_name": "MA.MiniAudio.Decoder.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Device.pas",
+      "new_name": "MA.MiniAudio.Device.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.DeviceIntf.pas",
+      "new_name": "MA.MiniAudio.DeviceIntf.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Encoder.pas",
+      "new_name": "MA.MiniAudio.Encoder.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Engine.pas",
+      "new_name": "MA.MiniAudio.Engine.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Filters.pas",
+      "new_name": "MA.MiniAudio.Filters.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Flac.pas",
+      "new_name": "MA.MiniAudio.Flac.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Gain.pas",
+      "new_name": "MA.MiniAudio.Gain.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Generation.pas",
+      "new_name": "MA.MiniAudio.Generation.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Jobs.pas",
+      "new_name": "MA.MiniAudio.Jobs.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Mp3.pas",
+      "new_name": "MA.MiniAudio.Mp3.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Mp3.Tables.inc",
+      "new_name": "MA.MiniAudio.Mp3.Tables.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.NodeGraph.pas",
+      "new_name": "MA.MiniAudio.NodeGraph.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Opus.pas",
+      "new_name": "MA.MiniAudio.Opus.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.PagedBuffer.pas",
+      "new_name": "MA.MiniAudio.PagedBuffer.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.pas",
+      "new_name": "MA.MiniAudio.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Pcm.pas",
+      "new_name": "MA.MiniAudio.Pcm.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.PcmSource.pas",
+      "new_name": "MA.MiniAudio.PcmSource.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Resampler.pas",
+      "new_name": "MA.MiniAudio.Resampler.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.ResourceManager.pas",
+      "new_name": "MA.MiniAudio.ResourceManager.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.RingBuffer.pas",
+      "new_name": "MA.MiniAudio.RingBuffer.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Spatializer.pas",
+      "new_name": "MA.MiniAudio.Spatializer.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Types.pas",
+      "new_name": "MA.MiniAudio.Types.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Utils.pas",
+      "new_name": "MA.MiniAudio.Utils.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Vfs.pas",
+      "new_name": "MA.MiniAudio.Vfs.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MiniAudio.Wav.pas",
+      "new_name": "MA.MiniAudio.Wav.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MovementEngine.pas",
+      "new_name": "MA.MovementEngine.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MP3.BitWriter.pas",
+      "new_name": "MA.MP3.BitWriter.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MP3.Decoder.pas",
+      "new_name": "MA.MP3.Decoder.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MP3.Encoder.pas",
+      "new_name": "MA.MP3.Encoder.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MP3.Filterbank.pas",
+      "new_name": "MA.MP3.Filterbank.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MP3.Filterbank.Tables.inc",
+      "new_name": "MA.MP3.Filterbank.Tables.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MP3.Huffman.pas",
+      "new_name": "MA.MP3.Huffman.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MP3.pas",
+      "new_name": "MA.MP3.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MP3.Simd.Obj.inc",
+      "new_name": "MA.MP3.Simd.Obj.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MP3.Simd.pas",
+      "new_name": "MA.MP3.Simd.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MP3.Tables.inc",
+      "new_name": "MA.MP3.Tables.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MP3.Tables.pas",
+      "new_name": "MA.MP3.Tables.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.MP3.Types.pas",
+      "new_name": "MA.MP3.Types.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Notify.pas",
+      "new_name": "MA.Notify.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Number.pas",
+      "new_name": "MA.Number.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.OpCode.pas",
+      "new_name": "MA.OpCode.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opti_Distance_D.pas",
+      "new_name": "MA.Opti_Distance_D.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opti_Distance_S.pas",
+      "new_name": "MA.Opti_Distance_S.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.BandData.inc",
+      "new_name": "MA.Opus.BandData.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.Bands.pas",
+      "new_name": "MA.Opus.Bands.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.BandsData.inc",
+      "new_name": "MA.Opus.BandsData.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.CeltDecoder.pas",
+      "new_name": "MA.Opus.CeltDecoder.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.CeltEncoder.pas",
+      "new_name": "MA.Opus.CeltEncoder.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.Cwrs.pas",
+      "new_name": "MA.Opus.Cwrs.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.CwrsData.inc",
+      "new_name": "MA.Opus.CwrsData.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.EntCode.pas",
+      "new_name": "MA.Opus.EntCode.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.FFT.pas",
+      "new_name": "MA.Opus.FFT.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.Mdct.pas",
+      "new_name": "MA.Opus.Mdct.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.ModeData.inc",
+      "new_name": "MA.Opus.ModeData.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.Ogg.pas",
+      "new_name": "MA.Opus.Ogg.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.pas",
+      "new_name": "MA.Opus.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.QuantBands.pas",
+      "new_name": "MA.Opus.QuantBands.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.QuantData.inc",
+      "new_name": "MA.Opus.QuantData.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.Rate.pas",
+      "new_name": "MA.Opus.Rate.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.RateData.inc",
+      "new_name": "MA.Opus.RateData.inc"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.Tables.pas",
+      "new_name": "MA.Opus.Tables.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.Types.pas",
+      "new_name": "MA.Opus.Types.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Opus.VQ.pas",
+      "new_name": "MA.Opus.VQ.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Parsing.pas",
+      "new_name": "MA.Parsing.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.PascalStrings.pas",
+      "new_name": "MA.PascalStrings.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.ShellRunner.pas",
+      "new_name": "MA.ShellRunner.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Snappy_Pas.pas",
+      "new_name": "MA.Snappy_Pas.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Snappy_Pas.Test.pas",
+      "new_name": "MA.Snappy_Pas.Test.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Sound.MiniAudio.pas",
+      "new_name": "MA.Sound.MiniAudio.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Sound.pas",
+      "new_name": "MA.Sound.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Status.Exception_Helper.pas",
+      "new_name": "MA.Status.Exception_Helper.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.Status.pas",
+      "new_name": "MA.Status.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.TextDataEngine.pas",
+      "new_name": "MA.TextDataEngine.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.UnicodeMixedLib.pas",
+      "new_name": "MA.UnicodeMixedLib.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.UPascalStrings.pas",
+      "new_name": "MA.UPascalStrings.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.UReplace.pas",
+      "new_name": "MA.UReplace.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.ZDB.HashField_LIB.pas",
+      "new_name": "MA.ZDB.HashField_LIB.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.ZDB.HashItem_LIB.pas",
+      "new_name": "MA.ZDB.HashItem_LIB.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.ZDB.ItemStream_LIB.pas",
+      "new_name": "MA.ZDB.ItemStream_LIB.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.ZDB.ObjectData_LIB.pas",
+      "new_name": "MA.ZDB.ObjectData_LIB.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.ZDB.pas",
+      "new_name": "MA.ZDB.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.ZDB2.FileEncoder.pas",
+      "new_name": "MA.ZDB2.FileEncoder.pas"
+    },
+    {
+      "source": "R:\\MiniAudioPortPascal\\src\\Z.ZDB2.pas",
+      "new_name": "MA.ZDB2.pas"
+    }
+  ],
+  "symbols": [],
+  "custom": []
+}
