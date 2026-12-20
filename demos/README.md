@@ -4,7 +4,7 @@
 
 本目录包含 31 个界面 demo：Delphi/VCL 11 个（5 个 MiniAudio + 6 个 MP3），Lazarus/LCL 20 个（5 个 MiniAudio + 6 个 MP3 + 4 个 AAC + 4 个 FLAC + 1 个 Opus）。源码来自母体的 Delphi demo 集和 Lazarus demo 集，已统一引用 `MA.*` 单元，并由本目录的 `pmmake.pms` 生成 / 维护全部 `.lpi` / `.dproj`。
 
-`demos/screenshots/` 收录了 31 张对应 demo 的界面截图（Delphi 截图来自原 Delphi demo 集，Lazarus 截图来自原 Lazarus demo 集），下文按分组直接展示。截图中的界面标题和日志文字保留了原 demo 的 `Z.*` 字样，这与仓库当前使用的 `MA.*` 单元命名空间是同一套功能的迁移前后对应关系。
+`demos/screenshots/` 收录了 31 张对应 demo 的界面截图（Delphi 截图来自原 Delphi demo 集，Lazarus 截图来自原 Lazarus demo 集）。为了让首页阅读更连贯，**31 张截图已全部集中展示在仓库首页 README 末尾**：[../README.md#全部-demo-界面截图](../README.md#全部-demo-界面截图)。截图中的界面标题和日志文字保留了原 demo 的 `Z.*` 字样，这与仓库当前使用的 `MA.*` 单元命名空间是同一套功能的迁移前后对应关系。
 
 ## Demo 列表
 
@@ -27,67 +27,12 @@
 
 ## 界面截图
 
-### Delphi · MiniAudio_Demo（5 个）
+31 张真实 demo 界面截图已全部展示在仓库首页 README 末尾，按 Delphi / Lazarus 与功能分组排列：
 
-| `_950_MiniAudioDemoCenter` | `_951_MiniAudioHello` |
-| --- | --- |
-| ![Delphi _950_MiniAudioDemoCenter](screenshots/delphi/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.png) | ![Delphi _951_MiniAudioHello](screenshots/delphi/MiniAudio_Demo/_951_MiniAudioHello_screen.png) |
-| **`_952_MiniAudioPlayer`** | **`_953_MiniAudioSynth`** |
-| ![Delphi _952_MiniAudioPlayer](screenshots/delphi/MiniAudio_Demo/_952_MiniAudioPlayer_screen.png) | ![Delphi _953_MiniAudioSynth](screenshots/delphi/MiniAudio_Demo/_953_MiniAudioSynth_screen.png) |
-| **`_954_MiniAudioSpatial`** | |
-| ![Delphi _954_MiniAudioSpatial](screenshots/delphi/MiniAudio_Demo/_954_MiniAudioSpatial_screen.png) | |
+- 中文首页：[../README.md — 全部 Demo 界面截图](../README.md#全部-demo-界面截图)
+- English README: [../README_en.md — All demo screenshots](../README_en.md#all-demo-screenshots)
 
-### Delphi · MP3_Demo（6 个）
-
-| `_990_MP3_HelloWorld` | `_991_MP3_Encode` |
-| --- | --- |
-| ![Delphi _990_MP3_HelloWorld](screenshots/delphi/MP3_Demo/_990_MP3_HelloWorld_screen.png) | ![Delphi _991_MP3_Encode](screenshots/delphi/MP3_Demo/_991_MP3_Encode_screen.png) |
-| **`_992_MP3_Decode`** | **`_993_MP3_Batch`** |
-| ![Delphi _992_MP3_Decode](screenshots/delphi/MP3_Demo/_992_MP3_Decode_screen.png) | ![Delphi _993_MP3_Batch](screenshots/delphi/MP3_Demo/_993_MP3_Batch_screen.png) |
-| **`_994_MP3_SimdLab`** | **`_995_MP3_BitrateCurve`** |
-| ![Delphi _994_MP3_SimdLab](screenshots/delphi/MP3_Demo/_994_MP3_SimdLab_screen.png) | ![Delphi _995_MP3_BitrateCurve](screenshots/delphi/MP3_Demo/_995_MP3_BitrateCurve_screen.png) |
-
-### Lazarus · MiniAudio_Demo（5 个）
-
-| `_950_MiniAudioDemoCenter` | `_951_MiniAudioHello` |
-| --- | --- |
-| ![Lazarus _950_MiniAudioDemoCenter](screenshots/lazarus/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.png) | ![Lazarus _951_MiniAudioHello](screenshots/lazarus/MiniAudio_Demo/_951_MiniAudioHello_screen.png) |
-| **`_952_MiniAudioPlayer`** | **`_953_MiniAudioSynth`** |
-| ![Lazarus _952_MiniAudioPlayer](screenshots/lazarus/MiniAudio_Demo/_952_MiniAudioPlayer_screen.png) | ![Lazarus _953_MiniAudioSynth](screenshots/lazarus/MiniAudio_Demo/_953_MiniAudioSynth_screen.png) |
-| **`_954_MiniAudioSpatial`** | |
-| ![Lazarus _954_MiniAudioSpatial](screenshots/lazarus/MiniAudio_Demo/_954_MiniAudioSpatial_screen.png) | |
-
-### Lazarus · MP3_Demo（6 个）
-
-| `_990_MP3_HelloWorld` | `_991_MP3_Encode` |
-| --- | --- |
-| ![Lazarus _990_MP3_HelloWorld](screenshots/lazarus/MP3_Demo/_990_MP3_HelloWorld_screen.png) | ![Lazarus _991_MP3_Encode](screenshots/lazarus/MP3_Demo/_991_MP3_Encode_screen.png) |
-| **`_992_MP3_Decode`** | **`_993_MP3_Batch`** |
-| ![Lazarus _992_MP3_Decode](screenshots/lazarus/MP3_Demo/_992_MP3_Decode_screen.png) | ![Lazarus _993_MP3_Batch](screenshots/lazarus/MP3_Demo/_993_MP3_Batch_screen.png) |
-| **`_994_MP3_SimdLab`** | **`_995_MP3_BitrateCurve`** |
-| ![Lazarus _994_MP3_SimdLab](screenshots/lazarus/MP3_Demo/_994_MP3_SimdLab_screen.png) | ![Lazarus _995_MP3_BitrateCurve](screenshots/lazarus/MP3_Demo/_995_MP3_BitrateCurve_screen.png) |
-
-### Lazarus · aac_demo（4 个）
-
-| `_996_AAC_HelloWorld` | `_997_AAC_Encode` |
-| --- | --- |
-| ![Lazarus _996_AAC_HelloWorld](screenshots/lazarus/aac_demo/_996_AAC_HelloWorld_screen.png) | ![Lazarus _997_AAC_Encode](screenshots/lazarus/aac_demo/_997_AAC_Encode_screen.png) |
-| **`_998_AAC_Decode`** | **`_999_AAC_Probe`** |
-| ![Lazarus _998_AAC_Decode](screenshots/lazarus/aac_demo/_998_AAC_Decode_screen.png) | ![Lazarus _999_AAC_Probe](screenshots/lazarus/aac_demo/_999_AAC_Probe_screen.png) |
-
-### Lazarus · flac_demo（4 个）
-
-| `_990_FLAC_HelloWorld` | `_991_FLAC_Encode` |
-| --- | --- |
-| ![Lazarus _990_FLAC_HelloWorld](screenshots/lazarus/flac_demo/_990_FLAC_HelloWorld_screen.png) | ![Lazarus _991_FLAC_Encode](screenshots/lazarus/flac_demo/_991_FLAC_Encode_screen.png) |
-| **`_992_FLAC_Decode`** | **`_993_FLAC_LevelLab`** |
-| ![Lazarus _992_FLAC_Decode](screenshots/lazarus/flac_demo/_992_FLAC_Decode_screen.png) | ![Lazarus _993_FLAC_LevelLab](screenshots/lazarus/flac_demo/_993_FLAC_LevelLab_screen.png) |
-
-### Lazarus · Opus_demo（1 个）
-
-| `_990_Opus_Studio` |
-| --- |
-| ![Lazarus _990_Opus_Studio](screenshots/lazarus/Opus_demo/_990_Opus_Studio_screen.png) |
+截图对应的源文件位于 `demos/screenshots/`，下表与首页图库中的 demo 一一对应。
 
 ## 用 Pascal Make 生成并构建全部工程
 
