@@ -14,4 +14,4 @@ This folder keeps the original technical notes from the source audio libraries u
 | [`flac.md`](flac.md) | FLAC codec technical notes (`MA.FLAC.*`) |
 | [`opus.md`](opus.md) | Opus codec technical notes (`MA.Opus.*`) |
 
-For demo projects, build steps and the 31 UI screenshots, see [`../demos/README_en.md`](../demos/README_en.md); for the overview, see [`../README_en.md`](../README_en.md); for the LLM-oriented repository index, see [`../llms.txt`](../llms.txt).
+For demo projects and build steps, see [`../demos/README_en.md`](../demos/README_en.md); for the 31 UI screenshots, see the end of the root [`../README_en.md`](../README_en.md#all-demo-screenshots); for the overview, see [`../README_en.md`](../README_en.md); for the LLM-oriented repository index, see [`../llms.txt`](../llms.txt).
