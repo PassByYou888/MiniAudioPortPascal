@@ -1,4 +1,4 @@
-﻿# MiniAudioPortPascal demos
+# MiniAudioPortPascal demos
 
 > Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md) | Repository overview: [../README_en.md](../README_en.md) | Technical notes: [../docs/README_en.md](../docs/README_en.md) | LLM index: [../llms.txt](../llms.txt)
 
@@ -8,15 +8,13 @@ This folder contains 31 GUI demos: 11 Delphi/VCL (5 MiniAudio + 6 MP3) and 20 La
 
 ## Demo list
 
-| Framework | Group | Demos |
-| --- | --- | --- |
-| Delphi / VCL | `MiniAudio_Demo` | `_950_MiniAudioDemoCenter`, `_951_MiniAudioHello`, `_952_MiniAudioPlayer`, `_953_MiniAudioSynth`, `_954_MiniAudioSpatial` |
-| Delphi / VCL | `MP3_Demo` | `_990_MP3_HelloWorld`, `_991_MP3_Encode`, `_992_MP3_Decode`, `_993_MP3_Batch`, `_994_MP3_SimdLab`, `_995_MP3_BitrateCurve` |
-| Lazarus / LCL | `MiniAudio_Demo` | `_950_MiniAudioDemoCenter`, `_951_MiniAudioHello`, `_952_MiniAudioPlayer`, `_953_MiniAudioSynth`, `_954_MiniAudioSpatial` |
-| Lazarus / LCL | `MP3_Demo` | `_990_MP3_HelloWorld`, `_991_MP3_Encode`, `_992_MP3_Decode`, `_993_MP3_Batch`, `_994_MP3_SimdLab`, `_995_MP3_BitrateCurve` |
-| Lazarus / LCL | `aac_demo` | `_996_AAC_HelloWorld`, `_997_AAC_Encode`, `_998_AAC_Decode`, `_999_AAC_Probe` |
-| Lazarus / LCL | `flac_demo` | `_990_FLAC_HelloWorld`, `_991_FLAC_Encode`, `_992_FLAC_Decode`, `_993_FLAC_LevelLab` |
-| Lazarus / LCL | `Opus_demo` | `_990_Opus_Studio` |
+- **Delphi / VCL**: `MiniAudio_Demo`; `_950_MiniAudioDemoCenter`, `_951_MiniAudioHello`, `_952_MiniAudioPlayer`, `_953_MiniAudioSynth`, `_954_MiniAudioSpatial`
+- **Delphi / VCL**: `MP3_Demo`; `_990_MP3_HelloWorld`, `_991_MP3_Encode`, `_992_MP3_Decode`, `_993_MP3_Batch`, `_994_MP3_SimdLab`, `_995_MP3_BitrateCurve`
+- **Lazarus / LCL**: `MiniAudio_Demo`; `_950_MiniAudioDemoCenter`, `_951_MiniAudioHello`, `_952_MiniAudioPlayer`, `_953_MiniAudioSynth`, `_954_MiniAudioSpatial`
+- **Lazarus / LCL**: `MP3_Demo`; `_990_MP3_HelloWorld`, `_991_MP3_Encode`, `_992_MP3_Decode`, `_993_MP3_Batch`, `_994_MP3_SimdLab`, `_995_MP3_BitrateCurve`
+- **Lazarus / LCL**: `aac_demo`; `_996_AAC_HelloWorld`, `_997_AAC_Encode`, `_998_AAC_Decode`, `_999_AAC_Probe`
+- **Lazarus / LCL**: `flac_demo`; `_990_FLAC_HelloWorld`, `_991_FLAC_Encode`, `_992_FLAC_Decode`, `_993_FLAC_LevelLab`
+- **Lazarus / LCL**: `Opus_demo`; `_990_Opus_Studio`
 
 Per group:
 
