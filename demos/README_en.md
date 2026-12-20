@@ -1,10 +1,10 @@
-# MiniAudioPortPascal demos
+﻿# MiniAudioPortPascal demos
 
 > Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md) | Repository overview: [../README_en.md](../README_en.md) | Technical notes: [../docs/README_en.md](../docs/README_en.md) | LLM index: [../llms.txt](../llms.txt)
 
 This folder contains 31 GUI demos: 11 Delphi/VCL (5 MiniAudio + 6 MP3) and 20 Lazarus/LCL (5 MiniAudio + 6 MP3 + 4 AAC + 4 FLAC + 1 Opus). Sources were collected from the matching demos in the original Delphi and Lazarus demo sets, migrated to the `MA.*` units, and their `.lpi` / `.dproj` files are generated and maintained by `demos\pmmake.pms`.
 
-`demos/screenshots/` contains 31 matching UI screenshots (Delphi screenshots from the original Delphi demo set, Lazarus screenshots from the original Lazarus demo set). To keep the front page readable, **all 31 screenshots are shown together at the end of the root README**: [../README_en.md#all-demo-screenshots](../README_en.md#all-demo-screenshots). UI titles and log text in the screenshots keep the original demo `Z.*` wording; they show the same demos before the unit namespace was renamed to `MA.*`.
+`demos/screenshots/` contains 31 matching UI screenshots (Delphi screenshots from the original Delphi demo set, Lazarus screenshots from the original Lazarus demo set), all converted to JPG at quality 50 (the original PNGs were deleted). To keep the front page readable, **all 31 screenshots are shown directly at the end of the root README with a per-image caption**: [../README_en.md#all-demo-screenshots](../README_en.md#all-demo-screenshots). UI titles and log text in the screenshots keep the original demo `Z.*` wording; they show the same demos before the unit namespace was renamed to `MA.*`.
 
 ## Demo list
 
@@ -27,7 +27,7 @@ Per group:
 
 ## Screenshots
 
-All 31 real demo UI screenshots are shown together at the end of the root README, grouped by Delphi / Lazarus and by feature:
+All 31 real demo UI screenshots (JPG, quality 50) are shown directly at the end of the root README, grouped by Delphi / Lazarus and by feature, with a one-line purpose caption above every image:
 
 - Chinese README: [../README.md — 全部 Demo 界面截图](../README.md#全部-demo-界面截图)
 - English README: [../README_en.md — All demo screenshots](../README_en.md#all-demo-screenshots)
