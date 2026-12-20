@@ -1,4 +1,4 @@
-# MiniAudioPortPascal
+﻿# MiniAudioPortPascal
 
 > 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md) | 演示工程：[demos/README.md](demos/README.md) | 技术文档：[docs/README.md](docs/README.md) | LLM 索引：[llms.txt](llms.txt)
 
@@ -83,7 +83,7 @@ src/                             库本体（MA.* 命名空间，134 个 .pas + 
 demos/                           31 个界面 demo 与构建脚本
   pmmake.pms                     生成 / 重构全部 .lpi 与 .dproj 并构建
   README.md / README_en.md       demo 清单与构建说明
-  screenshots/                   31 张 demo 界面截图（delphi/ 与 lazarus/ 分组）
+  screenshots/                   31 张 JPG demo 界面截图（delphi/ 与 lazarus/ 分组，质量 50）
   delphi/MiniAudio_Demo/         5 个 Delphi/VCL MiniAudio demo
   delphi/MP3_Demo/               6 个 Delphi/VCL MP3 demo
   lazarus/MiniAudio_Demo/        5 个 Lazarus/LCL MiniAudio demo
@@ -94,6 +94,8 @@ demos/                           31 个界面 demo 与构建脚本
 docs/                            母体原始技术笔记与文档索引（中英）
 README.md                        中文总览（本文件）
 README_en.md                     英文总览
+source-data/                     本次三步工具链的原始数据源（CodeBuilder 配置与 PascalUnitRewriter 任务单 / OX2）
+  README.md / README_en.md        数据源说明
 llms.txt                         面向 LLM / 自动化代理的结构化仓库索引
 LICENSE                          MIT 许可证
 ```
@@ -128,7 +130,8 @@ Lazarus 的 `.lpi` 使用相对 `OtherUnitFiles` 指向 `src/`；Delphi 的 `.dp
   - 第 3 步：`PascalRewriteModelCli` + `PRP` 将 193 个 `Z.*` 单元 / include 重命名为 `MA.*`，同步更新库与 demo 的 `unit`、`uses`、`{$I}` 引用；`PRP` 日志以 `done.` 结束。
   - 第 4 步：`pmmake` 再次重建 31 个工程，重命名后编译 **31/31 通过**。
   - 本轮按用户要求**只做编译测试，不做运行测试**；demo 的运行时行为、各平台后端和编解码数值回归不在本轮结论内。
-- **截图与素材**：`demos/screenshots/` 收录来自原 Delphi demo 集和 Lazarus demo 集的 31 张已有界面截图，全部按分组展示在根 `README.md` / `README_en.md` 末尾；`demos/**/Binary/` 只保留音频素材，不包含 `.exe`、`.log` 等编译或运行产物。截图界面文字保留原 demo 的 `Z.*` 标题与提示文本，与当前 `MA.*` 单元命名空间的对应关系见文档说明。
+- **截图与素材**：`demos/screenshots/` 收录来自原 Delphi demo 集和 Lazarus demo 集的 31 张已有界面截图，已用 `X:\Render` 的 MemoryRaster 光栅库自行编译的转换器转为质量 50 的 JPG，并删除原 PNG；全部按分组带逐张说明直接显示在根 `README.md` / `README_en.md` 末尾；`demos/**/Binary/` 只保留音频素材，不包含 `.exe`、`.log` 等编译或运行产物。截图界面文字保留原 demo 的 `Z.*` 标题与提示文本，与当前 `MA.*` 单元命名空间的对应关系见文档说明。
+- **可复现数据源**：本次实际使用的 CodeBuilder 导出配置保存在 [`source-data/codebuilder/MiniAudioPortPascal.code_cfg`](source-data/codebuilder/MiniAudioPortPascal.code_cfg)，PascalUnitRewriter 的任务单、工作区模型和 PRP 执行模型保存在 [`source-data/pascal-unit-rewriter/`](source-data/pascal-unit-rewriter/)，说明见 [`source-data/README.md`](source-data/README.md)。
 - **Demo 源码兼容修正**：S 盘 Delphi MP3 的 5 个窗体仍调用旧 API 名（`MP3ProbeWavSize` / `MP3ReadWav` / `MP3ProbeMp3`），已与当前 `MA.MP3` 和 Q 盘 FPC demo 对齐，改为带 `File` 后缀的 `MP3ProbeWavSizeFile` / `MP3ReadWavFile` / `MP3ProbeMp3File`。
 - **跨平台与依赖边界**：Windows 后端（WASAPI / WinMM）以及 FPC / Delphi Win64 编译链已验证；其他平台后端源码随库提供，但需要自行按 `docs/miniaudio-platforms.md` 配置并验证。部分高层单元（如 `MA.Sound` / `MA.Sound.MiniAudio`）依赖随仓库提供的 ZDB / MediaCenter / ObjectData 支撑单元。
 - **未承诺项**：不承诺产品级 SLA 或长期兼容性；没有在 macOS、Linux、Android 或移动端完成运行验证。`docs/` 中的技术笔记保留母体原始 `Z.*` 和旧目录写法，阅读时可按 `Z.` → `MA.` 对应到本仓库单元。
@@ -151,66 +154,142 @@ Z 系基础库与工具链的作者。做这个项目是为了把 C 社区广受
 
 ## 全部 Demo 界面截图
 
-下面 31 张截图对应全部 31 个 Delphi / Lazarus 演示工程，覆盖 MiniAudio、MP3、AAC、FLAC、Opus 五个方向。截图来自原 demo 集的真实界面；截图中的 `Z.*` 是迁移前的单元名，与当前 `MA.*` 命名空间一一对应。
+下面 31 张截图对应全部 31 个 Delphi / Lazarus 演示工程，覆盖 MiniAudio、MP3、AAC、FLAC、Opus 五个方向。截图均以 JPG（质量 50）保存并直接显示在首页；截图中的 `Z.*` 是迁移前的单元名，与当前 `MA.*` 命名空间一一对应。
 
 ### Delphi · MiniAudio_Demo（5 个）
 
-| `_950_MiniAudioDemoCenter` | `_951_MiniAudioHello` |
-| --- | --- |
-| ![Delphi _950_MiniAudioDemoCenter](demos/screenshots/delphi/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.png) | ![Delphi _951_MiniAudioHello](demos/screenshots/delphi/MiniAudio_Demo/_951_MiniAudioHello_screen.png) |
-| **`_952_MiniAudioPlayer`** | **`_953_MiniAudioSynth`** |
-| ![Delphi _952_MiniAudioPlayer](demos/screenshots/delphi/MiniAudio_Demo/_952_MiniAudioPlayer_screen.png) | ![Delphi _953_MiniAudioSynth](demos/screenshots/delphi/MiniAudio_Demo/_953_MiniAudioSynth_screen.png) |
-| **`_954_MiniAudioSpatial`** | |
-| ![Delphi _954_MiniAudioSpatial](demos/screenshots/delphi/MiniAudio_Demo/_954_MiniAudioSpatial_screen.png) | |
+**_950_MiniAudioDemoCenter — MiniAudio 演示导航中心：MiniAudio 四节入门 Demo 的总入口，选择进入 Hello / Player / Synth / Spatial。**
+
+![delphi _950_MiniAudioDemoCenter](demos/screenshots/delphi/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.jpg)
+
+**_951_MiniAudioHello — Lesson 1「Hello World」：最小音频设备初始化与播放，用很少的调用发出声音。**
+
+![delphi _951_MiniAudioHello](demos/screenshots/delphi/MiniAudio_Demo/_951_MiniAudioHello_screen.jpg)
+
+**_952_MiniAudioPlayer — Lesson 2「Player」：用 decoder + device 播放选定的音频文件。**
+
+![delphi _952_MiniAudioPlayer](demos/screenshots/delphi/MiniAudio_Demo/_952_MiniAudioPlayer_screen.jpg)
+
+**_953_MiniAudioSynth — Lesson 3「Synth」：实时合成 48 kHz / 双声道 / 440 Hz 音调与波形。**
+
+![delphi _953_MiniAudioSynth](demos/screenshots/delphi/MiniAudio_Demo/_953_MiniAudioSynth_screen.jpg)
+
+**_954_MiniAudioSpatial — Lesson 4「Spatial」：单声源与单听者的空间音频定位和多普勒演示。**
+
+![delphi _954_MiniAudioSpatial](demos/screenshots/delphi/MiniAudio_Demo/_954_MiniAudioSpatial_screen.jpg)
 
 ### Delphi · MP3_Demo（6 个）
 
-| `_990_MP3_HelloWorld` | `_991_MP3_Encode` |
-| --- | --- |
-| ![Delphi _990_MP3_HelloWorld](demos/screenshots/delphi/MP3_Demo/_990_MP3_HelloWorld_screen.png) | ![Delphi _991_MP3_Encode](demos/screenshots/delphi/MP3_Demo/_991_MP3_Encode_screen.png) |
-| **`_992_MP3_Decode`** | **`_993_MP3_Batch`** |
-| ![Delphi _992_MP3_Decode](demos/screenshots/delphi/MP3_Demo/_992_MP3_Decode_screen.png) | ![Delphi _993_MP3_Batch](demos/screenshots/delphi/MP3_Demo/_993_MP3_Batch_screen.png) |
-| **`_994_MP3_SimdLab`** | **`_995_MP3_BitrateCurve`** |
-| ![Delphi _994_MP3_SimdLab](demos/screenshots/delphi/MP3_Demo/_994_MP3_SimdLab_screen.png) | ![Delphi _995_MP3_BitrateCurve](demos/screenshots/delphi/MP3_Demo/_995_MP3_BitrateCurve_screen.png) |
+**_990_MP3_HelloWorld — MP3 Hello World：最小自测，执行 MP3 编码 / 解码往返并显示结果（可选 SSE）。**
+
+![delphi _990_MP3_HelloWorld](demos/screenshots/delphi/MP3_Demo/_990_MP3_HelloWorld_screen.jpg)
+
+**_991_MP3_Encode — MP3 Encoder：把 WAV 编码为 MP3，可选择目标比特率。**
+
+![delphi _991_MP3_Encode](demos/screenshots/delphi/MP3_Demo/_991_MP3_Encode_screen.jpg)
+
+**_992_MP3_Decode — MP3 Decoder：把 MP3 解码还原为 WAV。**
+
+![delphi _992_MP3_Decode](demos/screenshots/delphi/MP3_Demo/_992_MP3_Decode_screen.jpg)
+
+**_993_MP3_Batch — MP3 Batch：按目录批量执行 MP3 转换。**
+
+![delphi _993_MP3_Batch](demos/screenshots/delphi/MP3_Demo/_993_MP3_Batch_screen.jpg)
+
+**_994_MP3_SimdLab — MP3 SIMD Lab：针对 SIMD 汇编内核做基准测试。**
+
+![delphi _994_MP3_SimdLab](demos/screenshots/delphi/MP3_Demo/_994_MP3_SimdLab_screen.jpg)
+
+**_995_MP3_BitrateCurve — MP3 Bitrate Curve：比较不同比特率下的文件字节量与失真曲线。**
+
+![delphi _995_MP3_BitrateCurve](demos/screenshots/delphi/MP3_Demo/_995_MP3_BitrateCurve_screen.jpg)
 
 ### Lazarus · MiniAudio_Demo（5 个）
 
-| `_950_MiniAudioDemoCenter` | `_951_MiniAudioHello` |
-| --- | --- |
-| ![Lazarus _950_MiniAudioDemoCenter](demos/screenshots/lazarus/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.png) | ![Lazarus _951_MiniAudioHello](demos/screenshots/lazarus/MiniAudio_Demo/_951_MiniAudioHello_screen.png) |
-| **`_952_MiniAudioPlayer`** | **`_953_MiniAudioSynth`** |
-| ![Lazarus _952_MiniAudioPlayer](demos/screenshots/lazarus/MiniAudio_Demo/_952_MiniAudioPlayer_screen.png) | ![Lazarus _953_MiniAudioSynth](demos/screenshots/lazarus/MiniAudio_Demo/_953_MiniAudioSynth_screen.png) |
-| **`_954_MiniAudioSpatial`** | |
-| ![Lazarus _954_MiniAudioSpatial](demos/screenshots/lazarus/MiniAudio_Demo/_954_MiniAudioSpatial_screen.png) | |
+**_950_MiniAudioDemoCenter — MiniAudio 演示导航中心：MiniAudio 四节入门 Demo 的总入口，选择进入 Hello / Player / Synth / Spatial。**
+
+![lazarus _950_MiniAudioDemoCenter](demos/screenshots/lazarus/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.jpg)
+
+**_951_MiniAudioHello — Lesson 1「Hello World」：最小音频设备初始化与播放，用很少的调用发出声音。**
+
+![lazarus _951_MiniAudioHello](demos/screenshots/lazarus/MiniAudio_Demo/_951_MiniAudioHello_screen.jpg)
+
+**_952_MiniAudioPlayer — Lesson 2「Player」：用 decoder + device 播放选定的音频文件。**
+
+![lazarus _952_MiniAudioPlayer](demos/screenshots/lazarus/MiniAudio_Demo/_952_MiniAudioPlayer_screen.jpg)
+
+**_953_MiniAudioSynth — Lesson 3「Synth」：实时合成 48 kHz / 双声道 / 440 Hz 音调与波形。**
+
+![lazarus _953_MiniAudioSynth](demos/screenshots/lazarus/MiniAudio_Demo/_953_MiniAudioSynth_screen.jpg)
+
+**_954_MiniAudioSpatial — Lesson 4「Spatial」：单声源与单听者的空间音频定位和多普勒演示。**
+
+![lazarus _954_MiniAudioSpatial](demos/screenshots/lazarus/MiniAudio_Demo/_954_MiniAudioSpatial_screen.jpg)
 
 ### Lazarus · MP3_Demo（6 个）
 
-| `_990_MP3_HelloWorld` | `_991_MP3_Encode` |
-| --- | --- |
-| ![Lazarus _990_MP3_HelloWorld](demos/screenshots/lazarus/MP3_Demo/_990_MP3_HelloWorld_screen.png) | ![Lazarus _991_MP3_Encode](demos/screenshots/lazarus/MP3_Demo/_991_MP3_Encode_screen.png) |
-| **`_992_MP3_Decode`** | **`_993_MP3_Batch`** |
-| ![Lazarus _992_MP3_Decode](demos/screenshots/lazarus/MP3_Demo/_992_MP3_Decode_screen.png) | ![Lazarus _993_MP3_Batch](demos/screenshots/lazarus/MP3_Demo/_993_MP3_Batch_screen.png) |
-| **`_994_MP3_SimdLab`** | **`_995_MP3_BitrateCurve`** |
-| ![Lazarus _994_MP3_SimdLab](demos/screenshots/lazarus/MP3_Demo/_994_MP3_SimdLab_screen.png) | ![Lazarus _995_MP3_BitrateCurve](demos/screenshots/lazarus/MP3_Demo/_995_MP3_BitrateCurve_screen.png) |
+**_990_MP3_HelloWorld — MP3 Hello World：最小自测，执行 MP3 编码 / 解码往返并显示结果（可选 SSE）。**
+
+![lazarus _990_MP3_HelloWorld](demos/screenshots/lazarus/MP3_Demo/_990_MP3_HelloWorld_screen.jpg)
+
+**_991_MP3_Encode — MP3 Encoder：把 WAV 编码为 MP3，可选择目标比特率。**
+
+![lazarus _991_MP3_Encode](demos/screenshots/lazarus/MP3_Demo/_991_MP3_Encode_screen.jpg)
+
+**_992_MP3_Decode — MP3 Decoder：把 MP3 解码还原为 WAV。**
+
+![lazarus _992_MP3_Decode](demos/screenshots/lazarus/MP3_Demo/_992_MP3_Decode_screen.jpg)
+
+**_993_MP3_Batch — MP3 Batch：按目录批量执行 MP3 转换。**
+
+![lazarus _993_MP3_Batch](demos/screenshots/lazarus/MP3_Demo/_993_MP3_Batch_screen.jpg)
+
+**_994_MP3_SimdLab — MP3 SIMD Lab：针对 SIMD 汇编内核做基准测试。**
+
+![lazarus _994_MP3_SimdLab](demos/screenshots/lazarus/MP3_Demo/_994_MP3_SimdLab_screen.jpg)
+
+**_995_MP3_BitrateCurve — MP3 Bitrate Curve：比较不同比特率下的文件字节量与失真曲线。**
+
+![lazarus _995_MP3_BitrateCurve](demos/screenshots/lazarus/MP3_Demo/_995_MP3_BitrateCurve_screen.jpg)
 
 ### Lazarus · aac_demo（4 个）
 
-| `_996_AAC_HelloWorld` | `_997_AAC_Encode` |
-| --- | --- |
-| ![Lazarus _996_AAC_HelloWorld](demos/screenshots/lazarus/aac_demo/_996_AAC_HelloWorld_screen.png) | ![Lazarus _997_AAC_Encode](demos/screenshots/lazarus/aac_demo/_997_AAC_Encode_screen.png) |
-| **`_998_AAC_Decode`** | **`_999_AAC_Probe`** |
-| ![Lazarus _998_AAC_Decode](demos/screenshots/lazarus/aac_demo/_998_AAC_Decode_screen.png) | ![Lazarus _999_AAC_Probe](demos/screenshots/lazarus/aac_demo/_999_AAC_Probe_screen.png) |
+**_996_AAC_HelloWorld — AAC Hello World：执行 AAC 编码、解码并测量，结果区显示 PASS。**
+
+![lazarus _996_AAC_HelloWorld](demos/screenshots/lazarus/aac_demo/_996_AAC_HelloWorld_screen.jpg)
+
+**_997_AAC_Encode — AAC Encode：把 PCM / WAV 编码为 AAC，可选目标比特率。**
+
+![lazarus _997_AAC_Encode](demos/screenshots/lazarus/aac_demo/_997_AAC_Encode_screen.jpg)
+
+**_998_AAC_Decode — AAC Decode：探测 ADTS 流并解码还原为 WAV。**
+
+![lazarus _998_AAC_Decode](demos/screenshots/lazarus/aac_demo/_998_AAC_Decode_screen.jpg)
+
+**_999_AAC_Probe — AAC ADTS Probe：检查 ADTS 帧并执行解码测量。**
+
+![lazarus _999_AAC_Probe](demos/screenshots/lazarus/aac_demo/_999_AAC_Probe_screen.jpg)
 
 ### Lazarus · flac_demo（4 个）
 
-| `_990_FLAC_HelloWorld` | `_991_FLAC_Encode` |
-| --- | --- |
-| ![Lazarus _990_FLAC_HelloWorld](demos/screenshots/lazarus/flac_demo/_990_FLAC_HelloWorld_screen.png) | ![Lazarus _991_FLAC_Encode](demos/screenshots/lazarus/flac_demo/_991_FLAC_Encode_screen.png) |
-| **`_992_FLAC_Decode`** | **`_993_FLAC_LevelLab`** |
-| ![Lazarus _992_FLAC_Decode](demos/screenshots/lazarus/flac_demo/_992_FLAC_Decode_screen.png) | ![Lazarus _993_FLAC_LevelLab](demos/screenshots/lazarus/flac_demo/_993_FLAC_LevelLab_screen.png) |
+**_990_FLAC_HelloWorld — FLAC Hello World：执行 FLAC 编码 / 解码往返自测。**
+
+![lazarus _990_FLAC_HelloWorld](demos/screenshots/lazarus/flac_demo/_990_FLAC_HelloWorld_screen.jpg)
+
+**_991_FLAC_Encode — FLAC Encode Workbench：把 WAV 编码为 FLAC，可调 Level 0..8、Block size 与 VORBIS_COMMENT。**
+
+![lazarus _991_FLAC_Encode](demos/screenshots/lazarus/flac_demo/_991_FLAC_Encode_screen.jpg)
+
+**_992_FLAC_Decode — FLAC Decode Workbench：读取 FLAC 头信息并解码为 WAV 验证。**
+
+![lazarus _992_FLAC_Decode](demos/screenshots/lazarus/flac_demo/_992_FLAC_Decode_screen.jpg)
+
+**_993_FLAC_LevelLab — FLAC Compression Level Lab：逐一测试压缩等级 0..8 并校验结果。**
+
+![lazarus _993_FLAC_LevelLab](demos/screenshots/lazarus/flac_demo/_993_FLAC_LevelLab_screen.jpg)
 
 ### Lazarus · Opus_demo（1 个）
 
-| `_990_Opus_Studio` |
-| --- |
-| ![Lazarus _990_Opus_Studio](demos/screenshots/lazarus/Opus_demo/_990_Opus_Studio_screen.png) |
+**_990_Opus_Studio — Opus CELT Codec Studio：选择声道、帧长（2.5/5/10/20 ms）与比特率，执行编码→解码往返并保存 packet 与测量结果。**
+
+![lazarus _990_Opus_Studio](demos/screenshots/lazarus/Opus_demo/_990_Opus_Studio_screen.jpg)
