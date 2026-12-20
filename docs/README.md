@@ -14,4 +14,4 @@
 | [`flac.md`](flac.md) | FLAC 编解码库技术笔记（`MA.FLAC.*`） |
 | [`opus.md`](opus.md) | Opus 编解码库技术笔记（`MA.Opus.*`） |
 
-演示工程、构建步骤与 31 张界面截图见 [`../demos/README.md`](../demos/README.md)；仓库总览见 [`../README.md`](../README.md)；面向大语言模型的仓库索引见 [`../llms.txt`](../llms.txt)。
+演示工程与构建步骤见 [`../demos/README.md`](../demos/README.md)，31 张界面截图见仓库首页 [`../README.md`](../README.md#全部-demo-界面截图) 末尾；仓库总览见 [`../README.md`](../README.md)；面向大语言模型的仓库索引见 [`../llms.txt`](../llms.txt)。
