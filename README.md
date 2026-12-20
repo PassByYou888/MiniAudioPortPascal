@@ -65,6 +65,16 @@ MiniAudioPortPascal 最初来自 Z 系中的 `Z.MiniAudio.*`、`Z.Sound.MiniAudi
 
 本仓库**不是** Z 系官方上游，也不包含 Z 体系的所有模块；它包含的是 MiniAudio 音频栈所需的框架与编解码闭包。可以直接复制、修改、分发并集成，也可以作为原 Z 体系项目向 `MA.*` 命名空间迁移或并存的参考。
 
+## 相关项目：Z 系音频技术体系
+
+Z 系音频体系由四个**基础音频支持库**（Z-MP3、Z-AAC、Z-Flac、Z-Opus）和一个**应用框架**（MiniAudioPortPascal）组成。四个编解码组件之间**没有代码依赖**，各自都是零依赖的独立仓库，可以单独复制使用，但它们在技术体系上同属一个整体。本仓库（MiniAudioPortPascal）就是这个把四个编解码库全部集结起来的**应用框架**：MP3 / AAC / FLAC / Opus 四个基础编解码库（在这里以 `MA.MP3.*`、`MA.AAC.*`、`MA.FLAC.*`、`MA.Opus.*` 的形态随仓库提供）连同 MiniAudio 引擎、播放与采集、混音和空间音效全部集结在一起，形成拿来就能用的应用级音频框架。
+
+- **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)**（本仓库） —— 应用级 Pascal 音频框架：把 MP3 / AAC / FLAC / Opus 四个基础编解码库与 MiniAudio 引擎整合为一套统一的 `MA.*` 音频栈。
+- **[Z-MP3](https://github.com/PassByYou888/Z-MP3)** —— 独立的纯 Pascal MP3 编解码库（MPEG-1 Layer III 编码器 + 解码器，支持 WAV / ID3 / Xing-LAME）。
+- **[Z-AAC](https://github.com/PassByYou888/Z-AAC)** —— 独立的纯 Pascal AAC-LC 编解码库（支持 ADTS / M4A / WAV 读写）。
+- **[Z-Flac](https://github.com/PassByYou888/Z-Flac)** —— 独立的纯 Pascal 原生 FLAC 编解码库。
+- **[Z-Opus](https://github.com/PassByYou888/Z-Opus)** —— 独立的纯 Pascal Opus（CELT-only）与 Ogg Opus 编解码库。
+
 ## 算法、著作权与专利说明
 
 > 本节不是法律意见。商业使用请结合所在法域咨询专业律师。
