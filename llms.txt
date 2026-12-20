@@ -7,11 +7,11 @@
 
 ## Summary (English)
 
-MiniAudioPortPascal is a complete pure-Pascal audio stack built from MiniAudio's Pascal API port (miniaudio 0.11.26), the native Pascal MP3 / AAC / FLAC / Opus codec libraries, the high-level MA.Sound / MA.Sound.MiniAudio adapters and the foundation units they actually depend on. Unlike a stripped zero-dependency library, it intentionally keeps the Z-framework strong-dependency style: everything is packaged together, and the original Z.* unit and include namespace is renamed to MA.*. The repository includes 197 src files, 31 GUI demos (20 Lazarus/LCL + 11 Delphi/VCL), 31 matching UI screenshots, original technical notes under docs/, and a pmmake build script. It is best for projects that want the whole audio stack in one repository under a single MA.* namespace.
+MiniAudioPortPascal is a major pure-Pascal port of the widely used C audio library miniaudio (upstream GitHub about 7.8k stars / 671 forks; 0.11.26 is an ~83,000-line single header with about 1,187 MA_API entry points). It is a complete pure-Pascal audio stack built from the MiniAudio Pascal API port and core rewrite (35 MA.MiniAudio.*.pas units, about 22,675 lines), the native Pascal MP3 / AAC / FLAC / Opus codec libraries, the high-level MA.Sound / MA.Sound.MiniAudio adapters and the foundation units they actually depend on. It is positioned as one application-level outlet for audio encoding and decoding — WAV / MP3 / AAC / FLAC / Opus through unified TmaDecoder / TmaEncoder / TmaEngine / TmaSound / TmaResourceManager entry points, with all dependencies shipped as source and ready to compile into an application. Unlike a stripped zero-dependency library, it intentionally keeps the Z-framework strong-dependency style: everything is packaged together, and the original Z.* unit and include namespace is renamed to MA.*. The repository includes 197 src files, 31 GUI demos (20 Lazarus/LCL + 11 Delphi/VCL), 31 matching UI screenshots, original technical notes under docs/, and a pmmake build script. It is best for projects that want the whole audio stack in one repository under a single MA.* namespace.
 
 ## 摘要（中文）
 
-MiniAudioPortPascal 是一个完整的纯 Pascal 音频栈：基于 MiniAudio Pascal 移植（miniaudio 0.11.26），完整带入原生 Pascal 的 MP3 / AAC / FLAC / Opus 编解码库、MA.Sound / MA.Sound.MiniAudio 高层适配层，以及它们实际依赖的基础框架。它刻意保留 Z 体系强依赖风格，不做剥离，只把原来的 Z.* 单元和 include 统一改名为 MA.*。仓库包含 197 个 src 文件、31 个界面 demo（20 个 Lazarus/LCL + 11 个 Delphi/VCL）、31 张对应截图、docs/ 下原始技术笔记，以及 pmmake 构建脚本。适合希望用一个 MA.* 命名空间直接集成整条音频栈的项目。
+MiniAudioPortPascal 是将广受欢迎的 C 语言音频库 miniaudio（上游 GitHub 约 7.8k Star / 671 Fork；0.11.26 约 8.3 万行单头文件、约 1,187 个 MA_API 入口）完整移植到 Pascal 的重量级纯 Pascal 音频栈：核心移植层 35 个 MA.MiniAudio.*.pas 单元、约 22,675 行，同时带入原生 Pascal 的 MP3 / AAC / FLAC / Opus 编解码库、MA.Sound / MA.Sound.MiniAudio 高层适配层，以及它们实际依赖的基础框架。它的定位是应用级音频编解码统一出口：用 TmaDecoder / TmaEncoder / TmaEngine / TmaSound / TmaResourceManager 一套入口覆盖 WAV / MP3 / AAC / FLAC / Opus，全部依赖源码随仓库提供，拿来就能编译进应用。它刻意保留 Z 体系强依赖风格，不做剥离，只把原来的 Z.* 单元和 include 统一改名为 MA.*。仓库包含 197 个 src 文件、31 个界面 demo（20 个 Lazarus/LCL + 11 个 Delphi/VCL）、31 张对应截图、docs/ 下原始技术笔记，以及 pmmake 构建脚本。适合希望用一个 MA.* 命名空间直接集成整条音频栈的项目。
 
 ## Key facts
 
@@ -23,7 +23,9 @@ MiniAudioPortPascal 是一个完整的纯 Pascal 音频栈：基于 MiniAudio Pa
 - Demos: 31 projects = 20 LPI (Lazarus/FPC) + 11 DPROJ (Delphi/VCL)
   - Delphi: MiniAudio_Demo 5, MP3_Demo 6
   - Lazarus: MiniAudio_Demo 5, MP3_Demo 6, aac_demo 4, flac_demo 4, Opus_demo 1
-- Screenshots: 31 PNGs under demos/screenshots/{delphi,lazarus}/<group>/
+- Screenshots: 31 PNGs under demos/screenshots/{delphi,lazarus}/<group>/; all 31 are embedded at the end of the root README.md / README_en.md
+- Upstream miniaudio: https://github.com/mackron/miniaudio (about 7.8k stars, 671 forks by late 2026); single-header C library about 83,000 lines in 0.11.26, about 1,187 MA_API entry points
+- Core MiniAudio port size: 35 MA.MiniAudio.*.pas units, about 22,675 lines of pure Pascal; six backends (WASAPI, WinMM, ALSA, CoreAudio, AAudio, Null)
 - Build script: demos/pmmake.pms (generates/regenerates projects; optional --build --mode=Release)
 - Verified toolchain: FPC 3.2.2 / Lazarus 4.8; Delphi 13 / Studio 37.0 Win64
 - Compile verification: 31/31 passed before rename and 31/31 passed after rename (compile only; demos were not run)
@@ -103,13 +105,13 @@ pmmake demos\pmmake.pms --build --mode=Release
 
 ## Repository index / 文件索引
 
-- README.md — Chinese overview: purpose, author note, screenshots, standalone package note, copyright/patent notes, layout, usage, status/limits, license, author
+- README.md — Chinese overview: what it is, why the C miniaudio port matters, application-level codec outlet, author note, standalone package note, copyright/patent notes, layout, usage, status/limits, license, author, and all 31 demo screenshots at the end
 - README_en.md — English overview (mirrors README.md)
 - llms.txt — this LLM/automation index
 - LICENSE — MIT
 - src/ — library source and includes (MA.* namespace)
 - demos/pmmake.pms — Pascal Make script for 31 projects
-- demos/README.md / demos/README_en.md — demo list, embeds all 31 screenshots, build notes, verification record
+- demos/README.md / demos/README_en.md — demo list, build notes, verification record, and links to the screenshot gallery at the end of the root READMEs
 - demos/screenshots/delphi/MiniAudio_Demo/ — 5 PNGs
 - demos/screenshots/delphi/MP3_Demo/ — 6 PNGs
 - demos/screenshots/lazarus/MiniAudio_Demo/ — 5 PNGs
@@ -132,10 +134,10 @@ pmmake demos\pmmake.pms --build --mode=Release
 
 ## Demos and screenshots / 演示与截图
 
-- Human-readable gallery (Chinese): demos/README.md
-- Human-readable gallery (English): demos/README_en.md
-- Root READMEs show representative screenshots (Delphi MiniAudio Demo Center, Lazarus MP3 Encode, Lazarus AAC Hello World, Lazarus Opus Studio).
-- Full 31-image gallery is grouped by framework and library and embedded directly in demos/README*.md.
+- Demo list and build guide: demos/README.md (Chinese) / demos/README_en.md (English)
+- Full 31-image gallery (Chinese): end of README.md, section "全部 Demo 界面截图" / anchor #全部-demo-界面截图
+- Full 31-image gallery (English): end of README_en.md, section "All demo screenshots" / anchor #all-demo-screenshots
+- The gallery is grouped by framework (Delphi / Lazarus) and library (MiniAudio, MP3, AAC, FLAC, Opus) and placed at the end of the root READMEs so it does not interrupt reading.
 - Screenshot source: existing UI screenshots from the original Delphi and Lazarus demo sets. UI titles/log text still show original Z.* wording; code references use MA.*.
 - Demo audio assets are retained under demos/**/Binary; build/run outputs (.exe, .log, .dcu, .ppu, etc.) are not committed.
 
@@ -150,7 +152,7 @@ Date: 2026-12-20, Windows x64 (AIBASE1).
 5. PascalRewriteModelCli generated 193 Z.* -> MA.* rules; PRP renamed library units/includes and updated unit/uses/{$I} in demos; PRP log ended with "done.".
 6. pmmake regenerated the 31 projects; post-rename compile passed 31/31 (FPC 3.2.2 / Lazarus 4.8; Delphi 13 / Studio 37.0 Win64).
 7. Compile tests only; demo runtime tests were not run in this round.
-8. Full 31-screenshot collection copied into demos/screenshots/ and embedded in demos/README*.md; README.md, README_en.md, demos/README*.md, docs/README*.md and llms.txt added; .gitignore adjusted so screenshots are tracked.
+8. Full 31-screenshot collection copied into demos/screenshots/ and embedded at the end of README.md / README_en.md (root gallery; demos/README*.md link to it); README.md, README_en.md, demos/README*.md, docs/README*.md and llms.txt added; .gitignore adjusted so screenshots are tracked.
 
 ## Limits and caveats / 边界与注意事项
 
