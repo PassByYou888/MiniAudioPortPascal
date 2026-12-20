@@ -1,10 +1,10 @@
-# MiniAudioPortPascal 演示程序
+﻿# MiniAudioPortPascal 演示程序
 
 > 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md) | 仓库总览：[../README.md](../README.md) | 技术文档：[../docs/README.md](../docs/README.md) | LLM 索引：[../llms.txt](../llms.txt)
 
 本目录包含 31 个界面 demo：Delphi/VCL 11 个（5 个 MiniAudio + 6 个 MP3），Lazarus/LCL 20 个（5 个 MiniAudio + 6 个 MP3 + 4 个 AAC + 4 个 FLAC + 1 个 Opus）。源码来自母体的 Delphi demo 集和 Lazarus demo 集，已统一引用 `MA.*` 单元，并由本目录的 `pmmake.pms` 生成 / 维护全部 `.lpi` / `.dproj`。
 
-`demos/screenshots/` 收录了 31 张对应 demo 的界面截图（Delphi 截图来自原 Delphi demo 集，Lazarus 截图来自原 Lazarus demo 集）。为了让首页阅读更连贯，**31 张截图已全部集中展示在仓库首页 README 末尾**：[../README.md#全部-demo-界面截图](../README.md#全部-demo-界面截图)。截图中的界面标题和日志文字保留了原 demo 的 `Z.*` 字样，这与仓库当前使用的 `MA.*` 单元命名空间是同一套功能的迁移前后对应关系。
+`demos/screenshots/` 收录了 31 张对应 demo 的界面截图（Delphi 截图来自原 Delphi demo 集，Lazarus 截图来自原 Lazarus demo 集），均已转为质量 50 的 JPG（原 PNG 已删除）。为了让首页阅读更连贯，**31 张截图已全部带逐张说明直接展示在仓库首页 README 末尾**：[../README.md#全部-demo-界面截图](../README.md#全部-demo-界面截图)。截图中的界面标题和日志文字保留了原 demo 的 `Z.*` 字样，这与仓库当前使用的 `MA.*` 单元命名空间是同一套功能的迁移前后对应关系。
 
 ## Demo 列表
 
@@ -27,7 +27,7 @@
 
 ## 界面截图
 
-31 张真实 demo 界面截图已全部展示在仓库首页 README 末尾，按 Delphi / Lazarus 与功能分组排列：
+31 张真实 demo 界面截图（JPG，质量 50）已全部直接展示在仓库首页 README 末尾，按 Delphi / Lazarus 与功能分组排列，每张图上方都有一行用途说明：
 
 - 中文首页：[../README.md — 全部 Demo 界面截图](../README.md#全部-demo-界面截图)
 - English README: [../README_en.md — All demo screenshots](../README_en.md#all-demo-screenshots)
