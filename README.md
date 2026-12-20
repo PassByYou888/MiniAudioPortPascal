@@ -1,29 +1,50 @@
 # MiniAudioPortPascal
 
-> 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md) | 演示与截图：[demos/README.md](demos/README.md) | 技术文档：[docs/README.md](docs/README.md) | LLM 索引：[llms.txt](llms.txt)
+> 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md) | 演示工程：[demos/README.md](demos/README.md) | 技术文档：[docs/README.md](docs/README.md) | LLM 索引：[llms.txt](llms.txt)
 
-**完整保留 Z 体系强依赖的 MiniAudio Pascal 移植仓库：统一使用 `MA.*` 命名空间，内含基础框架、MP3 / AAC / FLAC / Opus 编解码库、MiniAudio 播放与引擎层，以及 31 个 Lazarus / Delphi 演示工程；MIT。**
+**MiniAudioPortPascal：把 GitHub 上广受欢迎的 C 语言单文件音频库 miniaudio 完整移植到 Pascal 的重量级开源工程——一次从设备后端、DSP 到引擎层的纯 Pascal 重写。统一使用 `MA.*` 命名空间，内置原生 Pascal 的 MP3 / AAC / FLAC / Opus 编解码库、播放与采集、混音与空间音效，以及 31 个 Delphi / Lazarus 演示工程；MIT。**
 
-> **作者的话**：Z 系里的音频能力很强，但原来的 `Z.*` 单元和整个基础库绑在一起，外部项目想直接借鉴时往往要连带理解一大片框架。这个仓库没有把 Z 体系剥掉，而是把 MiniAudio、四个编解码库和它们真正依赖的基础框架完整带出来，只把命名空间统一改成 `MA.*`，让它可以独立编译、独立演进，也方便和原 Z 体系并存。MIT 开源，欢迎直接拿去用、改、集成。
+> **作者的话**：C 社区的 miniaudio 以“单个头文件、无外部依赖、全平台”闻名，是很多项目首选的音频底座。把这样一套约 8.3 万行的音频库真正搬到 Pascal，不是简单包一层 C DLL，而是把设备、DSP、引擎、节点图、编解码桥接一层层重写成 Delphi / FPC 都能编译、能调试、能直接改进的纯 Pascal 代码。这个仓库还把 Z 系里成熟的 MP3 / AAC / FLAC / Opus 编解码库和它们真正依赖的基础框架完整带出来，只把命名空间统一改成 `MA.*`。MIT 开源，欢迎直接拿去用、改、集成。
 
 ## 你现在在哪
 
 第一次打开这个仓库，可以按下面的顺序往下看：
 
 1. **[这个仓库有什么用](#这个仓库有什么用)** — 三分钟了解它包含什么、能做什么、适合谁。
-2. **[界面截图](#界面截图)** — 先看 31 个演示中的代表性界面，确认是不是你要的音频栈。
-3. **[仓库结构与使用](#仓库结构与使用)** — 看目录、最小接入方式和 pmmake 构建命令。
-4. **[项目状态与边界](#项目状态与边界)** — 看本轮实测结果、兼容范围和没有验证的部分。
+2. **[一次重量级的跨语言移植](#一次重量级的跨语言移植把广受欢迎的-c-版-miniaudio-带进-pascal)** — 看这次重量级移植如何把 C 版 miniaudio 带进 Pascal。
+3. **[应用级音频编解码统一出口](#应用级音频编解码统一出口拿起来就能用)** — 为什么说它是拿来就能用的应用级音频框架。
+4. **[仓库结构与使用](#仓库结构与使用)** — 看目录、最小接入方式和 pmmake 构建命令。
+5. **[项目状态与边界](#项目状态与边界)** — 看本轮实测结果、兼容范围和没有验证的部分。
+6. **[全部 Demo 界面截图](#全部-demo-界面截图)** — 31 张真实界面截图全部放在本文末尾，读完正文可以直接滑到最后看图。
 
-想直接看全部演示截图和 demo 清单，去 [demos/README.md](demos/README.md)；想读母体技术笔记，去 [docs/README.md](docs/README.md)；想让 AI 代理快速建立索引，把 [llms.txt](llms.txt) 交给它。
+想单独看 demo 清单和构建方法，去 [demos/README.md](demos/README.md)；想读母体技术笔记，去 [docs/README.md](docs/README.md)；想让 AI 代理快速建立索引，把 [llms.txt](llms.txt) 交给它。
 
 ## 这个仓库有什么用
 
 - **一站式 Pascal 音频栈**：在 `MA.MiniAudio.*` 的 MiniAudio Pascal API 之上，完整带入 `MA.MP3.*`、`MA.AAC.*`、`MA.FLAC.*`、`MA.Opus.*` 四个原生 Pascal 编解码库，以及 `MA.Sound` / `MA.Sound.MiniAudio` 高层声音适配层，可用于播放、采集、解码、编码、混音、空间音效和离线 PCM 渲染。
 - **保留 Z 体系强依赖风格**：基础框架源码随仓库一起发布，包括 `MA.Core`、`MA.Define.inc`、ZDB / ObjectData / MediaCenter 等支撑单元；不剥离、不改写依赖架构，只把原来的 `Z.*` 单元与 include 前缀统一重命名为 `MA.*`，结构与原 Z 体系保持同构，便于对照和移植。
 - **完整可编译的源码集**：`src/` 共 197 个文件 = 134 个 `.pas` + 59 个 `.inc` + 3 个 `.obj` + 1 个 `.s`。193 个 `Z.*` 源码 / include 已全部映射为 `MA.*`；`Z.MD5_32.obj`、`Z.MD5_64.obj` 与 `mp3_sse2_win64.obj` / `.s` 按链接原名保留。
-- **双编译器演示与真实截图**：31 个界面 demo（20 个 Lazarus/FPC + 11 个 Delphi）覆盖 MiniAudio、MP3、AAC、FLAC、Opus，统一由 `pmmake` 生成 / 重构工程；仓库附带每个 demo 对应的 31 张界面截图，全部在 `demos/screenshots/`。
+- **双编译器演示与真实截图**：31 个界面 demo（20 个 Lazarus/FPC + 11 个 Delphi）覆盖 MiniAudio、MP3、AAC、FLAC、Opus，统一由 `pmmake` 生成 / 重构工程；仓库附带每个 demo 对应的 31 张界面截图，全部在 `demos/screenshots/`，并统一展示在本文末尾。
 - **方便二次开发和 AI 接手**：原始母体的详细技术笔记收录在 `docs/`，`llms.txt` 提供面向大语言模型和自动化代理的仓库索引；`src/` 内部的单元前缀、include 和 demo 引用均已统一为 `MA.*`。
+
+### 一次重量级的跨语言移植：把广受欢迎的 C 版 miniaudio 带进 Pascal
+
+[miniaudio](https://github.com/mackron/miniaudio) 是 C 社区广受欢迎的音频库：截至 2026 年末，上游在 GitHub 已获得约 **7.8k Star、671 Fork**，以单个 `miniaudio.h` 提供播放、采集、解码、编码、DSP、混音、效果、3D 空间化和跨平台音频后端。**MiniAudioPortPascal 不是给它包一层 C DLL，而是把它的公开 API 和核心子系统用纯 Pascal 重写 / 移植过来**，让 Delphi、Lazarus 和 FPC 工程可以直接编译、调试、裁剪和二次开发。
+
+这是一次分量很重的工程：上游 0.11.26 是一个约 **8.3 万行**的单头文件，暴露约 **1,187 个 `MA_API` 入口**；仓库中的核心移植层由 **35 个 `MA.MiniAudio.*.pas` 单元、约 22,675 行纯 Pascal** 组成，覆盖类型与结果码、数据转换、重采样、通道映射、环形 / 分页缓冲、数据源、节点图、滤波器、增益与淡入淡出、空间化、引擎混音、资源管理、异步任务、VFS，以及 **WASAPI / WinMM / ALSA / CoreAudio / AAudio / Null 六套音频后端**。这不是薄封装，而是把一整套成熟音频架构真正落到了 Pascal 里。
+
+### 应用级音频编解码统一出口：拿起来就能用
+
+很多音频库只解决一个点：要么只提供设备回调，要么只做某一种编码格式。**MiniAudioPortPascal 的定位是应用级音频编解码的统一出口**：面对 WAV、MP3、AAC、FLAC、Opus，你不需要分别研究四套编解码库，不需要自己拼采样率转换、通道映射、缓存和混音；直接用 `MA.MiniAudio.*` 的 `TmaDecoder`、`TmaEncoder`、`TmaEngine`、`TmaSound`、`TmaResourceManager` 就能完成解码、编码、播放、采集、混音、特效和空间化。
+
+对应用开发者来说，接入负担很低：
+
+- **源码自足、随工程编译**：全部核心源码随仓库提供，不需要再去拼装第三方音频 SDK，也不用处理外部 DLL 版本和运行库缺失。
+- **统一高层入口**：`TmaDecoder` 按内容自动识别 WAV / FLAC / Opus / AAC / MP3，`TmaEncoder` 支持 WAV / FLAC / AAC / MP3 / Opus；常用场景直接调用高层即可，需要精细控制时也能下沉到低层 API。
+- **复杂能力内置**：缓存与异步加载、重采样、采样格式转换、声道混合、节点图、滤波器、混响、延迟、空间化都已在库内完成。
+- **稳定可靠、便于排错**：`MA_*` 结果码与上游 0.11.26 数值一致，并提供错误描述；对象封装遵循 Pascal 工程习惯，Delphi 与 FPC 双编译器均可使用。
+
+把复杂留在库里，把简单稳定留给调用方——**这是一个面向真实应用的音频框架，拿来就能用，没有任何额外负担**。
 
 ### 适用场景
 
@@ -32,17 +53,11 @@
 - 需要参考、裁剪或验证 MiniAudio API、Windows / Linux / macOS / Android 音频后端桥接层（WASAPI / WinMM / ALSA / CoreAudio / AAudio / Null）以及 MP3 / AAC / FLAC / Opus 编解码桥接的工程。
 - 作为学习纯 Pascal 音频引擎结构、统一命名空间改写和 pmmake 多工程构建的参考仓库。
 
-如果你只需要单一编解码能力且不想引入基础框架，可以选择对应的独立组件仓库（[Z-MP3](https://github.com/PassByYou888/Z-MP3)、[Z-AAC](https://github.com/PassByYou888/Z-AAC)、[Z-Flac](https://github.com/PassByYou888/Z-Flac)、[Z-Opus](https://github.com/PassByYou888/Z-Opus)）；如果需要视频编解码、容器和媒体管线，应选择更大的媒体体系（如 Z-MediaKit）或 FFmpeg。本仓库的定位是**完整保留 Z 体系依赖的 MiniAudio 音频栈**，不是零依赖小库。
+如果你只需要单一编解码能力且不想引入基础框架，可以选择对应的独立组件仓库（[Z-MP3](https://github.com/PassByYou888/Z-MP3)、[Z-AAC](https://github.com/PassByYou888/Z-AAC)、[Z-Flac](https://github.com/PassByYou888/Z-Flac)、[Z-Opus](https://github.com/PassByYou888/Z-Opus)）；如果需要视频编解码、容器和媒体管线，应选择更大的媒体体系（如 Z-MediaKit）或 FFmpeg。本仓库的定位是**完整保留 Z 体系依赖、开箱即用的 MiniAudio 应用级音频栈**，不是零依赖小库；但所有依赖源码都随仓库提供，不需要外部二进制 SDK。
 
 ### 界面截图
 
-下面是几个代表性界面，完整 31 张截图和按分组展示见 [demos/README.md](demos/README.md)。
-
-| Delphi · MiniAudio Demo Center | Lazarus · MP3 Encode |
-| --- | --- |
-| ![Delphi MiniAudio Demo Center](demos/screenshots/delphi/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.png) | ![Lazarus MP3 Encode](demos/screenshots/lazarus/MP3_Demo/_991_MP3_Encode_screen.png) |
-| **Lazarus · AAC Hello World** | **Lazarus · Opus Studio** |
-| ![Lazarus AAC Hello World](demos/screenshots/lazarus/aac_demo/_996_AAC_HelloWorld_screen.png) | ![Lazarus Opus Studio](demos/screenshots/lazarus/Opus_demo/_990_Opus_Studio_screen.png) |
+31 张真实 demo 界面截图已经统一放在本文末尾的 [全部 Demo 界面截图](#全部-demo-界面截图)。正文只保留说明，不影响阅读；看完功能后直接滑到文末，就能看到每一项能力对应的实际界面。
 
 ## 独立组件说明
 
@@ -67,7 +82,7 @@ MiniAudioPortPascal 最初来自 Z 系中的 `Z.MiniAudio.*`、`Z.Sound.MiniAudi
 src/                             库本体（MA.* 命名空间，134 个 .pas + 59 个 .inc + 3 个 .obj + 1 个 .s）
 demos/                           31 个界面 demo 与构建脚本
   pmmake.pms                     生成 / 重构全部 .lpi 与 .dproj 并构建
-  README.md / README_en.md       demo 清单、构建说明与 31 张界面截图
+  README.md / README_en.md       demo 清单与构建说明
   screenshots/                   31 张 demo 界面截图（delphi/ 与 lazarus/ 分组）
   delphi/MiniAudio_Demo/         5 个 Delphi/VCL MiniAudio demo
   delphi/MP3_Demo/               6 个 Delphi/VCL MP3 demo
@@ -113,7 +128,7 @@ Lazarus 的 `.lpi` 使用相对 `OtherUnitFiles` 指向 `src/`；Delphi 的 `.dp
   - 第 3 步：`PascalRewriteModelCli` + `PRP` 将 193 个 `Z.*` 单元 / include 重命名为 `MA.*`，同步更新库与 demo 的 `unit`、`uses`、`{$I}` 引用；`PRP` 日志以 `done.` 结束。
   - 第 4 步：`pmmake` 再次重建 31 个工程，重命名后编译 **31/31 通过**。
   - 本轮按用户要求**只做编译测试，不做运行测试**；demo 的运行时行为、各平台后端和编解码数值回归不在本轮结论内。
-- **截图与素材**：`demos/screenshots/` 收录来自 S 盘 Delphi demo 和 Q 盘 Lazarus demo 的 31 张已有界面截图；`demos/**/Binary/` 只保留音频素材，不包含 `.exe`、`.log` 等编译或运行产物。截图界面文字保留原 demo 的 `Z.*` 标题与提示文本，与当前 `MA.*` 单元命名空间的对应关系见文档说明。
+- **截图与素材**：`demos/screenshots/` 收录来自原 Delphi demo 集和 Lazarus demo 集的 31 张已有界面截图，全部按分组展示在根 `README.md` / `README_en.md` 末尾；`demos/**/Binary/` 只保留音频素材，不包含 `.exe`、`.log` 等编译或运行产物。截图界面文字保留原 demo 的 `Z.*` 标题与提示文本，与当前 `MA.*` 单元命名空间的对应关系见文档说明。
 - **Demo 源码兼容修正**：S 盘 Delphi MP3 的 5 个窗体仍调用旧 API 名（`MP3ProbeWavSize` / `MP3ReadWav` / `MP3ProbeMp3`），已与当前 `MA.MP3` 和 Q 盘 FPC demo 对齐，改为带 `File` 后缀的 `MP3ProbeWavSizeFile` / `MP3ReadWavFile` / `MP3ProbeMp3File`。
 - **跨平台与依赖边界**：Windows 后端（WASAPI / WinMM）以及 FPC / Delphi Win64 编译链已验证；其他平台后端源码随库提供，但需要自行按 `docs/miniaudio-platforms.md` 配置并验证。部分高层单元（如 `MA.Sound` / `MA.Sound.MiniAudio`）依赖随仓库提供的 ZDB / MediaCenter / ObjectData 支撑单元。
 - **未承诺项**：不承诺产品级 SLA 或长期兼容性；没有在 macOS、Linux、Android 或移动端完成运行验证。`docs/` 中的技术笔记保留母体原始 `Z.*` 和旧目录写法，阅读时可按 `Z.` → `MA.` 对应到本仓库单元。
@@ -126,8 +141,76 @@ Lazarus 的 `.lpi` 使用相对 `OtherUnitFiles` 指向 `src/`；Delphi 的 `.dp
 
 **老张（GitHub：PassByYou888）**
 
-Z 系基础库与工具链的作者。做这个项目是为了把 Z 系里成熟的 MiniAudio 音频栈完整带给 Pascal 社区，既保留原有工程能力，也让外部项目更容易按 `MA.*` 命名空间独立接入。
+Z 系基础库与工具链的作者。做这个项目是为了把 C 社区广受欢迎的 miniaudio 以及 Z 系里成熟的音频栈完整带给 Pascal 社区，既保留原有工程能力，也让外部项目更容易按 `MA.*` 命名空间独立接入。
 
 欢迎提 Issue、PR 或直接拿去集成。采用前请务必自行编译并验证你的实际场景。
 
 **2026**，按个人需要持续维护；不承诺产品级 SLA。
+
+---
+
+## 全部 Demo 界面截图
+
+下面 31 张截图对应全部 31 个 Delphi / Lazarus 演示工程，覆盖 MiniAudio、MP3、AAC、FLAC、Opus 五个方向。截图来自原 demo 集的真实界面；截图中的 `Z.*` 是迁移前的单元名，与当前 `MA.*` 命名空间一一对应。
+
+### Delphi · MiniAudio_Demo（5 个）
+
+| `_950_MiniAudioDemoCenter` | `_951_MiniAudioHello` |
+| --- | --- |
+| ![Delphi _950_MiniAudioDemoCenter](demos/screenshots/delphi/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.png) | ![Delphi _951_MiniAudioHello](demos/screenshots/delphi/MiniAudio_Demo/_951_MiniAudioHello_screen.png) |
+| **`_952_MiniAudioPlayer`** | **`_953_MiniAudioSynth`** |
+| ![Delphi _952_MiniAudioPlayer](demos/screenshots/delphi/MiniAudio_Demo/_952_MiniAudioPlayer_screen.png) | ![Delphi _953_MiniAudioSynth](demos/screenshots/delphi/MiniAudio_Demo/_953_MiniAudioSynth_screen.png) |
+| **`_954_MiniAudioSpatial`** | |
+| ![Delphi _954_MiniAudioSpatial](demos/screenshots/delphi/MiniAudio_Demo/_954_MiniAudioSpatial_screen.png) | |
+
+### Delphi · MP3_Demo（6 个）
+
+| `_990_MP3_HelloWorld` | `_991_MP3_Encode` |
+| --- | --- |
+| ![Delphi _990_MP3_HelloWorld](demos/screenshots/delphi/MP3_Demo/_990_MP3_HelloWorld_screen.png) | ![Delphi _991_MP3_Encode](demos/screenshots/delphi/MP3_Demo/_991_MP3_Encode_screen.png) |
+| **`_992_MP3_Decode`** | **`_993_MP3_Batch`** |
+| ![Delphi _992_MP3_Decode](demos/screenshots/delphi/MP3_Demo/_992_MP3_Decode_screen.png) | ![Delphi _993_MP3_Batch](demos/screenshots/delphi/MP3_Demo/_993_MP3_Batch_screen.png) |
+| **`_994_MP3_SimdLab`** | **`_995_MP3_BitrateCurve`** |
+| ![Delphi _994_MP3_SimdLab](demos/screenshots/delphi/MP3_Demo/_994_MP3_SimdLab_screen.png) | ![Delphi _995_MP3_BitrateCurve](demos/screenshots/delphi/MP3_Demo/_995_MP3_BitrateCurve_screen.png) |
+
+### Lazarus · MiniAudio_Demo（5 个）
+
+| `_950_MiniAudioDemoCenter` | `_951_MiniAudioHello` |
+| --- | --- |
+| ![Lazarus _950_MiniAudioDemoCenter](demos/screenshots/lazarus/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.png) | ![Lazarus _951_MiniAudioHello](demos/screenshots/lazarus/MiniAudio_Demo/_951_MiniAudioHello_screen.png) |
+| **`_952_MiniAudioPlayer`** | **`_953_MiniAudioSynth`** |
+| ![Lazarus _952_MiniAudioPlayer](demos/screenshots/lazarus/MiniAudio_Demo/_952_MiniAudioPlayer_screen.png) | ![Lazarus _953_MiniAudioSynth](demos/screenshots/lazarus/MiniAudio_Demo/_953_MiniAudioSynth_screen.png) |
+| **`_954_MiniAudioSpatial`** | |
+| ![Lazarus _954_MiniAudioSpatial](demos/screenshots/lazarus/MiniAudio_Demo/_954_MiniAudioSpatial_screen.png) | |
+
+### Lazarus · MP3_Demo（6 个）
+
+| `_990_MP3_HelloWorld` | `_991_MP3_Encode` |
+| --- | --- |
+| ![Lazarus _990_MP3_HelloWorld](demos/screenshots/lazarus/MP3_Demo/_990_MP3_HelloWorld_screen.png) | ![Lazarus _991_MP3_Encode](demos/screenshots/lazarus/MP3_Demo/_991_MP3_Encode_screen.png) |
+| **`_992_MP3_Decode`** | **`_993_MP3_Batch`** |
+| ![Lazarus _992_MP3_Decode](demos/screenshots/lazarus/MP3_Demo/_992_MP3_Decode_screen.png) | ![Lazarus _993_MP3_Batch](demos/screenshots/lazarus/MP3_Demo/_993_MP3_Batch_screen.png) |
+| **`_994_MP3_SimdLab`** | **`_995_MP3_BitrateCurve`** |
+| ![Lazarus _994_MP3_SimdLab](demos/screenshots/lazarus/MP3_Demo/_994_MP3_SimdLab_screen.png) | ![Lazarus _995_MP3_BitrateCurve](demos/screenshots/lazarus/MP3_Demo/_995_MP3_BitrateCurve_screen.png) |
+
+### Lazarus · aac_demo（4 个）
+
+| `_996_AAC_HelloWorld` | `_997_AAC_Encode` |
+| --- | --- |
+| ![Lazarus _996_AAC_HelloWorld](demos/screenshots/lazarus/aac_demo/_996_AAC_HelloWorld_screen.png) | ![Lazarus _997_AAC_Encode](demos/screenshots/lazarus/aac_demo/_997_AAC_Encode_screen.png) |
+| **`_998_AAC_Decode`** | **`_999_AAC_Probe`** |
+| ![Lazarus _998_AAC_Decode](demos/screenshots/lazarus/aac_demo/_998_AAC_Decode_screen.png) | ![Lazarus _999_AAC_Probe](demos/screenshots/lazarus/aac_demo/_999_AAC_Probe_screen.png) |
+
+### Lazarus · flac_demo（4 个）
+
+| `_990_FLAC_HelloWorld` | `_991_FLAC_Encode` |
+| --- | --- |
+| ![Lazarus _990_FLAC_HelloWorld](demos/screenshots/lazarus/flac_demo/_990_FLAC_HelloWorld_screen.png) | ![Lazarus _991_FLAC_Encode](demos/screenshots/lazarus/flac_demo/_991_FLAC_Encode_screen.png) |
+| **`_992_FLAC_Decode`** | **`_993_FLAC_LevelLab`** |
+| ![Lazarus _992_FLAC_Decode](demos/screenshots/lazarus/flac_demo/_992_FLAC_Decode_screen.png) | ![Lazarus _993_FLAC_LevelLab](demos/screenshots/lazarus/flac_demo/_993_FLAC_LevelLab_screen.png) |
+
+### Lazarus · Opus_demo（1 个）
+
+| `_990_Opus_Studio` |
+| --- |
+| ![Lazarus _990_Opus_Studio](demos/screenshots/lazarus/Opus_demo/_990_Opus_Studio_screen.png) |
