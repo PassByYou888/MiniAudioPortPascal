@@ -65,15 +65,24 @@ MiniAudioPortPascal originates from `Z.MiniAudio.*`, `Z.Sound.MiniAudio` and the
 
 This repository is **not** the official upstream of Z and does not include every Z module; it contains the framework and codec closure needed by the MiniAudio audio stack. It can be copied, modified, distributed and integrated directly, and can serve as a reference for migrating or coexisting with the original Z libraries in the `MA.*` namespace.
 
-## Related projects: the Z audio family
+## Related projects: the Z audio/video technology family
 
-The Z audio family consists of four **basic audio support libraries** (Z-MP3, Z-AAC, Z-Flac, Z-Opus) and one **application framework** (MiniAudioPortPascal). The four codec components have **no code dependency on each other**: each is a zero-dependency standalone repository that can be used on its own, yet they belong to one technical whole. This repository (MiniAudioPortPascal) is the **application framework** that gathers all four codec libraries together: the MP3 / AAC / FLAC / Opus basic codec libraries (shipped here as `MA.MP3.*`, `MA.AAC.*`, `MA.FLAC.*`, `MA.Opus.*`), the MiniAudio engine, playback/capture, mixing and spatial audio — a ready-to-use application-level audio framework.
+The Z audio/video family consists of **audio/video application frameworks**, **basic video support libraries** and **basic audio support libraries**. The repositories have **no mandatory code dependency** on each other and each can be used standalone, yet they belong to one technical whole: the upper-layer application frameworks gather the codec libraries into a complete pure-Pascal media stack.
 
-- **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** (this repository) — application-level Pascal audio framework that gathers the four basic MP3 / AAC / FLAC / Opus codec libraries with the MiniAudio engine into one unified `MA.*` audio stack.
-- **[Z-MP3](https://github.com/PassByYou888/Z-MP3)** — standalone pure-Pascal MP3 codec library (MPEG-1 Layer III encoder + decoder with WAV / ID3 / Xing-LAME support).
-- **[Z-AAC](https://github.com/PassByYou888/Z-AAC)** — standalone pure-Pascal AAC-LC codec library (ADTS / M4A / WAV I/O).
-- **[Z-Flac](https://github.com/PassByYou888/Z-Flac)** — standalone pure-Pascal native FLAC codec library.
-- **[Z-Opus](https://github.com/PassByYou888/Z-Opus)** — standalone pure-Pascal Opus (CELT-only) and Ogg Opus codec library.
+- **Audio/video application frameworks (upper layer, gathering the codec libraries)**
+  - **[Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit)** — pure-Pascal audio/video container, playback and streaming framework: natively muxes and demuxes MP4 / MKV / FLAC, drives the H.264 / H.265 video codecs and the MP3 / AAC / FLAC / Opus audio codecs (shipped in its `dep/` under their original `Z.*` names), and provides RTSP/RTMP push and pull plus an audio-master A/V-synchronised native player.
+  - **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** — application-level Pascal audio framework: gathers the four basic audio codec libraries (as `MA.MP3.*` / `MA.AAC.*` / `MA.FLAC.*` / `MA.Opus.*`) with the MiniAudio engine, playback/capture, mixing and spatial audio into one unified `MA.*` audio stack.
+- **Basic video support libraries (video codecs, standalone repositories)**
+  - **[Z-H264](https://github.com/PassByYou888/Z-H264)** — pure-Pascal H.264 Baseline codec library: Annex-B stream Reader/Writer facade, slice-parallel multithreaded encoder, multithreaded decoder, Win64 x64 SIMD, GPL-3.0-or-later.
+  - **[Z-H265](https://github.com/PassByYou888/Z-H265)** — pure-Pascal H.265/HEVC intra-IRAP codec library: Annex-B stream Reader/Writer facade, 16x16-CTB intra encoder and decoder, slice-parallel multithreading and frame-batch decoding, Win64 x64 SIMD, GPL-3.0-or-later.
+- **Basic audio support libraries (audio codecs, mutually independent)**
+  - **[Z-MP3](https://github.com/PassByYou888/Z-MP3)** — standalone pure-Pascal MP3 codec library (MPEG-1 Layer III encoder + decoder with WAV / ID3 / Xing-LAME support).
+  - **[Z-AAC](https://github.com/PassByYou888/Z-AAC)** — standalone pure-Pascal AAC-LC codec library (ADTS / M4A / WAV I/O).
+  - **[Z-Flac](https://github.com/PassByYou888/Z-Flac)** — standalone pure-Pascal native FLAC codec library.
+  - **[Z-Opus](https://github.com/PassByYou888/Z-Opus)** — standalone pure-Pascal Opus (CELT-only) and Ogg Opus codec library.
+- **Build tool**: **[Z-PasMake / pmmake](https://github.com/PassByYou888/Z-PasMake)** — generates and builds the demo projects of these repositories.
+
+**Where this repository fits**: this repository (MiniAudioPortPascal) is the **application framework** on the audio side: it gathers the four **basic audio support libraries** (shipped here as `MA.MP3.*` / `MA.AAC.*` / `MA.FLAC.*` / `MA.Opus.*`) together with the MiniAudio engine, playback/capture, mixing and spatial audio. Towards video, the player in [Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit) uses a bundled MiniAudio playback subset and combines the video codec libraries [Z-H264](https://github.com/PassByYou888/Z-H264) and [Z-H265](https://github.com/PassByYou888/Z-H265) with the four audio codecs, MP4 / MKV / FLAC containers and RTSP/RTMP streaming into the full audio/video stack.
 
 ## Algorithms, copyright and patents
 
