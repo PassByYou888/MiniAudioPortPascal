@@ -149,7 +149,7 @@ Lazarus 的 `.lpi` 使用相对 `OtherUnitFiles` 指向 `src/`；Delphi 的 `.dp
   - 第 3 步：`PascalRewriteModelCli` + `PRP` 将 193 个 `Z.*` 单元 / include 重命名为 `MA.*`，同步更新库与 demo 的 `unit`、`uses`、`{$I}` 引用；`PRP` 日志以 `done.` 结束。
   - 第 4 步：`pmmake` 再次重建 31 个工程，重命名后编译 **31/31 通过**。
   - 本轮按用户要求**只做编译测试，不做运行测试**；demo 的运行时行为、各平台后端和编解码数值回归不在本轮结论内。
-- **截图与素材**：`demos/screenshots/` 收录来自原 Delphi demo 集和 Lazarus demo 集的 31 张已有界面截图，已用 `X:\Render` 的 MemoryRaster 光栅库自行编译的转换器转为质量 50 的 JPG，并删除原 PNG；全部按分组带逐张说明直接显示在根 `README.md` / `README_en.md` 末尾；`demos/**/Binary/` 只保留音频素材，不包含 `.exe`、`.log` 等编译或运行产物。截图界面文字保留原 demo 的 `Z.*` 标题与提示文本，与当前 `MA.*` 单元命名空间的对应关系见文档说明。
+- **截图与素材**：`demos/screenshots/` 收录来自原 Delphi demo 集和 Lazarus demo 集的 31 张已有界面截图，已用 MemoryRaster 光栅库自行编译的转换器转为质量 50 的 JPG，并删除原 PNG；全部按分组带逐张说明直接显示在根 `README.md` / `README_en.md` 末尾；`demos/**/Binary/` 只保留音频素材，不包含 `.exe`、`.log` 等编译或运行产物。截图界面文字保留原 demo 的 `Z.*` 标题与提示文本，与当前 `MA.*` 单元命名空间的对应关系见文档说明。
 - **可复现数据源**：本次实际使用的 CodeBuilder 导出配置保存在 [`source-data/codebuilder/MiniAudioPortPascal.code_cfg`](source-data/codebuilder/MiniAudioPortPascal.code_cfg)，PascalUnitRewriter 的任务单、工作区模型和 PRP 执行模型保存在 [`source-data/pascal-unit-rewriter/`](source-data/pascal-unit-rewriter/)，说明见 [`source-data/README.md`](source-data/README.md)。
 - **Demo 源码兼容修正**：S 盘 Delphi MP3 的 5 个窗体仍调用旧 API 名（`MP3ProbeWavSize` / `MP3ReadWav` / `MP3ProbeMp3`），已与当前 `MA.MP3` 和 Q 盘 FPC demo 对齐，改为带 `File` 后缀的 `MP3ProbeWavSizeFile` / `MP3ReadWavFile` / `MP3ProbeMp3File`。
 - **跨平台与依赖边界**：Windows 后端（WASAPI / WinMM）以及 FPC / Delphi Win64 编译链已验证；其他平台后端源码随库提供，但需要自行按 `docs/miniaudio-platforms.md` 配置并验证。部分高层单元（如 `MA.Sound` / `MA.Sound.MiniAudio`）依赖随仓库提供的 ZDB / MediaCenter / ObjectData 支撑单元。
