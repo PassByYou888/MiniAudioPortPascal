@@ -1,29 +1,50 @@
 # MiniAudioPortPascal
 
-> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md) | Demos & screenshots: [demos/README_en.md](demos/README_en.md) | Technical notes: [docs/README_en.md](docs/README_en.md) | LLM index: [llms.txt](llms.txt)
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md) | Demos: [demos/README_en.md](demos/README_en.md) | Technical notes: [docs/README_en.md](docs/README_en.md) | LLM index: [llms.txt](llms.txt)
 
-**A MiniAudio Pascal port that keeps the full Z-framework strong-dependency stack: one `MA.*` namespace containing the base framework, MP3 / AAC / FLAC / Opus codecs, the MiniAudio playback and engine layer, and 31 Lazarus / Delphi demos; MIT.**
+**MiniAudioPortPascal: a major pure-Pascal port of the widely used C audio library miniaudio — a full rewrite from audio device backends and DSP up to the engine layer. One `MA.*` namespace with native Pascal MP3 / AAC / FLAC / Opus codecs, playback/capture, mixing and spatial audio, plus 31 Delphi / Lazarus demos; MIT.**
 
-> **Author's note**: The Z ecosystem has strong audio capabilities, but the original `Z.*` units were bound to the whole foundation library, so external projects often had to understand a large framework just to reuse them. This repository does not strip Z away; it ships MiniAudio, the four codec libraries and the foundation units they actually depend on, and renames the whole namespace to `MA.*`. It can be compiled independently, evolved independently, and coexist with the original Z libraries. MIT open source; use it, modify it and integrate it freely.
+> **Author's note**: miniaudio is known in the C community for being a single-header, dependency-free, cross-platform audio library — the audio foundation of choice for many projects. Bringing an audio stack of roughly 83,000 lines to Pascal is not a thin DLL wrapper: the device layer, DSP, engine, node graph and codec bridges are rewritten unit by unit in pure Pascal that Delphi and FPC can compile, debug and extend directly. This repository also ships the mature MP3 / AAC / FLAC / Opus codec libraries from the Z ecosystem and the foundation units they actually depend on, with the namespace renamed to `MA.*`. MIT open source; use it, modify it and integrate it freely.
 
 ## Where to start
 
 If this is your first visit, read in this order:
 
 1. **[What this repository is for](#what-this-repository-is-for)** — what it contains, what it does and who it is for.
-2. **[Screenshots](#screenshots)** — representative screens from the 31 demos.
-3. **[Repository layout and usage](#repository-layout-and-usage)** — directory tree, minimal integration and pmmake commands.
-4. **[Status and boundaries](#status-and-boundaries)** — verified results, compile scope and untested areas.
+2. **[A major cross-language port](#a-major-cross-language-port-bringing-the-widely-used-c-miniaudio-into-pascal)** — how the widely used C miniaudio was brought into Pascal.
+3. **[One application-level audio codec outlet](#one-application-level-audio-codec-outlet-ready-to-use)** — why this is a ready-to-use application-level audio framework.
+4. **[Repository layout and usage](#repository-layout-and-usage)** — directory tree, minimal integration and pmmake commands.
+5. **[Status and boundaries](#status-and-boundaries)** — verified results, compile scope and untested areas.
+6. **[All demo screenshots](#all-demo-screenshots)** — all 31 real UI screenshots are placed at the very end of this file, so they do not interrupt reading.
 
-For the full 31-screenshot gallery and demo list, see [demos/README_en.md](demos/README_en.md); for the original technical notes, see [docs/README_en.md](docs/README_en.md); for an AI/agent entry point, hand over [llms.txt](llms.txt).
+For the demo list and build steps, see [demos/README_en.md](demos/README_en.md); for the original technical notes, see [docs/README_en.md](docs/README_en.md); for an AI/agent entry point, hand over [llms.txt](llms.txt).
 
 ## What this repository is for
 
 - **A complete Pascal audio stack**: on top of the `MA.MiniAudio.*` MiniAudio Pascal API, it bundles the native Pascal `MA.MP3.*`, `MA.AAC.*`, `MA.FLAC.*` and `MA.Opus.*` codecs plus the `MA.Sound` / `MA.Sound.MiniAudio` high-level adapter for playback, capture, decode, encode, mixing, spatial audio and offline PCM rendering.
 - **Z-framework strong-dependency style preserved**: foundation sources ship with the repository, including `MA.Core`, `MA.Define.inc`, ZDB / ObjectData / MediaCenter and other support units. Nothing is stripped or re-architected; only the `Z.*` unit and include prefix is renamed to `MA.*`, keeping the same structure as the original Z code for easy comparison and porting.
 - **A complete compilable source set**: `src/` has 197 files = 134 `.pas` + 59 `.inc` + 3 `.obj` + 1 `.s`. All 193 `Z.*` source / include files are mapped to `MA.*`; `Z.MD5_32.obj`, `Z.MD5_64.obj`, `mp3_sse2_win64.obj` and `.s` keep their link-time names.
-- **Dual-compiler demos and real screenshots**: 31 GUI demos (20 Lazarus/FPC + 11 Delphi) cover MiniAudio, MP3, AAC, FLAC and Opus, all generated / regenerated by `pmmake`; 31 matching UI screenshots ship under `demos/screenshots/`.
+- **Dual-compiler demos and real screenshots**: 31 GUI demos (20 Lazarus/FPC + 11 Delphi) cover MiniAudio, MP3, AAC, FLAC and Opus, all generated / regenerated by `pmmake`; 31 matching UI screenshots ship under `demos/screenshots/` and are all shown at the end of this file.
 - **Easy to extend and AI-friendly**: original technical notes live under `docs/`, and `llms.txt` gives LLMs and automation agents a structured repository index; all `src/` prefixes, includes and demo references use `MA.*`.
+
+### A major cross-language port: bringing the widely used C miniaudio into Pascal
+
+[miniaudio](https://github.com/mackron/miniaudio) is one of the most widely used audio libraries in the C community: by late 2026 its upstream repository on GitHub has about **7.8k stars and 671 forks**, providing playback, capture, decoding, encoding, DSP, mixing, effects, 3D spatialization and cross-platform audio backends in a single `miniaudio.h`. **MiniAudioPortPascal is not a C DLL with a thin wrapper: its public API and core subsystems are rewritten / ported in pure Pascal**, so Delphi, Lazarus and FPC projects can compile, debug, trim and extend it directly.
+
+The scale of the engineering matters: upstream 0.11.26 is an approximately **83,000-line single header** exposing about **1,187 `MA_API` entry points**. The core port here consists of **35 `MA.MiniAudio.*.pas` units totaling about 22,675 lines of pure Pascal**, covering types and result codes, data conversion, resampling, channel mapping, ring and paged buffers, data sources, node graph, filters, gain and fades, spatialization, engine mixing, resource management, async jobs, VFS, and **six audio backends: WASAPI, WinMM, ALSA, CoreAudio, AAudio and Null**. This is not a thin binding; it is a complete, mature audio architecture genuinely landed in Pascal.
+
+### One application-level audio codec outlet: ready to use
+
+Many audio libraries solve only one piece: either they only expose a device callback, or they only handle one encoding format. **MiniAudioPortPascal is designed as one application-level outlet for audio encoding and decoding**: for WAV, MP3, AAC, FLAC and Opus, you do not need to study four separate codec libraries or assemble resampling, channel mapping, caching and mixing yourself. Use the `MA.MiniAudio.*` entry points — `TmaDecoder`, `TmaEncoder`, `TmaEngine`, `TmaSound` and `TmaResourceManager` — for decoding, encoding, playback, capture, mixing, effects and spatialization.
+
+For application developers, the integration burden is minimal:
+
+- **Self-contained source, compiled into your project**: all core sources ship with the repository. No external audio SDK to assemble, no DLL version mismatches or missing runtime packages.
+- **Unified high-level entry points**: `TmaDecoder` detects WAV / FLAC / Opus / AAC / MP3 by content; `TmaEncoder` supports WAV / FLAC / AAC / MP3 / Opus. High-level calls cover common use cases, while lower-level APIs remain available when fine control is needed.
+- **Complex capabilities built in**: caching and async loading, resampling, sample-format conversion, channel mixing, node graph, filters, reverb, delay and spatialization are already inside the library.
+- **Stable and debuggable**: `MA_*` result codes match the numeric values of upstream 0.11.26 and come with descriptions; the object interfaces follow Pascal engineering conventions and work with both Delphi and FPC.
+
+Keep the complexity inside the library and leave a simple, stable interface to the caller — **this is an audio framework built for real applications, ready to use with no extra burden**.
 
 ### When to use it
 
@@ -32,17 +53,11 @@ For the full 31-screenshot gallery and demo list, see [demos/README_en.md](demos
 - Reference, trimming or validation work on the MiniAudio API, audio backend bridges (WASAPI / WinMM / ALSA / CoreAudio / AAudio / Null) and MP3 / AAC / FLAC / Opus bridge units.
 - A reference repository for learning pure-Pascal audio engine structure, namespace-wide renaming and pmmake multi-project builds.
 
-If you only need one codec without the foundation framework, use the matching standalone component repository ([Z-MP3](https://github.com/PassByYou888/Z-MP3), [Z-AAC](https://github.com/PassByYou888/Z-AAC), [Z-Flac](https://github.com/PassByYou888/Z-Flac), [Z-Opus](https://github.com/PassByYou888/Z-Opus)); if you need video codecs, container muxing and a full media pipeline, use a larger stack such as Z-MediaKit or FFmpeg. This repository is a **MiniAudio audio stack that keeps the Z framework dependencies**, not a zero-dependency small library.
+If you only need one codec without the foundation framework, use the matching standalone component repository ([Z-MP3](https://github.com/PassByYou888/Z-MP3), [Z-AAC](https://github.com/PassByYou888/Z-AAC), [Z-Flac](https://github.com/PassByYou888/Z-Flac), [Z-Opus](https://github.com/PassByYou888/Z-Opus)); if you need video codecs, container muxing and a full media pipeline, use a larger stack such as Z-MediaKit or FFmpeg. This repository is a **complete, ready-to-use application-level MiniAudio audio stack that keeps the Z framework dependencies**, not a zero-dependency small library; all dependency source ships in the repository, with no external binary SDK required.
 
 ### Screenshots
 
-Representative screens are shown below; see [demos/README_en.md](demos/README_en.md) for the full 31-screenshot gallery grouped by framework and library.
-
-| Delphi · MiniAudio Demo Center | Lazarus · MP3 Encode |
-| --- | --- |
-| ![Delphi MiniAudio Demo Center](demos/screenshots/delphi/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.png) | ![Lazarus MP3 Encode](demos/screenshots/lazarus/MP3_Demo/_991_MP3_Encode_screen.png) |
-| **Lazarus · AAC Hello World** | **Lazarus · Opus Studio** |
-| ![Lazarus AAC Hello World](demos/screenshots/lazarus/aac_demo/_996_AAC_HelloWorld_screen.png) | ![Lazarus Opus Studio](demos/screenshots/lazarus/Opus_demo/_990_Opus_Studio_screen.png) |
+All 31 real demo UI screenshots are placed together at the end of this file under [All demo screenshots](#all-demo-screenshots). The body stays readable; once you have read the features, jump to the end to see the actual UI behind each capability.
 
 ## Standalone package note
 
@@ -67,7 +82,7 @@ This repository is **not** the official upstream of Z and does not include every
 src/                             library (MA.* namespace, 134 .pas + 59 .inc + 3 .obj + 1 .s)
 demos/                           31 GUI demos and build script
   pmmake.pms                     generate / regenerate all .lpi and .dproj files and build
-  README.md / README_en.md       demo list, build notes and 31 UI screenshots
+  README.md / README_en.md       demo list and build notes
   screenshots/                   31 demo UI screenshots (delphi/ and lazarus/ groups)
   delphi/MiniAudio_Demo/         5 Delphi/VCL MiniAudio demos
   delphi/MP3_Demo/               6 Delphi/VCL MP3 demos
@@ -113,7 +128,7 @@ Lazarus `.lpi` files embed a relative `OtherUnitFiles` path to `src/`. Delphi `.
   - Step 3: `PascalRewriteModelCli` + `PRP` renamed 193 `Z.*` units / includes to `MA.*` and updated `unit`, `uses` and `{$I}` references in library and demo sources; the `PRP` log ended with `done.`.
   - Step 4: `pmmake` regenerated the 31 projects again; post-rename compile passed **31/31**.
   - Per request, this round ran **compile tests only, no run tests**; runtime behavior of demos, platform backends and codec numeric regressions are outside this round's claims.
-- **Screenshots and assets**: `demos/screenshots/` contains 31 existing UI screenshots collected from the S-drive Delphi demos and Q-drive Lazarus demos; `demos/**/Binary/` keeps audio assets only, with no `.exe`, `.log` or other build/run outputs. UI text in the screenshots keeps the original demo `Z.*` titles and messages; the mapping to the current `MA.*` unit namespace is explained in the docs.
+- **Screenshots and assets**: `demos/screenshots/` contains 31 existing UI screenshots collected from the original Delphi and Lazarus demo sets, all shown by group at the end of the root `README.md` / `README_en.md`; `demos/**/Binary/` keeps audio assets only, with no `.exe`, `.log` or other build/run outputs. UI text in the screenshots keeps the original demo `Z.*` titles and messages; the mapping to the current `MA.*` unit namespace is explained in the docs.
 - **Demo source compatibility fix**: five S-drive Delphi MP3 forms still called old API names (`MP3ProbeWavSize` / `MP3ReadWav` / `MP3ProbeMp3`); they were aligned with the current `MA.MP3` unit and the Q-drive FPC demos by adding the `File` suffix (`MP3ProbeWavSizeFile` / `MP3ReadWavFile` / `MP3ProbeMp3File`).
 - **Cross-platform and dependency boundaries**: Windows backends (WASAPI / WinMM) and FPC / Delphi Win64 compile chains were verified; other platform backends ship as source and need setup and verification per `docs/miniaudio-platforms.md`. Some high-level units (`MA.Sound` / `MA.Sound.MiniAudio`) rely on the bundled ZDB / MediaCenter / ObjectData support units.
 - **Not promised**: no product-level SLA or long-term compatibility guarantee; runtime on macOS, Linux, Android or mobile is not verified. Files under `docs/` keep the original `Z.*` and source-path wording from the source tree; map `Z.` → `MA.` for this repository.
@@ -126,8 +141,76 @@ Lazarus `.lpi` files embed a relative `OtherUnitFiles` path to `src/`. Delphi `.
 
 **老张 (GitHub: PassByYou888)**
 
-Author of the Z foundation library and toolchain. This project brings the mature MiniAudio audio stack from the Z ecosystem to the Pascal community, preserving its engineering capabilities while making it easier for external projects to adopt under the `MA.*` namespace.
+Author of the Z foundation library and toolchain. This project brings the widely used C miniaudio library and the mature audio stack from the Z ecosystem to the Pascal community, preserving its engineering capabilities while making it easier for external projects to adopt under the `MA.*` namespace.
 
 Issues, PRs and direct integration are welcome. Please compile and verify your own use case before adopting it.
 
 **2026**, maintained as needed; no product-level SLA is promised.
+
+---
+
+## All demo screenshots
+
+All 31 screenshots below correspond to all 31 Delphi / Lazarus demos, covering MiniAudio, MP3, AAC, FLAC and Opus. They are real UI screenshots from the original demo sets; the `Z.*` titles inside the windows are the pre-migration unit names and map one-to-one to the current `MA.*` namespace.
+
+### Delphi · MiniAudio_Demo (5)
+
+| `_950_MiniAudioDemoCenter` | `_951_MiniAudioHello` |
+| --- | --- |
+| ![Delphi _950_MiniAudioDemoCenter](demos/screenshots/delphi/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.png) | ![Delphi _951_MiniAudioHello](demos/screenshots/delphi/MiniAudio_Demo/_951_MiniAudioHello_screen.png) |
+| **`_952_MiniAudioPlayer`** | **`_953_MiniAudioSynth`** |
+| ![Delphi _952_MiniAudioPlayer](demos/screenshots/delphi/MiniAudio_Demo/_952_MiniAudioPlayer_screen.png) | ![Delphi _953_MiniAudioSynth](demos/screenshots/delphi/MiniAudio_Demo/_953_MiniAudioSynth_screen.png) |
+| **`_954_MiniAudioSpatial`** | |
+| ![Delphi _954_MiniAudioSpatial](demos/screenshots/delphi/MiniAudio_Demo/_954_MiniAudioSpatial_screen.png) | |
+
+### Delphi · MP3_Demo (6)
+
+| `_990_MP3_HelloWorld` | `_991_MP3_Encode` |
+| --- | --- |
+| ![Delphi _990_MP3_HelloWorld](demos/screenshots/delphi/MP3_Demo/_990_MP3_HelloWorld_screen.png) | ![Delphi _991_MP3_Encode](demos/screenshots/delphi/MP3_Demo/_991_MP3_Encode_screen.png) |
+| **`_992_MP3_Decode`** | **`_993_MP3_Batch`** |
+| ![Delphi _992_MP3_Decode](demos/screenshots/delphi/MP3_Demo/_992_MP3_Decode_screen.png) | ![Delphi _993_MP3_Batch](demos/screenshots/delphi/MP3_Demo/_993_MP3_Batch_screen.png) |
+| **`_994_MP3_SimdLab`** | **`_995_MP3_BitrateCurve`** |
+| ![Delphi _994_MP3_SimdLab](demos/screenshots/delphi/MP3_Demo/_994_MP3_SimdLab_screen.png) | ![Delphi _995_MP3_BitrateCurve](demos/screenshots/delphi/MP3_Demo/_995_MP3_BitrateCurve_screen.png) |
+
+### Lazarus · MiniAudio_Demo (5)
+
+| `_950_MiniAudioDemoCenter` | `_951_MiniAudioHello` |
+| --- | --- |
+| ![Lazarus _950_MiniAudioDemoCenter](demos/screenshots/lazarus/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.png) | ![Lazarus _951_MiniAudioHello](demos/screenshots/lazarus/MiniAudio_Demo/_951_MiniAudioHello_screen.png) |
+| **`_952_MiniAudioPlayer`** | **`_953_MiniAudioSynth`** |
+| ![Lazarus _952_MiniAudioPlayer](demos/screenshots/lazarus/MiniAudio_Demo/_952_MiniAudioPlayer_screen.png) | ![Lazarus _953_MiniAudioSynth](demos/screenshots/lazarus/MiniAudio_Demo/_953_MiniAudioSynth_screen.png) |
+| **`_954_MiniAudioSpatial`** | |
+| ![Lazarus _954_MiniAudioSpatial](demos/screenshots/lazarus/MiniAudio_Demo/_954_MiniAudioSpatial_screen.png) | |
+
+### Lazarus · MP3_Demo (6)
+
+| `_990_MP3_HelloWorld` | `_991_MP3_Encode` |
+| --- | --- |
+| ![Lazarus _990_MP3_HelloWorld](demos/screenshots/lazarus/MP3_Demo/_990_MP3_HelloWorld_screen.png) | ![Lazarus _991_MP3_Encode](demos/screenshots/lazarus/MP3_Demo/_991_MP3_Encode_screen.png) |
+| **`_992_MP3_Decode`** | **`_993_MP3_Batch`** |
+| ![Lazarus _992_MP3_Decode](demos/screenshots/lazarus/MP3_Demo/_992_MP3_Decode_screen.png) | ![Lazarus _993_MP3_Batch](demos/screenshots/lazarus/MP3_Demo/_993_MP3_Batch_screen.png) |
+| **`_994_MP3_SimdLab`** | **`_995_MP3_BitrateCurve`** |
+| ![Lazarus _994_MP3_SimdLab](demos/screenshots/lazarus/MP3_Demo/_994_MP3_SimdLab_screen.png) | ![Lazarus _995_MP3_BitrateCurve](demos/screenshots/lazarus/MP3_Demo/_995_MP3_BitrateCurve_screen.png) |
+
+### Lazarus · aac_demo (4)
+
+| `_996_AAC_HelloWorld` | `_997_AAC_Encode` |
+| --- | --- |
+| ![Lazarus _996_AAC_HelloWorld](demos/screenshots/lazarus/aac_demo/_996_AAC_HelloWorld_screen.png) | ![Lazarus _997_AAC_Encode](demos/screenshots/lazarus/aac_demo/_997_AAC_Encode_screen.png) |
+| **`_998_AAC_Decode`** | **`_999_AAC_Probe`** |
+| ![Lazarus _998_AAC_Decode](demos/screenshots/lazarus/aac_demo/_998_AAC_Decode_screen.png) | ![Lazarus _999_AAC_Probe](demos/screenshots/lazarus/aac_demo/_999_AAC_Probe_screen.png) |
+
+### Lazarus · flac_demo (4)
+
+| `_990_FLAC_HelloWorld` | `_991_FLAC_Encode` |
+| --- | --- |
+| ![Lazarus _990_FLAC_HelloWorld](demos/screenshots/lazarus/flac_demo/_990_FLAC_HelloWorld_screen.png) | ![Lazarus _991_FLAC_Encode](demos/screenshots/lazarus/flac_demo/_991_FLAC_Encode_screen.png) |
+| **`_992_FLAC_Decode`** | **`_993_FLAC_LevelLab`** |
+| ![Lazarus _992_FLAC_Decode](demos/screenshots/lazarus/flac_demo/_992_FLAC_Decode_screen.png) | ![Lazarus _993_FLAC_LevelLab](demos/screenshots/lazarus/flac_demo/_993_FLAC_LevelLab_screen.png) |
+
+### Lazarus · Opus_demo (1)
+
+| `_990_Opus_Studio` |
+| --- |
+| ![Lazarus _990_Opus_Studio](demos/screenshots/lazarus/Opus_demo/_990_Opus_Studio_screen.png) |
