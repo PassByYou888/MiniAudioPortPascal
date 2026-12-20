@@ -1,4 +1,4 @@
-# MiniAudioPortPascal
+﻿# MiniAudioPortPascal
 
 > Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md) | Demos: [demos/README_en.md](demos/README_en.md) | Technical notes: [docs/README_en.md](docs/README_en.md) | LLM index: [llms.txt](llms.txt)
 
@@ -83,7 +83,7 @@ src/                             library (MA.* namespace, 134 .pas + 59 .inc + 3
 demos/                           31 GUI demos and build script
   pmmake.pms                     generate / regenerate all .lpi and .dproj files and build
   README.md / README_en.md       demo list and build notes
-  screenshots/                   31 demo UI screenshots (delphi/ and lazarus/ groups)
+  screenshots/                   31 JPG demo UI screenshots (delphi/ and lazarus/ groups, quality 50)
   delphi/MiniAudio_Demo/         5 Delphi/VCL MiniAudio demos
   delphi/MP3_Demo/               6 Delphi/VCL MP3 demos
   lazarus/MiniAudio_Demo/        5 Lazarus/LCL MiniAudio demos
@@ -94,6 +94,8 @@ demos/                           31 GUI demos and build script
 docs/                            original technical notes and bilingual documentation index
 README.md                        Chinese overview
 README_en.md                     English overview (this file)
+source-data/                     original inputs for the three-step toolchain (CodeBuilder config and PascalUnitRewriter job / OX2)
+  README.md / README_en.md       source-data notes
 llms.txt                         structured repository index for LLMs and automation agents
 LICENSE                          MIT license
 ```
@@ -128,7 +130,8 @@ Lazarus `.lpi` files embed a relative `OtherUnitFiles` path to `src/`. Delphi `.
   - Step 3: `PascalRewriteModelCli` + `PRP` renamed 193 `Z.*` units / includes to `MA.*` and updated `unit`, `uses` and `{$I}` references in library and demo sources; the `PRP` log ended with `done.`.
   - Step 4: `pmmake` regenerated the 31 projects again; post-rename compile passed **31/31**.
   - Per request, this round ran **compile tests only, no run tests**; runtime behavior of demos, platform backends and codec numeric regressions are outside this round's claims.
-- **Screenshots and assets**: `demos/screenshots/` contains 31 existing UI screenshots collected from the original Delphi and Lazarus demo sets, all shown by group at the end of the root `README.md` / `README_en.md`; `demos/**/Binary/` keeps audio assets only, with no `.exe`, `.log` or other build/run outputs. UI text in the screenshots keeps the original demo `Z.*` titles and messages; the mapping to the current `MA.*` unit namespace is explained in the docs.
+- **Screenshots and assets**: `demos/screenshots/` contains 31 existing UI screenshots collected from the original Delphi and Lazarus demo sets. They were converted to JPG at quality 50 by a converter compiled from the `X:\Render` MemoryRaster raster library, the original PNGs were removed, and all 31 are shown with a per-image caption at the end of the root `README.md` / `README_en.md`; `demos/**/Binary/` keeps audio assets only, with no `.exe`, `.log` or other build/run outputs. UI text in the screenshots keeps the original demo `Z.*` titles and messages; the mapping to the current `MA.*` unit namespace is explained in the docs.
+- **Reproducible source data**: the CodeBuilder export config used in this build is stored at [`source-data/codebuilder/MiniAudioPortPascal.code_cfg`](source-data/codebuilder/MiniAudioPortPascal.code_cfg); the PascalUnitRewriter job spec, workspace model and PRP execution model are under [`source-data/pascal-unit-rewriter/`](source-data/pascal-unit-rewriter/), with notes in [`source-data/README_en.md`](source-data/README_en.md).
 - **Demo source compatibility fix**: five S-drive Delphi MP3 forms still called old API names (`MP3ProbeWavSize` / `MP3ReadWav` / `MP3ProbeMp3`); they were aligned with the current `MA.MP3` unit and the Q-drive FPC demos by adding the `File` suffix (`MP3ProbeWavSizeFile` / `MP3ReadWavFile` / `MP3ProbeMp3File`).
 - **Cross-platform and dependency boundaries**: Windows backends (WASAPI / WinMM) and FPC / Delphi Win64 compile chains were verified; other platform backends ship as source and need setup and verification per `docs/miniaudio-platforms.md`. Some high-level units (`MA.Sound` / `MA.Sound.MiniAudio`) rely on the bundled ZDB / MediaCenter / ObjectData support units.
 - **Not promised**: no product-level SLA or long-term compatibility guarantee; runtime on macOS, Linux, Android or mobile is not verified. Files under `docs/` keep the original `Z.*` and source-path wording from the source tree; map `Z.` → `MA.` for this repository.
@@ -151,66 +154,142 @@ Issues, PRs and direct integration are welcome. Please compile and verify your o
 
 ## All demo screenshots
 
-All 31 screenshots below correspond to all 31 Delphi / Lazarus demos, covering MiniAudio, MP3, AAC, FLAC and Opus. They are real UI screenshots from the original demo sets; the `Z.*` titles inside the windows are the pre-migration unit names and map one-to-one to the current `MA.*` namespace.
+All 31 screenshots below correspond to all 31 Delphi / Lazarus demos, covering MiniAudio, MP3, AAC, FLAC and Opus. They are stored as JPG (quality 50) and shown directly on this page; the `Z.*` titles inside the windows are the pre-migration unit names and map one-to-one to the current `MA.*` namespace.
 
 ### Delphi · MiniAudio_Demo (5)
 
-| `_950_MiniAudioDemoCenter` | `_951_MiniAudioHello` |
-| --- | --- |
-| ![Delphi _950_MiniAudioDemoCenter](demos/screenshots/delphi/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.png) | ![Delphi _951_MiniAudioHello](demos/screenshots/delphi/MiniAudio_Demo/_951_MiniAudioHello_screen.png) |
-| **`_952_MiniAudioPlayer`** | **`_953_MiniAudioSynth`** |
-| ![Delphi _952_MiniAudioPlayer](demos/screenshots/delphi/MiniAudio_Demo/_952_MiniAudioPlayer_screen.png) | ![Delphi _953_MiniAudioSynth](demos/screenshots/delphi/MiniAudio_Demo/_953_MiniAudioSynth_screen.png) |
-| **`_954_MiniAudioSpatial`** | |
-| ![Delphi _954_MiniAudioSpatial](demos/screenshots/delphi/MiniAudio_Demo/_954_MiniAudioSpatial_screen.png) | |
+**_950_MiniAudioDemoCenter — MiniAudio Demo Center: the hub for the four short MiniAudio lessons — choose Hello / Player / Synth / Spatial.**
+
+![delphi _950_MiniAudioDemoCenter](demos/screenshots/delphi/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.jpg)
+
+**_951_MiniAudioHello — Lesson 1 "Hello World": minimal audio device initialisation and playback — a sound with very few calls.**
+
+![delphi _951_MiniAudioHello](demos/screenshots/delphi/MiniAudio_Demo/_951_MiniAudioHello_screen.jpg)
+
+**_952_MiniAudioPlayer — Lesson 2 "Player": play a selected audio file through a decoder + device.**
+
+![delphi _952_MiniAudioPlayer](demos/screenshots/delphi/MiniAudio_Demo/_952_MiniAudioPlayer_screen.jpg)
+
+**_953_MiniAudioSynth — Lesson 3 "Synth": real-time synthesis of a 48 kHz / stereo / 440 Hz tone and waveform.**
+
+![delphi _953_MiniAudioSynth](demos/screenshots/delphi/MiniAudio_Demo/_953_MiniAudioSynth_screen.jpg)
+
+**_954_MiniAudioSpatial — Lesson 4 "Spatial": single-source / single-listener spatial audio positioning and Doppler demo.**
+
+![delphi _954_MiniAudioSpatial](demos/screenshots/delphi/MiniAudio_Demo/_954_MiniAudioSpatial_screen.jpg)
 
 ### Delphi · MP3_Demo (6)
 
-| `_990_MP3_HelloWorld` | `_991_MP3_Encode` |
-| --- | --- |
-| ![Delphi _990_MP3_HelloWorld](demos/screenshots/delphi/MP3_Demo/_990_MP3_HelloWorld_screen.png) | ![Delphi _991_MP3_Encode](demos/screenshots/delphi/MP3_Demo/_991_MP3_Encode_screen.png) |
-| **`_992_MP3_Decode`** | **`_993_MP3_Batch`** |
-| ![Delphi _992_MP3_Decode](demos/screenshots/delphi/MP3_Demo/_992_MP3_Decode_screen.png) | ![Delphi _993_MP3_Batch](demos/screenshots/delphi/MP3_Demo/_993_MP3_Batch_screen.png) |
-| **`_994_MP3_SimdLab`** | **`_995_MP3_BitrateCurve`** |
-| ![Delphi _994_MP3_SimdLab](demos/screenshots/delphi/MP3_Demo/_994_MP3_SimdLab_screen.png) | ![Delphi _995_MP3_BitrateCurve](demos/screenshots/delphi/MP3_Demo/_995_MP3_BitrateCurve_screen.png) |
+**_990_MP3_HelloWorld — MP3 Hello World: minimal self-test that runs an MP3 encode / decode round trip and shows the result (SSE option).**
+
+![delphi _990_MP3_HelloWorld](demos/screenshots/delphi/MP3_Demo/_990_MP3_HelloWorld_screen.jpg)
+
+**_991_MP3_Encode — MP3 Encoder: encode WAV to MP3 with a selectable target bitrate.**
+
+![delphi _991_MP3_Encode](demos/screenshots/delphi/MP3_Demo/_991_MP3_Encode_screen.jpg)
+
+**_992_MP3_Decode — MP3 Decoder: decode MP3 back to WAV.**
+
+![delphi _992_MP3_Decode](demos/screenshots/delphi/MP3_Demo/_992_MP3_Decode_screen.jpg)
+
+**_993_MP3_Batch — MP3 Batch: convert MP3 files in bulk by folder.**
+
+![delphi _993_MP3_Batch](demos/screenshots/delphi/MP3_Demo/_993_MP3_Batch_screen.jpg)
+
+**_994_MP3_SimdLab — MP3 SIMD Lab: benchmark the SIMD assembly kernels.**
+
+![delphi _994_MP3_SimdLab](demos/screenshots/delphi/MP3_Demo/_994_MP3_SimdLab_screen.jpg)
+
+**_995_MP3_BitrateCurve — MP3 Bitrate Curve: compare output size and distortion across bitrates.**
+
+![delphi _995_MP3_BitrateCurve](demos/screenshots/delphi/MP3_Demo/_995_MP3_BitrateCurve_screen.jpg)
 
 ### Lazarus · MiniAudio_Demo (5)
 
-| `_950_MiniAudioDemoCenter` | `_951_MiniAudioHello` |
-| --- | --- |
-| ![Lazarus _950_MiniAudioDemoCenter](demos/screenshots/lazarus/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.png) | ![Lazarus _951_MiniAudioHello](demos/screenshots/lazarus/MiniAudio_Demo/_951_MiniAudioHello_screen.png) |
-| **`_952_MiniAudioPlayer`** | **`_953_MiniAudioSynth`** |
-| ![Lazarus _952_MiniAudioPlayer](demos/screenshots/lazarus/MiniAudio_Demo/_952_MiniAudioPlayer_screen.png) | ![Lazarus _953_MiniAudioSynth](demos/screenshots/lazarus/MiniAudio_Demo/_953_MiniAudioSynth_screen.png) |
-| **`_954_MiniAudioSpatial`** | |
-| ![Lazarus _954_MiniAudioSpatial](demos/screenshots/lazarus/MiniAudio_Demo/_954_MiniAudioSpatial_screen.png) | |
+**_950_MiniAudioDemoCenter — MiniAudio Demo Center: the hub for the four short MiniAudio lessons — choose Hello / Player / Synth / Spatial.**
+
+![lazarus _950_MiniAudioDemoCenter](demos/screenshots/lazarus/MiniAudio_Demo/_950_MiniAudioDemoCenter_screen.jpg)
+
+**_951_MiniAudioHello — Lesson 1 "Hello World": minimal audio device initialisation and playback — a sound with very few calls.**
+
+![lazarus _951_MiniAudioHello](demos/screenshots/lazarus/MiniAudio_Demo/_951_MiniAudioHello_screen.jpg)
+
+**_952_MiniAudioPlayer — Lesson 2 "Player": play a selected audio file through a decoder + device.**
+
+![lazarus _952_MiniAudioPlayer](demos/screenshots/lazarus/MiniAudio_Demo/_952_MiniAudioPlayer_screen.jpg)
+
+**_953_MiniAudioSynth — Lesson 3 "Synth": real-time synthesis of a 48 kHz / stereo / 440 Hz tone and waveform.**
+
+![lazarus _953_MiniAudioSynth](demos/screenshots/lazarus/MiniAudio_Demo/_953_MiniAudioSynth_screen.jpg)
+
+**_954_MiniAudioSpatial — Lesson 4 "Spatial": single-source / single-listener spatial audio positioning and Doppler demo.**
+
+![lazarus _954_MiniAudioSpatial](demos/screenshots/lazarus/MiniAudio_Demo/_954_MiniAudioSpatial_screen.jpg)
 
 ### Lazarus · MP3_Demo (6)
 
-| `_990_MP3_HelloWorld` | `_991_MP3_Encode` |
-| --- | --- |
-| ![Lazarus _990_MP3_HelloWorld](demos/screenshots/lazarus/MP3_Demo/_990_MP3_HelloWorld_screen.png) | ![Lazarus _991_MP3_Encode](demos/screenshots/lazarus/MP3_Demo/_991_MP3_Encode_screen.png) |
-| **`_992_MP3_Decode`** | **`_993_MP3_Batch`** |
-| ![Lazarus _992_MP3_Decode](demos/screenshots/lazarus/MP3_Demo/_992_MP3_Decode_screen.png) | ![Lazarus _993_MP3_Batch](demos/screenshots/lazarus/MP3_Demo/_993_MP3_Batch_screen.png) |
-| **`_994_MP3_SimdLab`** | **`_995_MP3_BitrateCurve`** |
-| ![Lazarus _994_MP3_SimdLab](demos/screenshots/lazarus/MP3_Demo/_994_MP3_SimdLab_screen.png) | ![Lazarus _995_MP3_BitrateCurve](demos/screenshots/lazarus/MP3_Demo/_995_MP3_BitrateCurve_screen.png) |
+**_990_MP3_HelloWorld — MP3 Hello World: minimal self-test that runs an MP3 encode / decode round trip and shows the result (SSE option).**
+
+![lazarus _990_MP3_HelloWorld](demos/screenshots/lazarus/MP3_Demo/_990_MP3_HelloWorld_screen.jpg)
+
+**_991_MP3_Encode — MP3 Encoder: encode WAV to MP3 with a selectable target bitrate.**
+
+![lazarus _991_MP3_Encode](demos/screenshots/lazarus/MP3_Demo/_991_MP3_Encode_screen.jpg)
+
+**_992_MP3_Decode — MP3 Decoder: decode MP3 back to WAV.**
+
+![lazarus _992_MP3_Decode](demos/screenshots/lazarus/MP3_Demo/_992_MP3_Decode_screen.jpg)
+
+**_993_MP3_Batch — MP3 Batch: convert MP3 files in bulk by folder.**
+
+![lazarus _993_MP3_Batch](demos/screenshots/lazarus/MP3_Demo/_993_MP3_Batch_screen.jpg)
+
+**_994_MP3_SimdLab — MP3 SIMD Lab: benchmark the SIMD assembly kernels.**
+
+![lazarus _994_MP3_SimdLab](demos/screenshots/lazarus/MP3_Demo/_994_MP3_SimdLab_screen.jpg)
+
+**_995_MP3_BitrateCurve — MP3 Bitrate Curve: compare output size and distortion across bitrates.**
+
+![lazarus _995_MP3_BitrateCurve](demos/screenshots/lazarus/MP3_Demo/_995_MP3_BitrateCurve_screen.jpg)
 
 ### Lazarus · aac_demo (4)
 
-| `_996_AAC_HelloWorld` | `_997_AAC_Encode` |
-| --- | --- |
-| ![Lazarus _996_AAC_HelloWorld](demos/screenshots/lazarus/aac_demo/_996_AAC_HelloWorld_screen.png) | ![Lazarus _997_AAC_Encode](demos/screenshots/lazarus/aac_demo/_997_AAC_Encode_screen.png) |
-| **`_998_AAC_Decode`** | **`_999_AAC_Probe`** |
-| ![Lazarus _998_AAC_Decode](demos/screenshots/lazarus/aac_demo/_998_AAC_Decode_screen.png) | ![Lazarus _999_AAC_Probe](demos/screenshots/lazarus/aac_demo/_999_AAC_Probe_screen.png) |
+**_996_AAC_HelloWorld — AAC Hello World: encode, decode and measure AAC; the result area shows PASS.**
+
+![lazarus _996_AAC_HelloWorld](demos/screenshots/lazarus/aac_demo/_996_AAC_HelloWorld_screen.jpg)
+
+**_997_AAC_Encode — AAC Encode: encode PCM / WAV to AAC with a selectable target bitrate.**
+
+![lazarus _997_AAC_Encode](demos/screenshots/lazarus/aac_demo/_997_AAC_Encode_screen.jpg)
+
+**_998_AAC_Decode — AAC Decode: probe an ADTS stream and decode it back to WAV.**
+
+![lazarus _998_AAC_Decode](demos/screenshots/lazarus/aac_demo/_998_AAC_Decode_screen.jpg)
+
+**_999_AAC_Probe — AAC ADTS Probe: inspect ADTS frames and run decode measurements.**
+
+![lazarus _999_AAC_Probe](demos/screenshots/lazarus/aac_demo/_999_AAC_Probe_screen.jpg)
 
 ### Lazarus · flac_demo (4)
 
-| `_990_FLAC_HelloWorld` | `_991_FLAC_Encode` |
-| --- | --- |
-| ![Lazarus _990_FLAC_HelloWorld](demos/screenshots/lazarus/flac_demo/_990_FLAC_HelloWorld_screen.png) | ![Lazarus _991_FLAC_Encode](demos/screenshots/lazarus/flac_demo/_991_FLAC_Encode_screen.png) |
-| **`_992_FLAC_Decode`** | **`_993_FLAC_LevelLab`** |
-| ![Lazarus _992_FLAC_Decode](demos/screenshots/lazarus/flac_demo/_992_FLAC_Decode_screen.png) | ![Lazarus _993_FLAC_LevelLab](demos/screenshots/lazarus/flac_demo/_993_FLAC_LevelLab_screen.png) |
+**_990_FLAC_HelloWorld — FLAC Hello World: FLAC encode / decode round-trip self-test.**
+
+![lazarus _990_FLAC_HelloWorld](demos/screenshots/lazarus/flac_demo/_990_FLAC_HelloWorld_screen.jpg)
+
+**_991_FLAC_Encode — FLAC Encode Workbench: encode WAV to FLAC with Level 0..8, Block size and VORBIS_COMMENT options.**
+
+![lazarus _991_FLAC_Encode](demos/screenshots/lazarus/flac_demo/_991_FLAC_Encode_screen.jpg)
+
+**_992_FLAC_Decode — FLAC Decode Workbench: read FLAC header information, decode to WAV and verify.**
+
+![lazarus _992_FLAC_Decode](demos/screenshots/lazarus/flac_demo/_992_FLAC_Decode_screen.jpg)
+
+**_993_FLAC_LevelLab — FLAC Compression Level Lab: test compression levels 0..8 one by one and verify each result.**
+
+![lazarus _993_FLAC_LevelLab](demos/screenshots/lazarus/flac_demo/_993_FLAC_LevelLab_screen.jpg)
 
 ### Lazarus · Opus_demo (1)
 
-| `_990_Opus_Studio` |
-| --- |
-| ![Lazarus _990_Opus_Studio](demos/screenshots/lazarus/Opus_demo/_990_Opus_Studio_screen.png) |
+**_990_Opus_Studio — Opus CELT Codec Studio: choose channels, frame size (2.5/5/10/20 ms) and bitrate, run an encode→decode round trip and save packets and measurements.**
+
+![lazarus _990_Opus_Studio](demos/screenshots/lazarus/Opus_demo/_990_Opus_Studio_screen.jpg)
