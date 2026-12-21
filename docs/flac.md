@@ -6,16 +6,14 @@ ships with a WAV / PCM stream facade in `Z.FLAC.pas`.
 
 ## Units
 
-| Unit | Responsibility |
-| --- | --- |
-| `Z.FLAC.Types.pas` | Shared constants, FLAC error codes, sample buffers, `TFLACStreamInfo`, `TFLACMetadata`, MD5 digest helpers. |
-| `Z.FLAC.CRC.pas` | FLAC CRC-8 (frame header) and CRC-16 (frame footer) tables and helpers. |
-| `Z.FLAC.BitIO.pas` | MSB-first bit reader and bit writer used by frames, residuals and metadata. |
-| `Z.FLAC.MD5.pas` | MD5 context and digest calculation for PCM integrity. |
-| `Z.FLAC.Metadata.pas` | Metadata block header parsing and writing, `STREAMINFO`, `VORBIS_COMMENT`, and STREAMINFO back-patching for seekable streams. |
-| `Z.FLAC.Decoder.pas` | Native FLAC frame decoder: fixed and variable block sizes, CONSTANT / VERBATIM / FIXED / LPC subframes, Rice / Rice2 / escape residuals, CRC checks, channel decorrelation. |
-| `Z.FLAC.Encoder.pas` | Native FLAC encoder: fixed block sizes, CONSTANT / VERBATIM / FIXED / LPC subframes, four stereo decorrelation modes, Rice / escape residual coding, STREAMINFO placeholder patched at the end. |
-| `Z.FLAC.pas` | High-level facade: WAV probing and read/write (8/16/24/32-bit PCM, plain or `WAVE_FORMAT_EXTENSIBLE`), file and memory-stream encode/decode, STREAMINFO probing. |
+- **`Z.FLAC.Types.pas`** — Shared constants, FLAC error codes, sample buffers, `TFLACStreamInfo`, `TFLACMetadata`, MD5 digest helpers.
+- **`Z.FLAC.CRC.pas`** — FLAC CRC-8 (frame header) and CRC-16 (frame footer) tables and helpers.
+- **`Z.FLAC.BitIO.pas`** — MSB-first bit reader and bit writer used by frames, residuals and metadata.
+- **`Z.FLAC.MD5.pas`** — MD5 context and digest calculation for PCM integrity.
+- **`Z.FLAC.Metadata.pas`** — Metadata block header parsing and writing, `STREAMINFO`, `VORBIS_COMMENT`, and STREAMINFO back-patching for seekable streams.
+- **`Z.FLAC.Decoder.pas`** — Native FLAC frame decoder: fixed and variable block sizes, CONSTANT / VERBATIM / FIXED / LPC subframes, Rice / Rice2 / escape residuals, CRC checks, channel decorrelation.
+- **`Z.FLAC.Encoder.pas`** — Native FLAC encoder: fixed block sizes, CONSTANT / VERBATIM / FIXED / LPC subframes, four stereo decorrelation modes, Rice / escape residual coding, STREAMINFO placeholder patched at the end.
+- **`Z.FLAC.pas`** — High-level facade: WAV probing and read/write (8/16/24/32-bit PCM, plain or `WAVE_FORMAT_EXTENSIBLE`), file and memory-stream encode/decode, STREAMINFO probing.
 
 ## Public facade
 
@@ -104,18 +102,16 @@ The library was exercised with a standalone self-test (`259` checks covering
 bit I/O, CRC, MD5, metadata, WAV facade, round trips across bit depths and
 channel counts, encoder levels and error paths) plus external cross-checks.
 
-| Toolchain / target | Result | Notes |
-| --- | --- | --- |
-| FPC 3.2.2, Windows x86_64 | 259 checks, 0 failed | Full self-test, all passed; about 20 s after adding LPC windowing. |
-| Delphi 37.0 `dcc64`, Windows x64 | 259 checks, 0 failed | Full self-test, about 12.5 s. |
-| Delphi 37.0 `dcc32`, Windows x86 | 259 checks, 0 failed | Full self-test, about 24.5 s. |
-| FPC 3.2.2, Debian 13 Linux x86_64 | 259 checks, 0 failed | Full self-test, about 14 s; 43/43 reference FLAC decode. |
-| FPC 3.2.2, Linux aarch64 (cross `ppca64`, run under `qemu-aarch64`) | 259 checks, 0 failed | Full self-test, about 1 min 47 s; 43/43 reference FLAC decode. |
-| Delphi 37.0 `dccarm64ec` | Compiled and linked | WinARM64EC executable produced; not executed on this x64 host. |
-| Delphi 37.0 `dcclinux64` | Units + test object compiled | Link stopped: Linux SDK not installed on this host (undefined `memset`/`mmap`...). Not executed. |
-| Delphi 37.0 `dccosxarm64` | Units + test object compiled | Link stopped: Apple SDK missing; not executed. |
-| Delphi 37.0 `dccaarm64` | Units + test object compiled | Link stopped: Android linker `ldandroid.exe` missing; not executed. |
-| FPC 3.2.2, Windows i386 | Not built locally | No `ppc386`/i386 FPC compiler installed on this host; x86 runtime evidence comes from Delphi `dcc32`. |
+- **FPC 3.2.2, Windows x86_64** — Result: 259 checks, 0 failed; Notes: Full self-test, all passed; about 20 s after adding LPC windowing.
+- **Delphi 37.0 `dcc64`, Windows x64** — Result: 259 checks, 0 failed; Notes: Full self-test, about 12.5 s.
+- **Delphi 37.0 `dcc32`, Windows x86** — Result: 259 checks, 0 failed; Notes: Full self-test, about 24.5 s.
+- **FPC 3.2.2, Debian 13 Linux x86_64** — Result: 259 checks, 0 failed; Notes: Full self-test, about 14 s; 43/43 reference FLAC decode.
+- **FPC 3.2.2, Linux aarch64 (cross `ppca64`, run under `qemu-aarch64`)** — Result: 259 checks, 0 failed; Notes: Full self-test, about 1 min 47 s; 43/43 reference FLAC decode.
+- **Delphi 37.0 `dccarm64ec`** — Result: Compiled and linked; Notes: WinARM64EC executable produced; not executed on this x64 host.
+- **Delphi 37.0 `dcclinux64`** — Result: Units + test object compiled; Notes: Link stopped: Linux SDK not installed on this host (undefined `memset`/`mmap`...). Not executed.
+- **Delphi 37.0 `dccosxarm64`** — Result: Units + test object compiled; Notes: Link stopped: Apple SDK missing; not executed.
+- **Delphi 37.0 `dccaarm64`** — Result: Units + test object compiled; Notes: Link stopped: Android linker `ldandroid.exe` missing; not executed.
+- **FPC 3.2.2, Windows i386** — Result: Not built locally; Notes: No `ppc386`/i386 FPC compiler installed on this host; x86 runtime evidence comes from Delphi `dcc32`.
 
 ### External interoperability
 
@@ -134,10 +130,8 @@ channel counts, encoder levels and error paths) plus external cross-checks.
 
 Measured on generated stereo 16-bit test tones; lower is smaller:
 
-| Input | Reference `flac -5` | Reference `flac -8` | Z.FLAC L5 | Z.FLAC L8 |
-| --- | --- | --- | --- | --- |
-| 20,000-frame 440 Hz stereo 16-bit tone | 15,493 | 11,821 | 11,218 | 11,047 |
-| 2 s multi-tone stereo 16-bit tone | 8,074 | 7,717 | 6,612 | 6,181 |
+- **20,000-frame 440 Hz stereo 16-bit tone** — Reference `flac -5`: 15,493; Reference `flac -8`: 11,821; Z.FLAC L5: 11,218; Z.FLAC L8: 11,047
+- **2 s multi-tone stereo 16-bit tone** — Reference `flac -5`: 8,074; Reference `flac -8`: 7,717; Z.FLAC L5: 6,612; Z.FLAC L8: 6,181
 
 ### Demos
 
