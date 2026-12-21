@@ -8,10 +8,10 @@ on that operating system and the test asserted on the result.
 
 - **This workstation** — OS: Windows 11; Compiler: Delphi 13 (dcc32 / dcc64); Device backend: WASAPI, WinMM; Result: 34 lanes PASS (`build/run_tests.ps1`)
 - **This workstation** — OS: Windows 11; Compiler: FPC 3.2.2 (x86_64-win64); Device backend: WASAPI, WinMM; Result: 14 FPC lanes PASS (same script)
-- **192.168.2.90** — OS: Debian 13.7 x86_64; Compiler: FPC 3.2.2; Device backend: ALSA; Result: 19/19 smoke PASS, `probe_alsa` 8/8 PASS
-- **192.168.2.90** — OS: Debian 13.7 x86_64; Compiler: Delphi 13 `dcclinux64`; Device backend: ALSA; Result: 19/19 smoke PASS (same binaries built by dcc, see the Delphi section)
-- **192.168.2.105** — OS: FreeBSD 15.1 amd64; Compiler: FPC 3.2.3; Device backend: Null (no Apple/ALSA frameworks); Result: 19/19 smoke PASS
-- **zfys-Mac-mini (192.168.2.146)** — OS: macOS 10.13.6 x86_64; Compiler: FPC 3.2.0; Device backend: CoreAudio; Result: 19/19 smoke PASS, `probe_coreaudio` 8/8 PASS
+- **192.0.2.90** — OS: Debian 13.7 x86_64; Compiler: FPC 3.2.2; Device backend: ALSA; Result: 19/19 smoke PASS, `probe_alsa` 8/8 PASS
+- **192.0.2.90** — OS: Debian 13.7 x86_64; Compiler: Delphi 13 `dcclinux64`; Device backend: ALSA; Result: 19/19 smoke PASS (same binaries built by dcc, see the Delphi section)
+- **192.0.2.105** — OS: FreeBSD 15.1 amd64; Compiler: FPC 3.2.3; Device backend: Null (no Apple/ALSA frameworks); Result: 19/19 smoke PASS
+- **mac-test-host (192.0.2.146)** — OS: macOS 10.13.6 x86_64; Compiler: FPC 3.2.0; Device backend: CoreAudio; Result: 19/19 smoke PASS, `probe_coreaudio` 8/8 PASS
 
 Compile-only targets (no hardware here): the two iOS targets (iossimarm64,
 iosdevice64) and the two Android targets as far as *runtime* goes. Android is no

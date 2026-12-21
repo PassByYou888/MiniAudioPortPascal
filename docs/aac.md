@@ -213,11 +213,11 @@ M4A / TCore_Stream 实测结果（全量回归，库修改后全部重跑）：
 
 ## 相关 Demo
 
-Lazarus + FPC 的 UI Demo 位于 `Q:\aac_demo`，包含：
+Lazarus + FPC 的 UI Demo 位于 `<demos>\aac_demo`，包含：
 
 - `_996_AAC_HelloWorld`：内存内音调编码→解码→SNR 测量（支持切换 44100/48000/32000 Hz）
 - `_997_AAC_Encode`：读取同目录 `_input.wav`，多码率编码并回解校验 SNR
 - `_998_AAC_Decode`：探测 ADTS 码流并解码为 WAV，报告时长/峰值/RMS
 - `_999_AAC_Probe`：逐帧解析 ADTS 头，输出完整帧表报告 `_report.txt`，并做解码电平分析
 
-四个 Demo 均使用 `.lfm + .pas` 可视化窗体设计，`.lpi` 全部使用相对路径，Windows 可执行文件由 `lazbuild` 生成在 `Q:\aac_demo\Binary`，所有启动/输出/日志/截图文件都按 exe 前缀命名并放在 exe 同目录。各 Demo 的 `--selftest`、`--shot`、`--dumpui` 无头自检开关与 `Q:\MP3_Demo` 保持一致。
+四个 Demo 均使用 `.lfm + .pas` 可视化窗体设计，`.lpi` 全部使用相对路径，Windows 可执行文件由 `lazbuild` 生成在 `<demos>\aac_demo\Binary`，所有启动/输出/日志/截图文件都按 exe 前缀命名并放在 exe 同目录。各 Demo 的 `--selftest`、`--shot`、`--dumpui` 无头自检开关与 `<demos>\MP3_Demo` 保持一致。

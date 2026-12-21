@@ -61,7 +61,7 @@ nothing to port, **Optional** = behind an upstream opt-in macro.
 - **`test/smoke_*` on FreeBSD 15.1 amd64 (FPC 3.2.3)** — Lanes: 19 lanes; Result: 19/19 PASS
 - **`test/smoke_*` on macOS 10.13.6 x86_64 (FPC 3.2.0, real Mac mini)** — Lanes: 19 lanes; Result: 19/19 PASS
 - **`test/_remote/probe_coreaudio.dpr` on the same Mac (Built-in Output, 10 checks)** — Lanes: 10 checks; Result: 10/10 PASS
-- **`V:\Binary\_950_MiniAudioDemo.exe -selftest`** — Lanes: Win32, FMX; Result: exit 0
+- **`<demos>\Binary\_950_MiniAudioDemo.exe -selftest`** — Lanes: Win32, FMX; Result: exit 0
 
 See `PLATFORMS.md` for the per platform build notes (FPC `cthreads` rule, the
 `-WM10.11` linker requirement on Darwin, ALSA `libasound.so` symlink).

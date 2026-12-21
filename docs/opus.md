@@ -99,7 +99,7 @@ Reference: libopus 1.5.2 built in float mode on Windows x64, and ffmpeg 9.0.2.
   - Delphi 13 dcc32 (Win32), dcc64 (Win64), dcclinux64 (Linux x64) and
     dccarm64ec (Windows ARM64EC) all compile `Z.Opus.Ogg.pas` and all library
     units; the Delphi Win64 console test also runs 31/31 PASS.
-- Demo `Q:\Opus_demo`: `--selftest` PASS including the `.opus` round trip
+- Demo `<demos>\Opus_demo`: `--selftest` PASS including the `.opus` round trip
   (48,000 frames x 2 ch, Ogg SNR 14.72 dB, raw path SNR 14.89 dB); `--sweep`
   covers 40 configurations with **38 PASS / 0 FAIL / 2 SKIP** (stereo 2.5 ms
   at 32/48 kbps documented as below its usable rate).
@@ -130,5 +130,5 @@ Reference: libopus 1.5.2 built in float mode on Windows x64, and ffmpeg 9.0.2.
 ## Documentation note
 
 All source files use CRLF line endings. The layout intentionally mirrors
-`X:\mp3`: plain units with no Windows-only dependencies, ready to be compiled
+`<core-lib>\mp3`: plain units with no Windows-only dependencies, ready to be compiled
 by FPC or Delphi.

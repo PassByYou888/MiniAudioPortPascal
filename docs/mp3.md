@@ -1363,7 +1363,7 @@ The chaos suite forced a number of explicit decisions, all of them tested:
 
 ## Demos
 
-The sibling projects on `V:` are the working examples, one idea each:
+The sibling projects on `<demos>` are the working examples, one idea each:
 
 - `_990_MP3_HelloWorld` - encode and decode a tone, report the build identity.
 - `_991_MP3_Encode` - WAV to MP3 with a bitrate selector.

@@ -56,7 +56,7 @@ pmmake demos\pmmake.pms --build --mode=Release
 
 ## Verification record
 
-Completed on 2026-12-20 on Windows x64 (AIBASE1):
+Completed on 2026-12-20 on Windows x64 (TestHost-1):
 
 1. `pmmake demos\pmmake.pms` generated 31 projects (20 LPI + 11 DPROJ, 0 failed).
 2. Baseline compile before the `PRP` rename: **31/31 passed**.

@@ -136,7 +136,7 @@ Measured on generated stereo 16-bit test tones; lower is smaller:
 ### Demos
 
 Lazarus + FPC UI demos using this library (with a relative copy under
-`Q:\flac_demo\lib\flac`) are in `Q:\flac_demo`:
+`<demos>\flac_demo\lib\flac`) are in `<demos>\flac_demo`:
 
 - `_990_FLAC_HelloWorld` - one-button encode / decode round trip.
 - `_991_FLAC_Encode` - encode with selectable level and block size.
