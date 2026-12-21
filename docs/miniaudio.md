@@ -300,8 +300,8 @@ _953_MiniAudioSynth.exe   -smoke                 -> eight lines, each direct=0.2
 _954_MiniAudioSpatial.exe -smoke                 -> frames=94838 sounds=1 doppler=0.9552..1.0495
 ```
 
-The four numbers above are from `Win11-TestHost` (Delphi 13, `dcc32` 37.0.59082.6021), which is
-the machine the lessons are developed on now; the sources themselves live on the `\\fileserver`
+The four numbers above are from `Win11-测试环境` (Delphi 13, `dcc32` 37.0.59082.6021), which is
+the machine the lessons are developed on now; the sources themselves live on the `<share>`
 share (`<core-lib>` / `<demos>`), so any machine that maps those drives sees the same files.
 
 A shared UI rule applies to all five windows (user preference, kept in

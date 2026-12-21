@@ -56,7 +56,7 @@ pmmake demos\pmmake.pms --build --mode=Release
 
 ## 本轮验证记录
 
-2026-12-20 在 Windows x64（TestHost-1）上完成：
+2026-12-20 在 Windows x64（CPU 环境）上完成：
 
 1. `pmmake demos\pmmake.pms` 生成 31 个工程（20 LPI + 11 DPROJ，0 失败）。
 2. `PRP` 重命名前基线编译：**31/31 通过**。
