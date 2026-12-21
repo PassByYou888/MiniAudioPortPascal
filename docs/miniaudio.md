@@ -15,44 +15,42 @@ and standalone FLAC backend keep direct dependencies on the codec libraries.
 
 ## Units
 
-| Unit | Purpose |
-| --- | --- |
-| `Z.MiniAudio.Types.pas` | Base types, `ma_result` codes (every value identical to `miniaudio.h` 0.11.26) plus `ma_result_description` with the upstream wording, formats, device/config records, helpers |
-| `Z.MiniAudio.Utils.pas` | Logger, allocator bridge (`ma_malloc/free`), clock, sleep, dither, `ma_calculate_frame_count_after_resampling` |
-| `Z.MiniAudio.Convert.pas` | Sample format conversion, channel mixing, streaming linear resampler (`TmaDataConverter`) |
-| `Z.MiniAudio.RingBuffer.pas` | Lock protected PCM ring buffer (`TmaPcmRingBuffer`, with `SeekWrite` for `ma_pcm_rb_seek_write`) and the duplex capture ring `TmaDuplexRingBuffer` (`ma_duplex_rb`: sized for five internal periods, write cursor pre-advanced by two) |
-| `Z.MiniAudio.DataSource.pas` | `TmaDataSource`, `TmaAudioBuffer` |
-| `Z.MiniAudio.PcmSource.pas` | `TmaPcmSource`: the contract every container reader implements |
-| `Z.MiniAudio.Wav.pas` | WAV reader/writer: PCM 8/16/24/32, IEEE float, A-law, mu-law |
-| `Z.MiniAudio.Flac.pas` | FLAC bridge over `X:\flac`: `TFlacReader` (stream to f32), `TmaFlacEncoder` (streaming encoder), STREAMINFO/metadata/codec-private builders, CRC/MD5/totals/continuity frame scanning (`ma_flac_scan_stream`) and stream-to-PCM decode helpers |
-| `Z.MiniAudio.AAC.pas` | AAC bridge over `X:\aac`: `TmaAacReader` (ADTS/M4A stream to f32), `TmaAacEncoder`, ADTS header/ASC builders and stream decode/encode helpers |
-| `Z.MiniAudio.Opus.pas` | Opus bridge over `X:\opus`: `TmaOpusDecoder`, per-frame and Ogg Opus encoders (`TmaOpusEncoder`, `TmaOpusOggEncoder`), `TmaOpusReader`, `OpusHead` parse/build and packet duration helpers |
-| `Z.MiniAudio.Mp3.pas` | MP3 decoder (minimp3 port): MPEG-1/2/2.5 Layer I/II/III, joint stereo, bit reservoir, Xing/Info + LAME gapless, `TMp3Reader` for the facade; also the encoder/stream bridge over `X:\mp3` (`TmaMp3Encoder`, frame/header parsing helpers) |
-| `Z.MiniAudio.Mp3.Tables.inc` | Huffman/scalefactor/window tables, extracted from `miniaudio.h` by `test/smoke_mp3/gen_tables.py` |
-| `Z.MiniAudio.Decoder.pas` | `TmaDecoder` facade (file/memory/`TCore_Stream`), WAV/FLAC/Opus/AAC/MP3 detection by content, format/rate conversion, seek |
-| `Z.MiniAudio.Encoder.pas` | `TmaEncoder` facade (`TCore_Stream`): WAV, FLAC, AAC, MP3 and Opus encoding with codec tuning fields in `ma_encoder_config` |
-| `Z.MiniAudio.ResourceManager.pas` | `TmaResourceManager`: decoded PCM cache (one decode per file, reference counted `TmaResourceSource` handing out the cached frames without a copy) plus the encoded byte cache (`LoadEncoded`/`IsEncodedOnly`/`GetEncodedBytes` keeps the file exactly as it is on disk, `CreateDecoderSource` opens a `TmaResourceDecoderSource` that decodes a fresh stream from those bytes on every open, with loop and seek), synchronous `Load` plus a background loader thread for `LoadAsync`/`WaitFor` with a priority ordered request queue and an `OnLoadComplete` callback, `MaxCachedEntries` eviction by last use, hit/miss and byte/frame statistics that count both caches |
-| `Z.MiniAudio.Generation.pas` | Signal generators: `ma_waveform` (sine/square/triangle/sawtooth), `ma_pulsewave` (square with duty cycle), `ma_noise` (white/pink/brownian), all as `TmaDataSource` |
-| `Z.MiniAudio.ChannelConverter.pas` | `ma_channel_converter` port: the seven standard channel maps (microsoft/alsa/rfc3551/flac/vorbis/sound4/sndio, webaudio and default as aliases), the 52x6 plane ratio table behind the rectangular weights, the five conversion paths (passthrough / mono_out / mono_in / shuffle / weights), identical results for u8/s16/s24/s32/f32, the three mono expansion modes, custom weights and LFE synthesis from spatial channels |
-| `Z.MiniAudio.DeviceIntf.pas` | Contract between `TmaDevice` and the backends (breaks the unit cycle) |
-| `Z.MiniAudio.Backend.Null.pas` | Timing-accurate Null backend (regression baseline without hardware) |
-| `Z.MiniAudio.Backend.WinMM.pas` | Windows waveOut/waveIn backend (`winmm.dll`, own ABI records) |
-| `Z.MiniAudio.Backend.WASAPI.pas` | Windows WASAPI backend: shared mode, float32 mix format, event driven pump |
-| `Z.MiniAudio.Backend.ALSA.pas` | Linux ALSA backend (`asound.so.2`, `snd_pcm_*`) |
-| `Z.MiniAudio.Backend.AAudio.pas` | Android AAudio backend (`libaaudio.so`): builder configured playback/capture streams, low latency mode, default-only enumeration (links into a signed APK, no on-device run yet, API 26+) |
-| `Z.MiniAudio.Backend.CoreAudio.pas` | Apple backend: AudioUnit default output playback, HAL input capture, device enumeration (run on macOS 10.13 x86_64) |
-| `Z.MiniAudio.Device.pas` | `TmaContext`, `TmaDevice`, worker thread, callback pump; playback, capture and duplex (one callback carries both sides) |
-| `Z.MiniAudio.Engine.pas` | `TmaEngine`/`TmaSound`: mix bus with master volume and peak meter, per sound volume, linear fade and pitch (through the linear resampler), per sound channel mapping (`SetMixMode`/`SetChannelMapIn`, folded down with the channel converter when the source layout differs from the engine's), `PlaySoundFile` with optional native decode, offline `RenderPcmFrames`, a per sound effect chain (`CreateEffects`/`Effects`/`SourceNode`: the chunk is pushed through a `TmaNodeGraph` and pulled back, with effect tails rendered after the decoder ends), per sound spatialisation (`CreateSpatializer`/`SetPosition`, one master `TmaEngine.Listener` copied into every spatializer, `SetListenerPosition`/`SetListenerDirection`/`SyncListener`), `PlaySoundCached`/`PreloadSound` backed by the engine's own resource manager, `PlaySoundEncoded` for the encoded byte cache (the file is kept as it is on disk and each sound decodes its own stream from those bytes), and `TmaSoundGroup`: nestable buses with their own gain, fade, peak meter and sound count; optional `AutoRelease` parameter plus `TmaEngine.StopSound`/`ReleaseSound`/`IsSoundPlaying` give wrappers a lock-safe control handle (the `Z.Sound` adapter lives in `X:\Render\SoundInterfaceInMiniAudio`) |
-| `Z.MiniAudio.NodeGraph.pas` | Node graph and effects: `TmaNodeGraph`/`TmaNode` with input/output buses and pull memoisation, `TmaDataSourceNode`, `TmaPcmSourceNode` (push source used by the engine's per sound chains), splitter, channel combiner, `TmaBiquadNode` plus Butterworth `ma_lpf/ma_hpf` coefficient builders (order 1..8), `TmaDelayNode`, `TmaReverbNode` (Freeverb), `TmaSpatializerNode`, and the order 1..8 Butterworth cascades `TmaLpf`/`TmaHpf` with their `TmaLpfNode`/`TmaHpfNode` |
-| `Z.MiniAudio.Filters.pas` | The remaining filter families of miniaudio: `ma_lpf1`/`ma_hpf1` one pole sections, the second order `lpf2`/`hpf2`/`bpf2`/`notch2`/`peak2`/`loshelf2`/`hishelf2` with their `*__get_biquad_config` coefficient builders, the even order `ma_bpf` cascade (`order/2` sections, upstream Q 0.707107) and the matching nodes (`TmaLpf1Node`, `TmaHpf1Node`, `TmaBpfNode`, `TmaNotchNode`, `TmaPeakNode`, `TmaLowShelfNode`, `TmaHighShelfNode`) |
-| `Z.MiniAudio.Resampler.pas` | Resampling: `ma_linear_resampler` (config, `SetRate`/`SetRateRatio`, reset, process, input/output latency, required input and expected output frame counts) with the upstream f32 interpolation and timer bookkeeping, and the `TmaResampler` algorithm facade (linear implemented, speex/custom return `MA_NOT_IMPLEMENTED`) |
-| `Z.MiniAudio.Spatializer.pas` | Panner, listener and spatializer of miniaudio: `ma_vec3f` maths, stereo balance/pan, the three OpenAL attenuation models, cone and listener angular gain, per channel panning gains from the speaker directions, a smoothing gainer and the doppler ratio |
-| `Z.MiniAudio.Gain.pas` | `ma_gainer` (per channel gains plus master volume, linear ramp over `SmoothTimeInFrames`, the `$FFFFFFFF` "never set" sentinel so the first gain jumps instead of ramping, timer-only `Process(nil, nil, n)`) and `ma_fader` (linear fade between two volumes, `SetFade`/`SetFadeEx` with the negative cursor that delays the start, `GetCurrentVolume`; f32 only, otherwise `MA_NOT_IMPLEMENTED`). The SSE2 gainer path only changes dispatch, not arithmetic, so the scalar path is exact |
-| `Z.MiniAudio.Vfs.pas` | `ma_vfs` abstraction: `ma_open_mode_*`, the six virtual calls (`open/close/read/write/seek/tell` plus `info`), `TmaDefaultVfs` on `TFileStream`, the process wide `ma_vfs` and `ma_vfs_open_and_read_file` with the upstream `MA_DOES_NOT_EXIST`/`MA_AT_END`/`MA_TOO_BIG` branches |
-| `Z.MiniAudio.Jobs.pas` | The plumbing under the async loaders: `ma_slot_allocator` (32 slots per bitmap word, `MA_SLOT_ALLOCATOR_INVALID_SLOT` when full), `ma_fence` (acquire/release counter, wait returns `MA_TIMEOUT`), `ma_async_notification_poll`/`_event`, and `ma_job_queue` + `ma_device_job_thread` as `TmaJob`/`TmaJobQueue`/`TmaJobThread` (fixed capacity ring, own semaphore so the RTL signature differences do not leak, `Next` returns `MA_TIMEOUT` on an empty queue and `MA_CANCELLED` after `Quit`) |
-| `Z.MiniAudio.PagedBuffer.pas` | `ma_paged_audio_buffer`: append only page chain (`TmaPagedAudioBufferData` with a dummy head page and a published tail, `AllocatePage`/`AppendPage`/`AllocateAndAppendPage`, length by walking the list) and the reader `TmaPagedAudioBuffer`, a `TmaDataSource` that reads across page boundaries, returns `MA_AT_END`, seeks absolutely in both directions and refuses seeks past the end with `MA_BAD_SEEK` |
-| `Z.MiniAudio.Pcm.pas` | The procedural PCM helpers of the header that a class based port does not get for free: `ma_copy_pcm_frames`, `ma_silence_pcm_frames` (u8 silence is 128), `ma_offset_pcm_frames_ptr`/`_const_ptr`, `ma_clip_pcm_frames`, `ma_apply_volume_factor_pcm_frames` and its copying twin (8.8 fixed point plus arithmetic shift for integers, a plain multiply for f32), `ma_copy_and_apply_volume_factor_per_channel_f32`, `ma_mix_pcm_frames_f32` with saturation, `ma_blend_f32`, `ma_interleave_pcm_frames`/`ma_deinterleave_pcm_frames`, `ma_version_string` and `ma_log_level_to_string` |
-| `Z.MiniAudio.pas` | Compiles the whole library in one go; not a re-exporting umbrella (Delphi has no transitive `uses`) |
+- **`Z.MiniAudio.Types.pas`** — Base types, `ma_result` codes (every value identical to `miniaudio.h` 0.11.26) plus `ma_result_description` with the upstream wording, formats, device/config records, helpers
+- **`Z.MiniAudio.Utils.pas`** — Logger, allocator bridge (`ma_malloc/free`), clock, sleep, dither, `ma_calculate_frame_count_after_resampling`
+- **`Z.MiniAudio.Convert.pas`** — Sample format conversion, channel mixing, streaming linear resampler (`TmaDataConverter`)
+- **`Z.MiniAudio.RingBuffer.pas`** — Lock protected PCM ring buffer (`TmaPcmRingBuffer`, with `SeekWrite` for `ma_pcm_rb_seek_write`) and the duplex capture ring `TmaDuplexRingBuffer` (`ma_duplex_rb`: sized for five internal periods, write cursor pre-advanced by two)
+- **`Z.MiniAudio.DataSource.pas`** — `TmaDataSource`, `TmaAudioBuffer`
+- **`Z.MiniAudio.PcmSource.pas`** — `TmaPcmSource`: the contract every container reader implements
+- **`Z.MiniAudio.Wav.pas`** — WAV reader/writer: PCM 8/16/24/32, IEEE float, A-law, mu-law
+- **`Z.MiniAudio.Flac.pas`** — FLAC bridge over `X:\flac`: `TFlacReader` (stream to f32), `TmaFlacEncoder` (streaming encoder), STREAMINFO/metadata/codec-private builders, CRC/MD5/totals/continuity frame scanning (`ma_flac_scan_stream`) and stream-to-PCM decode helpers
+- **`Z.MiniAudio.AAC.pas`** — AAC bridge over `X:\aac`: `TmaAacReader` (ADTS/M4A stream to f32), `TmaAacEncoder`, ADTS header/ASC builders and stream decode/encode helpers
+- **`Z.MiniAudio.Opus.pas`** — Opus bridge over `X:\opus`: `TmaOpusDecoder`, per-frame and Ogg Opus encoders (`TmaOpusEncoder`, `TmaOpusOggEncoder`), `TmaOpusReader`, `OpusHead` parse/build and packet duration helpers
+- **`Z.MiniAudio.Mp3.pas`** — MP3 decoder (minimp3 port): MPEG-1/2/2.5 Layer I/II/III, joint stereo, bit reservoir, Xing/Info + LAME gapless, `TMp3Reader` for the facade; also the encoder/stream bridge over `X:\mp3` (`TmaMp3Encoder`, frame/header parsing helpers)
+- **`Z.MiniAudio.Mp3.Tables.inc`** — Huffman/scalefactor/window tables, extracted from `miniaudio.h` by `test/smoke_mp3/gen_tables.py`
+- **`Z.MiniAudio.Decoder.pas`** — `TmaDecoder` facade (file/memory/`TCore_Stream`), WAV/FLAC/Opus/AAC/MP3 detection by content, format/rate conversion, seek
+- **`Z.MiniAudio.Encoder.pas`** — `TmaEncoder` facade (`TCore_Stream`): WAV, FLAC, AAC, MP3 and Opus encoding with codec tuning fields in `ma_encoder_config`
+- **`Z.MiniAudio.ResourceManager.pas`** — `TmaResourceManager`: decoded PCM cache (one decode per file, reference counted `TmaResourceSource` handing out the cached frames without a copy) plus the encoded byte cache (`LoadEncoded`/`IsEncodedOnly`/`GetEncodedBytes` keeps the file exactly as it is on disk, `CreateDecoderSource` opens a `TmaResourceDecoderSource` that decodes a fresh stream from those bytes on every open, with loop and seek), synchronous `Load` plus a background loader thread for `LoadAsync`/`WaitFor` with a priority ordered request queue and an `OnLoadComplete` callback, `MaxCachedEntries` eviction by last use, hit/miss and byte/frame statistics that count both caches
+- **`Z.MiniAudio.Generation.pas`** — Signal generators: `ma_waveform` (sine/square/triangle/sawtooth), `ma_pulsewave` (square with duty cycle), `ma_noise` (white/pink/brownian), all as `TmaDataSource`
+- **`Z.MiniAudio.ChannelConverter.pas`** — `ma_channel_converter` port: the seven standard channel maps (microsoft/alsa/rfc3551/flac/vorbis/sound4/sndio, webaudio and default as aliases), the 52x6 plane ratio table behind the rectangular weights, the five conversion paths (passthrough / mono_out / mono_in / shuffle / weights), identical results for u8/s16/s24/s32/f32, the three mono expansion modes, custom weights and LFE synthesis from spatial channels
+- **`Z.MiniAudio.DeviceIntf.pas`** — Contract between `TmaDevice` and the backends (breaks the unit cycle)
+- **`Z.MiniAudio.Backend.Null.pas`** — Timing-accurate Null backend (regression baseline without hardware)
+- **`Z.MiniAudio.Backend.WinMM.pas`** — Windows waveOut/waveIn backend (`winmm.dll`, own ABI records)
+- **`Z.MiniAudio.Backend.WASAPI.pas`** — Windows WASAPI backend: shared mode, float32 mix format, event driven pump
+- **`Z.MiniAudio.Backend.ALSA.pas`** — Linux ALSA backend (`asound.so.2`, `snd_pcm_*`)
+- **`Z.MiniAudio.Backend.AAudio.pas`** — Android AAudio backend (`libaaudio.so`): builder configured playback/capture streams, low latency mode, default-only enumeration (links into a signed APK, no on-device run yet, API 26+)
+- **`Z.MiniAudio.Backend.CoreAudio.pas`** — Apple backend: AudioUnit default output playback, HAL input capture, device enumeration (run on macOS 10.13 x86_64)
+- **`Z.MiniAudio.Device.pas`** — `TmaContext`, `TmaDevice`, worker thread, callback pump; playback, capture and duplex (one callback carries both sides)
+- **`Z.MiniAudio.Engine.pas`** — `TmaEngine`/`TmaSound`: mix bus with master volume and peak meter, per sound volume, linear fade and pitch (through the linear resampler), per sound channel mapping (`SetMixMode`/`SetChannelMapIn`, folded down with the channel converter when the source layout differs from the engine's), `PlaySoundFile` with optional native decode, offline `RenderPcmFrames`, a per sound effect chain (`CreateEffects`/`Effects`/`SourceNode`: the chunk is pushed through a `TmaNodeGraph` and pulled back, with effect tails rendered after the decoder ends), per sound spatialisation (`CreateSpatializer`/`SetPosition`, one master `TmaEngine.Listener` copied into every spatializer, `SetListenerPosition`/`SetListenerDirection`/`SyncListener`), `PlaySoundCached`/`PreloadSound` backed by the engine's own resource manager, `PlaySoundEncoded` for the encoded byte cache (the file is kept as it is on disk and each sound decodes its own stream from those bytes), and `TmaSoundGroup`: nestable buses with their own gain, fade, peak meter and sound count; optional `AutoRelease` parameter plus `TmaEngine.StopSound`/`ReleaseSound`/`IsSoundPlaying` give wrappers a lock-safe control handle (the `Z.Sound` adapter lives in `X:\Render\SoundInterfaceInMiniAudio`)
+- **`Z.MiniAudio.NodeGraph.pas`** — Node graph and effects: `TmaNodeGraph`/`TmaNode` with input/output buses and pull memoisation, `TmaDataSourceNode`, `TmaPcmSourceNode` (push source used by the engine's per sound chains), splitter, channel combiner, `TmaBiquadNode` plus Butterworth `ma_lpf/ma_hpf` coefficient builders (order 1..8), `TmaDelayNode`, `TmaReverbNode` (Freeverb), `TmaSpatializerNode`, and the order 1..8 Butterworth cascades `TmaLpf`/`TmaHpf` with their `TmaLpfNode`/`TmaHpfNode`
+- **`Z.MiniAudio.Filters.pas`** — The remaining filter families of miniaudio: `ma_lpf1`/`ma_hpf1` one pole sections, the second order `lpf2`/`hpf2`/`bpf2`/`notch2`/`peak2`/`loshelf2`/`hishelf2` with their `*__get_biquad_config` coefficient builders, the even order `ma_bpf` cascade (`order/2` sections, upstream Q 0.707107) and the matching nodes (`TmaLpf1Node`, `TmaHpf1Node`, `TmaBpfNode`, `TmaNotchNode`, `TmaPeakNode`, `TmaLowShelfNode`, `TmaHighShelfNode`)
+- **`Z.MiniAudio.Resampler.pas`** — Resampling: `ma_linear_resampler` (config, `SetRate`/`SetRateRatio`, reset, process, input/output latency, required input and expected output frame counts) with the upstream f32 interpolation and timer bookkeeping, and the `TmaResampler` algorithm facade (linear implemented, speex/custom return `MA_NOT_IMPLEMENTED`)
+- **`Z.MiniAudio.Spatializer.pas`** — Panner, listener and spatializer of miniaudio: `ma_vec3f` maths, stereo balance/pan, the three OpenAL attenuation models, cone and listener angular gain, per channel panning gains from the speaker directions, a smoothing gainer and the doppler ratio
+- **`Z.MiniAudio.Gain.pas`** — `ma_gainer` (per channel gains plus master volume, linear ramp over `SmoothTimeInFrames`, the `$FFFFFFFF` "never set" sentinel so the first gain jumps instead of ramping, timer-only `Process(nil, nil, n)`) and `ma_fader` (linear fade between two volumes, `SetFade`/`SetFadeEx` with the negative cursor that delays the start, `GetCurrentVolume`; f32 only, otherwise `MA_NOT_IMPLEMENTED`). The SSE2 gainer path only changes dispatch, not arithmetic, so the scalar path is exact
+- **`Z.MiniAudio.Vfs.pas`** — `ma_vfs` abstraction: `ma_open_mode_*`, the six virtual calls (`open/close/read/write/seek/tell` plus `info`), `TmaDefaultVfs` on `TFileStream`, the process wide `ma_vfs` and `ma_vfs_open_and_read_file` with the upstream `MA_DOES_NOT_EXIST`/`MA_AT_END`/`MA_TOO_BIG` branches
+- **`Z.MiniAudio.Jobs.pas`** — The plumbing under the async loaders: `ma_slot_allocator` (32 slots per bitmap word, `MA_SLOT_ALLOCATOR_INVALID_SLOT` when full), `ma_fence` (acquire/release counter, wait returns `MA_TIMEOUT`), `ma_async_notification_poll`/`_event`, and `ma_job_queue` + `ma_device_job_thread` as `TmaJob`/`TmaJobQueue`/`TmaJobThread` (fixed capacity ring, own semaphore so the RTL signature differences do not leak, `Next` returns `MA_TIMEOUT` on an empty queue and `MA_CANCELLED` after `Quit`)
+- **`Z.MiniAudio.PagedBuffer.pas`** — `ma_paged_audio_buffer`: append only page chain (`TmaPagedAudioBufferData` with a dummy head page and a published tail, `AllocatePage`/`AppendPage`/`AllocateAndAppendPage`, length by walking the list) and the reader `TmaPagedAudioBuffer`, a `TmaDataSource` that reads across page boundaries, returns `MA_AT_END`, seeks absolutely in both directions and refuses seeks past the end with `MA_BAD_SEEK`
+- **`Z.MiniAudio.Pcm.pas`** — The procedural PCM helpers of the header that a class based port does not get for free: `ma_copy_pcm_frames`, `ma_silence_pcm_frames` (u8 silence is 128), `ma_offset_pcm_frames_ptr`/`_const_ptr`, `ma_clip_pcm_frames`, `ma_apply_volume_factor_pcm_frames` and its copying twin (8.8 fixed point plus arithmetic shift for integers, a plain multiply for f32), `ma_copy_and_apply_volume_factor_per_channel_f32`, `ma_mix_pcm_frames_f32` with saturation, `ma_blend_f32`, `ma_interleave_pcm_frames`/`ma_deinterleave_pcm_frames`, `ma_version_string` and `ma_log_level_to_string`
+- **`Z.MiniAudio.pas`** — Compiles the whole library in one go; not a re-exporting umbrella (Delphi has no transitive `uses`)
 
 Public naming follows miniaudio (`ma_device_init`, `ma_format_f32`, ...) so the C
 documentation remains applicable. Enumerations are `Integer` + `MA_*` constants to keep
@@ -72,17 +70,15 @@ so existing callers are unchanged. The `Z.Sound` backend built on these calls is
 `build/compile_matrix.ps1` compiles `Z.MiniAudio.pas` for every installed Delphi target.
 Last run: **all PASS**.
 
-| Target | Compiler | Result |
-| --- | --- | --- |
-| Win32 | dcc32 | PASS |
-| Win64 | dcc64 | PASS |
-| Linux64 | dcclinux64 | PASS |
-| Android (ARM32) | dccaarm | PASS |
-| Android64 | dccaarm64 | PASS |
-| macOS x64 | dccosx64 | PASS |
-| macOS ARM64 | dccosxarm64 | PASS |
-| iOS simulator ARM64 | dcciossimarm64 | PASS |
-| iOS device ARM64 | dcciosarm64 | PASS |
+- **Win32** — Compiler: dcc32; Result: PASS
+- **Win64** — Compiler: dcc64; Result: PASS
+- **Linux64** — Compiler: dcclinux64; Result: PASS
+- **Android (ARM32)** — Compiler: dccaarm; Result: PASS
+- **Android64** — Compiler: dccaarm64; Result: PASS
+- **macOS x64** — Compiler: dccosx64; Result: PASS
+- **macOS ARM64** — Compiler: dccosxarm64; Result: PASS
+- **iOS simulator ARM64** — Compiler: dcciossimarm64; Result: PASS
+- **iOS device ARM64** — Compiler: dcciosarm64; Result: PASS
 
 FPC 3.2.2 / Lazarus 4.8 (Win64) also builds the library and the device smoke test; see
 `test/smoke_fpc/smoke_device_fpc.lpi` (built with `lazbuild`).
@@ -285,13 +281,11 @@ index). They are written to be **shown to somebody**, not to test the library: e
 starts with a sentence saying what you are looking at, the controls are the interesting part
 of the pipeline, and the scope draws what the callback actually wrote.
 
-| lesson | folder | what it shows |
-|--------|--------|---------------|
-| launcher | `V:\_950_MiniAudioDemoCenter` | pick a lesson, read what it demonstrates, start it |
-| 1 | `V:\_951_MiniAudioHello` | `ma_context_init` -> `ma_device_config_init` -> `ma_device_init` / `ma_device_start`; four waveform buttons and two sliders, live scope of the callback output |
-| 2 | `V:\_952_MiniAudioPlayer` | `ma_decoder` + raw device: open/drag-drop WAV, MP3, FLAC, play/pause/stop/loop, volume, and a seek bar that works because the playhead is a frame index |
-| 3 | `V:\_953_MiniAudioSynth` | `ma_waveform` / `ma_pulsewave` / `ma_noise` inside the callback, eight sources, duty cycle, five note buttons, tremolo LFO |
-| 4 | `V:\_954_MiniAudioSpatial` | `TmaSound.CreateSpatializer` + `SetPosition`: a source on a flattened orbit, four distance models, doppler with the ratio printed live |
+- **launcher** — folder: `V:\_950_MiniAudioDemoCenter`; what it shows: pick a lesson, read what it demonstrates, start it
+- **1** — folder: `V:\_951_MiniAudioHello`; what it shows: `ma_context_init` -> `ma_device_config_init` -> `ma_device_init` / `ma_device_start`; four waveform buttons and two sliders, live scope of the callback output
+- **2** — folder: `V:\_952_MiniAudioPlayer`; what it shows: `ma_decoder` + raw device: open/drag-drop WAV, MP3, FLAC, play/pause/stop/loop, volume, and a seek bar that works because the playhead is a frame index
+- **3** — folder: `V:\_953_MiniAudioSynth`; what it shows: `ma_waveform` / `ma_pulsewave` / `ma_noise` inside the callback, eight sources, duty cycle, five note buttons, tremolo LFO
+- **4** — folder: `V:\_954_MiniAudioSpatial`; what it shows: `TmaSound.CreateSpatializer` + `SetPosition`: a source on a flattened orbit, four distance models, doppler with the ratio printed live
 
 Every lesson is a single `.dpr` with no `.dfm` (the form is built in code), keeps
 `build.bat` compiling through `dcc32` with the library path in `MINIAUDIO_SRC` (default
@@ -579,9 +573,4 @@ X:\Render\MiniAudio\
   test\<case>\            project + dcu + run.log
   _ref\miniaudio.h        upstream reference (0.11.26)
 ```
-
-
-
-
-
 
