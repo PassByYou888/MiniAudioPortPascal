@@ -52,18 +52,16 @@ it, and most of them cost a day to learn.
 
 ## Units
 
-| Unit | Role |
-| --- | --- |
-| `Z.MP3.Types.pas` | shared types, result codes, the trace switches |
-| `Z.MP3.Tables.pas` + `Z.MP3.Tables.inc` | scalefactor bands, Huffman tables, synthesis windows |
-| `Z.MP3.BitWriter.pas` | MSB first bit writer used by the encoder |
-| `Z.MP3.Huffman.pas` | Huffman code tables and the encoder side codebook search |
-| `Z.MP3.Filterbank.pas` | polyphase analysis, MDCT, alias reduction, IMDCT, synthesis |
-| `Z.MP3.Encoder.pas` | granule loop, quantisation, side info, frame assembly |
-| `Z.MP3.Decoder.pas` | frame parsing, requantisation, stereo processing, synthesis |
-| `Z.MP3.Simd.pas` | optional SSE2 kernels for x86 and x86-64, inline or as a linked object, plus the runtime switch |
-| `Z.MP3.Simd.Obj.inc` | generated: which external objects exist on this machine, empty by default |
-| `Z.MP3.pas` | facade: WAV in, MP3 out, MP3 in, WAV out |
+- **`Z.MP3.Types.pas`** — shared types, result codes, the trace switches
+- **`Z.MP3.Tables.pas` + `Z.MP3.Tables.inc`** — scalefactor bands, Huffman tables, synthesis windows
+- **`Z.MP3.BitWriter.pas`** — MSB first bit writer used by the encoder
+- **`Z.MP3.Huffman.pas`** — Huffman code tables and the encoder side codebook search
+- **`Z.MP3.Filterbank.pas`** — polyphase analysis, MDCT, alias reduction, IMDCT, synthesis
+- **`Z.MP3.Encoder.pas`** — granule loop, quantisation, side info, frame assembly
+- **`Z.MP3.Decoder.pas`** — frame parsing, requantisation, stereo processing, synthesis
+- **`Z.MP3.Simd.pas`** — optional SSE2 kernels for x86 and x86-64, inline or as a linked object, plus the runtime switch
+- **`Z.MP3.Simd.Obj.inc`** — generated: which external objects exist on this machine, empty by default
+- **`Z.MP3.pas`** — facade: WAV in, MP3 out, MP3 in, WAV out
 
 The facade is the only unit an application normally needs. `Z.MP3.Types` and
 the trace variables are useful when something has to be diagnosed.
@@ -163,18 +161,16 @@ compilation, and a compiler that cannot take it builds the plain loops instead,
 so no target needs a different command line. Same sources, eleven test programs,
 numbers identical to the digit between them:
 
-| Target | Compiler | Builds | Tests |
-| --- | --- | --- | --- |
-| x86_64-win64 | FPC 3.2.2 | yes | 11/11 PASS |
-| Win32 | Delphi 37 dcc32 | yes | 11/11 PASS |
-| Win64 | Delphi 37 dcc64 | yes | 11/11 PASS |
-| Windows ARM64EC | Delphi 37 dccarm64ec | yes | 11/11 build, not run |
-| x86_64-linux | FPC 3.2.2 | yes | platform and codec PASS |
-| x86_64-linux | Delphi 37 dcclinux64 | 11/11 compile | link needs a Linux SDK |
-| x86_64-darwin | FPC 3.2.0 | yes | codec PASS |
-| arm64-darwin | Delphi 37 dccosxarm64 | 11/11 compile | link needs the Apple SDK |
-| arm64-android | Delphi 37 dccaarm64 | 11/11 compile | no ldandroid.exe on this box |
-| aarch64 FPC, FPC i386, FreeBSD | - | not run | no toolchain or qemu on the build machines |
+- **x86_64-win64** — Compiler: FPC 3.2.2; Builds: yes; Tests: 11/11 PASS
+- **Win32** — Compiler: Delphi 37 dcc32; Builds: yes; Tests: 11/11 PASS
+- **Win64** — Compiler: Delphi 37 dcc64; Builds: yes; Tests: 11/11 PASS
+- **Windows ARM64EC** — Compiler: Delphi 37 dccarm64ec; Builds: yes; Tests: 11/11 build, not run
+- **x86_64-linux** — Compiler: FPC 3.2.2; Builds: yes; Tests: platform and codec PASS
+- **x86_64-linux** — Compiler: Delphi 37 dcclinux64; Builds: 11/11 compile; Tests: link needs a Linux SDK
+- **x86_64-darwin** — Compiler: FPC 3.2.0; Builds: yes; Tests: codec PASS
+- **arm64-darwin** — Compiler: Delphi 37 dccosxarm64; Builds: 11/11 compile; Tests: link needs the Apple SDK
+- **arm64-android** — Compiler: Delphi 37 dccaarm64; Builds: 11/11 compile; Tests: no ldandroid.exe on this box
+- **aarch64 FPC, FPC i386, FreeBSD** — Compiler: -; Builds: not run; Tests: no toolchain or qemu on the build machines
 
 `test\build_matrix.ps1` reproduces the whole table:
 
@@ -288,11 +284,9 @@ The two forms are the same instruction stream, so they are bit identical, and
 the test program checks that (`-dMP3_SIMD_FORCE_OBJ` builds the object form on
 FPC and compares it against the inline one sample by sample).
 
-| Kernel | Work | Called from |
-| --- | --- | --- |
-| `MP3SimdSynthesisMatrix` | 64 x 32 matrixing, four lanes added then folded | `MP3SynthesisBlock` |
-| `MP3SimdSynthesisFold` | 512 tap window and fold, 32 outputs, divide by 32 | `MP3SynthesisBlock` |
-| `MP3SimdSynthTaps` | 15 groups of 8 taps, four lanes, in place | `mp3d_synth`, the loop a decode actually spends its time in |
+- **`MP3SimdSynthesisMatrix`** — Work: 64 x 32 matrixing, four lanes added then folded; Called from: `MP3SynthesisBlock`
+- **`MP3SimdSynthesisFold`** — Work: 512 tap window and fold, 32 outputs, divide by 32; Called from: `MP3SynthesisBlock`
+- **`MP3SimdSynthTaps`** — Work: 15 groups of 8 taps, four lanes, in place; Called from: `mp3d_synth`, the loop a decode actually spends its time in
 
 Every wrapper returns `True` when the assembler did the work and the caller must
 skip its Pascal loop, `False` when this build or this switch says no. The Pascal
@@ -305,14 +299,12 @@ The gate is decided by the CPU family and the compiler, never by the operating
 system alone. That is the whole rule, and it is what makes the same unit build
 on a phone, on a Mac and on a 32 bit Windows box:
 
-| Target | Gate | Kernel |
-| --- | --- | --- |
-| 32 bit x86, FPC i386 or Delphi dcc32, any system | `MP3_SIMD_X86` | yes, `register` convention, SSE2, inline |
-| 64 bit x86, FPC, any system (Windows, Linux, macOS, FreeBSD) | `MP3_SIMD_X64` | yes, inline assembler, SSE2 |
-| 64 bit x86, Delphi dcc64, any system | `MP3_SIMD_OBJ_ACTIVE` | yes, external object, SSE2, same kernels |
-| 64 bit x86, FPC with `-dMP3_SIMD_FORCE_OBJ` | `MP3_SIMD_OBJ_ACTIVE` | yes, external object instead of inline |
-| AArch64 or ARM, any system, including iOS and Android | none | no, the unit compiles and runs as pure Pascal |
-| anything else: PowerPC, RISC-V, 32 bit Linux without FPC i386 | none | no, same Pascal path |
+- **32 bit x86, FPC i386 or Delphi dcc32, any system** — Gate: `MP3_SIMD_X86`; Kernel: yes, `register` convention, SSE2, inline
+- **64 bit x86, FPC, any system (Windows, Linux, macOS, FreeBSD)** — Gate: `MP3_SIMD_X64`; Kernel: yes, inline assembler, SSE2
+- **64 bit x86, Delphi dcc64, any system** — Gate: `MP3_SIMD_OBJ_ACTIVE`; Kernel: yes, external object, SSE2, same kernels
+- **64 bit x86, FPC with `-dMP3_SIMD_FORCE_OBJ`** — Gate: `MP3_SIMD_OBJ_ACTIVE`; Kernel: yes, external object instead of inline
+- **AArch64 or ARM, any system, including iOS and Android** — Gate: none; Kernel: no, the unit compiles and runs as pure Pascal
+- **anything else: PowerPC, RISC-V, 32 bit Linux without FPC i386** — Gate: none; Kernel: no, same Pascal path
 
 Why 32 bit is allowed on every system while 64 bit needs a separate body: for a
 32 bit build both compilers pass the first three parameters of a `register`
@@ -463,18 +455,16 @@ checked when `MP3SimdAvailable` and disabled otherwise.
 
 20 s mono 128 kbps, 882432 frames, single run, one machine per row:
 
-| Platform | Compiler | Target | Pascal | Assembler | Speed up |
-| --- | --- | --- | --- | --- | --- |
-| Windows 11 x64 | fpc 3.2.2 | x64-sse2 | 130.4 ms | 62.8 ms | 2.08x |
-| Windows 11 x64 | fpc 3.2.2 | x64-sse2-obj | 104.5 ms | 59.2 ms | 1.77x |
-| Windows 11 x64 | Delphi 37 dcc64 | x64-sse2-obj | 137.4 ms | 88.0 ms | 1.56x |
-| Windows 11 x86 | Delphi 37 dcc32 | x86-sse2 | 115.8 ms | 66.4 ms | 1.74x |
-| FreeBSD 15.1 x64 | fpc 3.2.3 | x64-sse2 | 76.9 ms | 42.3 ms | 1.82x |
-| macOS x64 | fpc 3.2.0 | x64-sse2 | 89.2 ms | 46.4 ms | 1.92x |
-| macOS x64 | fpc 3.2.0 | x64-sse2-obj | 89.1 ms | 46.4 ms | 1.92x |
-| Ubuntu 22.04 x64 | fpc 3.2.2 | x64-sse2 | 66.8 ms | 44.7 ms | 1.49x |
-| Debian 13 i386 under qemu-user | fpc 3.2.2 | x86-sse2 | 3050.8 ms | 1302.9 ms | 2.34x (emulated) |
-| Debian 13 aarch64 under qemu-user | fpc 3.2.2 | pascal | 517.4 ms | - | no kernel |
+- **Windows 11 x64** — Compiler: fpc 3.2.2; Target: x64-sse2; Pascal: 130.4 ms; Assembler: 62.8 ms; Speed up: 2.08x
+- **Windows 11 x64** — Compiler: fpc 3.2.2; Target: x64-sse2-obj; Pascal: 104.5 ms; Assembler: 59.2 ms; Speed up: 1.77x
+- **Windows 11 x64** — Compiler: Delphi 37 dcc64; Target: x64-sse2-obj; Pascal: 137.4 ms; Assembler: 88.0 ms; Speed up: 1.56x
+- **Windows 11 x86** — Compiler: Delphi 37 dcc32; Target: x86-sse2; Pascal: 115.8 ms; Assembler: 66.4 ms; Speed up: 1.74x
+- **FreeBSD 15.1 x64** — Compiler: fpc 3.2.3; Target: x64-sse2; Pascal: 76.9 ms; Assembler: 42.3 ms; Speed up: 1.82x
+- **macOS x64** — Compiler: fpc 3.2.0; Target: x64-sse2; Pascal: 89.2 ms; Assembler: 46.4 ms; Speed up: 1.92x
+- **macOS x64** — Compiler: fpc 3.2.0; Target: x64-sse2-obj; Pascal: 89.1 ms; Assembler: 46.4 ms; Speed up: 1.92x
+- **Ubuntu 22.04 x64** — Compiler: fpc 3.2.2; Target: x64-sse2; Pascal: 66.8 ms; Assembler: 44.7 ms; Speed up: 1.49x
+- **Debian 13 i386 under qemu-user** — Compiler: fpc 3.2.2; Target: x86-sse2; Pascal: 3050.8 ms; Assembler: 1302.9 ms; Speed up: 2.34x (emulated)
+- **Debian 13 aarch64 under qemu-user** — Compiler: fpc 3.2.2; Target: pascal; Pascal: 517.4 ms; Assembler: -; Speed up: no kernel
 
 Delphi Win64 was the one target that had no kernel at all before the object path
 existed. It now decodes at 1.5x to 1.8x depending on machine load, in the same
@@ -541,15 +531,13 @@ Both matrices are applied to coefficients that are still unquantised, so the
 pair cancels exactly rather than approximately. Single tones at 320 kbps, least
 squares fit against the decoded output, before and after:
 
-| Tone | Before | After |
-| --- | --- | --- |
-| 300 Hz | 57.88 dB | 72.52 dB |
-| 440 Hz | 33.74 dB | 71.79 dB |
-| 600 Hz (band 0 upper edge) | 9.13 dB | 69.20 dB |
-| 1000 Hz | 49.97 dB | 69.69 dB |
-| 2000 Hz (band 2 upper edge) | 7.19 dB | 67.04 dB |
-| 2500 Hz | 35.90 dB | 70.39 dB |
-| 5000 Hz | 20.30 dB | 68.88 dB |
+- **300 Hz** — Before: 57.88 dB; After: 72.52 dB
+- **440 Hz** — Before: 33.74 dB; After: 71.79 dB
+- **600 Hz (band 0 upper edge)** — Before: 9.13 dB; After: 69.20 dB
+- **1000 Hz** — Before: 49.97 dB; After: 69.69 dB
+- **2000 Hz (band 2 upper edge)** — Before: 7.19 dB; After: 67.04 dB
+- **2500 Hz** — Before: 35.90 dB; After: 70.39 dB
+- **5000 Hz** — Before: 20.30 dB; After: 68.88 dB
 
 The same effect on the three partial signal `_995` uses: 26.24 dB before at
 every rate, 56.24 dB at 64 kbps and 67.35 dB at 160 and 320 kbps after. The
@@ -611,13 +599,11 @@ The same probe, run over the bitrate range after the fix, shows where the
 encoder actually stands on broadband material (white noise at 0.25 peak,
 least squares gain at the best lag, 2 s of the 3 s compared):
 
-| kbps | mono | stereo |
-| --- | --- | --- |
-| 64 | 5.46 dB | 1.81 dB |
-| 128 | 12.71 dB | 5.50 dB |
-| 192 | 19.62 dB | 9.22 dB |
-| 256 | 24.83 dB | 12.96 dB |
-| 320 | 28.49 dB | 16.45 dB |
+- **64** — mono: 5.46 dB; stereo: 1.81 dB
+- **128** — mono: 12.71 dB; stereo: 5.50 dB
+- **192** — mono: 19.62 dB; stereo: 9.22 dB
+- **256** — mono: 24.83 dB; stereo: 12.96 dB
+- **320** — mono: 28.49 dB; stereo: 16.45 dB
 
 About 3 dB per doubling, still climbing at 320 kbps: noise is limited by the bit
 budget, so more rate does help, and the flat curve that tones show does not apply
@@ -643,12 +629,10 @@ What it measured. Same signal, same rate, one build with the decision and one
 with it forced off (`mp3_ms_probe`); figures are SNR of the decoded left and
 right channels after removing delay and gain:
 
-| case, 128 kbps stereo | plain L/R | with M/S | delta |
-| --- | --- | --- | --- |
-| identical channels | 65.6 dB | 67.0 dB | +1.4 |
-| 90% correlated pair, side 18.7 dB down | 70.0 dB | 64.9 dB | -5.1 |
-| mono + noise 34 dB down | 40.7 dB | 16.4 dB | -24.3 |
-| independent noise | 5.6 dB | 5.6 dB | 0.0 |
+- **identical channels** — plain L/R: 65.6 dB; with M/S: 67.0 dB; delta: +1.4
+- **90% correlated pair, side 18.7 dB down** — plain L/R: 70.0 dB; with M/S: 64.9 dB; delta: -5.1
+- **mono + noise 34 dB down** — plain L/R: 40.7 dB; with M/S: 16.4 dB; delta: -24.3
+- **independent noise** — plain L/R: 5.6 dB; with M/S: 5.6 dB; delta: 0.0
 
 At 320 kbps the near-mono row reads 58.3 dB without M/S and 28.4 dB with it, so
 this is not a precision floor: the side channel is taking the bits.
@@ -700,16 +684,14 @@ coded, and the flags bit for "bytes present" is simply left clear.
 Measured with `mp3_vbr_test` (3 s each, 44.1 kHz, FPC x64; dcc32 and dcc64
 produce the same log, byte for byte):
 
-| Material | Setting | Bytes | kbps | Measured SNR |
-| --- | --- | --- | --- | --- |
-| 1 kHz tone, mono | CBR 192 | 72723 | 193.9 | 69.60 dB |
-| 1 kHz tone, mono | VBR 50 dB | 12899 | 34.4 | 51.11 dB |
-| six partials, stereo | CBR 192 | 72723 | 193.9 | 56.21 dB |
-| six partials, stereo | VBR 40 dB | 27982 | 74.6 | 40.42 dB |
-| six partials, stereo | VBR 50 dB | 37091 | 98.9 | 50.11 dB |
-| six partials, stereo | VBR 60 dB | 47543 | 126.8 | 59.17 dB |
-| digital silence, mono | VBR 50 dB | 12377 | 33.0 | - |
-| white noise, stereo | VBR 20 and 50 dB | 120477 | 321.3 | 16.60 dB |
+- **1 kHz tone, mono** — Setting: CBR 192; Bytes: 72723; kbps: 193.9; Measured SNR: 69.60 dB
+- **1 kHz tone, mono** — Setting: VBR 50 dB; Bytes: 12899; kbps: 34.4; Measured SNR: 51.11 dB
+- **six partials, stereo** — Setting: CBR 192; Bytes: 72723; kbps: 193.9; Measured SNR: 56.21 dB
+- **six partials, stereo** — Setting: VBR 40 dB; Bytes: 27982; kbps: 74.6; Measured SNR: 40.42 dB
+- **six partials, stereo** — Setting: VBR 50 dB; Bytes: 37091; kbps: 98.9; Measured SNR: 50.11 dB
+- **six partials, stereo** — Setting: VBR 60 dB; Bytes: 47543; kbps: 126.8; Measured SNR: 59.17 dB
+- **digital silence, mono** — Setting: VBR 50 dB; Bytes: 12377; kbps: 33.0; Measured SNR: -
+- **white noise, stereo** — Setting: VBR 20 and 50 dB; Bytes: 120477; kbps: 321.3; Measured SNR: 16.60 dB
 
 Three things that table says, and one it does not:
 
@@ -770,18 +752,16 @@ plan is still current.
 Measured with `mp3_sf_test`, 3 s, 44.1 kHz, FPC x64, the same material as the
 scalefactor table below:
 
-| Material | Rate | Without reservoir | With reservoir |
-| --- | --- | --- | --- |
-| 1 kHz tone, mono | 128 | 69.60 dB | 69.60 dB |
-| 1 kHz tone, mono | 192 | 69.60 dB | 69.60 dB |
-| six partials, stereo | 128 | 51.08 dB | **51.20 dB** |
-| six partials, stereo | 192 | 56.12 dB | 56.13 dB |
-| six partials, stereo | 320 | 61.00 dB | 61.00 dB |
-| white noise, stereo | 128 | 5.31 dB | **5.83 dB** |
-| white noise, stereo | 320 | 16.58 dB | **17.13 dB** |
-| loud 110 Hz + partials | 128 | 66.37 dB | 66.37 dB |
-| same | 192 | 66.55 dB | 66.55 dB |
-| same | 320 | 66.58 dB | 66.58 dB |
+- **1 kHz tone, mono** — Rate: 128; Without reservoir: 69.60 dB; With reservoir: 69.60 dB
+- **1 kHz tone, mono** — Rate: 192; Without reservoir: 69.60 dB; With reservoir: 69.60 dB
+- **six partials, stereo** — Rate: 128; Without reservoir: 51.08 dB; With reservoir: **51.20 dB**
+- **six partials, stereo** — Rate: 192; Without reservoir: 56.12 dB; With reservoir: 56.13 dB
+- **six partials, stereo** — Rate: 320; Without reservoir: 61.00 dB; With reservoir: 61.00 dB
+- **white noise, stereo** — Rate: 128; Without reservoir: 5.31 dB; With reservoir: **5.83 dB**
+- **white noise, stereo** — Rate: 320; Without reservoir: 16.58 dB; With reservoir: **17.13 dB**
+- **loud 110 Hz + partials** — Rate: 128; Without reservoir: 66.37 dB; With reservoir: 66.37 dB
+- **same** — Rate: 192; Without reservoir: 66.55 dB; With reservoir: 66.55 dB
+- **same** — Rate: 320; Without reservoir: 66.58 dB; With reservoir: 66.58 dB
 
 File sizes are unchanged to the byte (48065, 72097, 120163), frame counts
 unchanged, and every row decodes through the public decoder.
@@ -806,15 +786,13 @@ needs, and the bits the quiet granule did not use are never spent at all.
 
 Measured, spending them is worth about a decibel where the budget is tight:
 
-| Material | Rate | Equal offset | Per granule | Delta |
-| --- | --- | --- | --- | --- |
-| six partials, stereo | 32 | 19.86 dB | 19.83 | -0.03 |
-| six partials, stereo | 48 | 29.68 dB | 29.64 | -0.04 |
-| six partials, stereo | 64 | 37.82 dB | 37.98 | +0.16 |
-| six partials, stereo | 96 | 47.28 dB | 47.36 | +0.08 |
-| six partials, stereo | 128 | 51.20 dB | 52.38 | +1.18 |
-| six partials, stereo | 160 | 54.70 dB | 54.71 | +0.01 |
-| loud 110 Hz + two partials 46 dB down | 128 | 66.37 dB | 66.41 | +0.04 |
+- **six partials, stereo** — Rate: 32; Equal offset: 19.86 dB; Per granule: 19.83; Delta: -0.03
+- **six partials, stereo** — Rate: 48; Equal offset: 29.68 dB; Per granule: 29.64; Delta: -0.04
+- **six partials, stereo** — Rate: 64; Equal offset: 37.82 dB; Per granule: 37.98; Delta: +0.16
+- **six partials, stereo** — Rate: 96; Equal offset: 47.28 dB; Per granule: 47.36; Delta: +0.08
+- **six partials, stereo** — Rate: 128; Equal offset: 51.20 dB; Per granule: 52.38; Delta: +1.18
+- **six partials, stereo** — Rate: 160; Equal offset: 54.70 dB; Per granule: 54.71; Delta: +0.01
+- **loud 110 Hz + two partials 46 dB down** — Rate: 128; Equal offset: 66.37 dB; Per granule: 66.41; Delta: +0.04
 
 How it works: after the bisection settles, the granule that would gain the most
 from one step finer - cheapest first - takes the step, provided its cost fits
@@ -867,18 +845,18 @@ straight at the derivation. With sf/2 the same test passes at 67.1 dB worst case
 against 65.4 for flat.
 Measured with `mp3_sf_test`, 3 s per case, 44.1 kHz, FPC x64. Every row decodes
 through the public decoder, in both variants:
-| Material | Rate | Flat (baseline) | sf, alpha 0.75, max 15 | sf, alpha 0.75, max 4 | sf, alpha 0.05 |
-| --- | --- | --- | --- | --- | --- |
-| 1 kHz tone, mono | 128 | 69.60 dB | 69.66 | 69.67 | 69.63 |
-| 1 kHz tone, mono | 192 | 69.60 dB | 69.68 | 69.67 | 69.63 |
-| six partials, stereo | 128 | 51.08 dB | 35.18 | 46.61 | 50.59 |
-| six partials, stereo | 192 | 56.12 dB | 37.87 | 50.65 | 55.35 |
-| six partials, stereo | 320 | 61.00 dB | 39.35 | 52.31 | 60.73 |
-| white noise, stereo | 128 | 5.31 dB | 4.27 | 4.27 | 5.31 |
-| white noise, stereo | 320 | 16.58 dB | 14.80 | 14.80 | 16.58 |
-| loud 110 Hz + two partials 46 dB down | 128 | 66.37 dB | 64.20 | 66.16 | 66.21 |
-| same | 192 | 66.55 dB | 65.29 | 66.51 | 66.56 |
-| same | 320 | 66.58 dB | 66.62 | 66.62 | 66.59 |
+
+- **1 kHz tone, mono** — Rate: 128; Flat (baseline): 69.60 dB; sf, alpha 0.75, max 15: 69.66; sf, alpha 0.75, max 4: 69.67; sf, alpha 0.05: 69.63
+- **1 kHz tone, mono** — Rate: 192; Flat (baseline): 69.60 dB; sf, alpha 0.75, max 15: 69.68; sf, alpha 0.75, max 4: 69.67; sf, alpha 0.05: 69.63
+- **six partials, stereo** — Rate: 128; Flat (baseline): 51.08 dB; sf, alpha 0.75, max 15: 35.18; sf, alpha 0.75, max 4: 46.61; sf, alpha 0.05: 50.59
+- **six partials, stereo** — Rate: 192; Flat (baseline): 56.12 dB; sf, alpha 0.75, max 15: 37.87; sf, alpha 0.75, max 4: 50.65; sf, alpha 0.05: 55.35
+- **six partials, stereo** — Rate: 320; Flat (baseline): 61.00 dB; sf, alpha 0.75, max 15: 39.35; sf, alpha 0.75, max 4: 52.31; sf, alpha 0.05: 60.73
+- **white noise, stereo** — Rate: 128; Flat (baseline): 5.31 dB; sf, alpha 0.75, max 15: 4.27; sf, alpha 0.75, max 4: 4.27; sf, alpha 0.05: 5.31
+- **white noise, stereo** — Rate: 320; Flat (baseline): 16.58 dB; sf, alpha 0.75, max 15: 14.80; sf, alpha 0.75, max 4: 14.80; sf, alpha 0.05: 16.58
+- **loud 110 Hz + two partials 46 dB down** — Rate: 128; Flat (baseline): 66.37 dB; sf, alpha 0.75, max 15: 64.20; sf, alpha 0.75, max 4: 66.16; sf, alpha 0.05: 66.21
+- **same** — Rate: 192; Flat (baseline): 66.55 dB; sf, alpha 0.75, max 15: 65.29; sf, alpha 0.75, max 4: 66.51; sf, alpha 0.05: 66.56
+- **same** — Rate: 320; Flat (baseline): 66.58 dB; sf, alpha 0.75, max 15: 66.62; sf, alpha 0.75, max 4: 66.62; sf, alpha 0.05: 66.59
+
 Four things the table says:
 - Alpha 0.05 converges back to the baseline (50.59 against 51.08 on the music
   case), which is what proves the implementation is consistent: as the requested
@@ -1021,15 +999,13 @@ Two mistakes of mine, both found by measuring rather than by reading:
 Measured, stereo, 3 s, 44.1 kHz, FPC x64, flat scaling against the model in both
 of its forms:
 
-| Material | Rate | Flat (baseline) | Model + scalefactors | Model, zeroing only |
-| --- | --- | --- | --- | --- |
-| six partials | 32 | 19.86 dB | 12.23 | 19.86 |
-| six partials | 64 | 37.82 dB | 32.13 | 37.82 |
-| six partials | 128 | 51.20 dB | 50.21 | 51.03 |
-| six partials | 160 | 54.70 dB | 54.09 | 54.31 |
-| loud 110 Hz + two partials 46 dB down | 32 | 41.07 dB | 32.65 | 41.07 |
-| same | 64 | 60.36 dB | 53.87 | 59.66 |
-| same | 128 | 66.37 dB | 63.81 | 63.94 |
+- **six partials** — Rate: 32; Flat (baseline): 19.86 dB; Model + scalefactors: 12.23; Model, zeroing only: 19.86
+- **six partials** — Rate: 64; Flat (baseline): 37.82 dB; Model + scalefactors: 32.13; Model, zeroing only: 37.82
+- **six partials** — Rate: 128; Flat (baseline): 51.20 dB; Model + scalefactors: 50.21; Model, zeroing only: 51.03
+- **six partials** — Rate: 160; Flat (baseline): 54.70 dB; Model + scalefactors: 54.09; Model, zeroing only: 54.31
+- **loud 110 Hz + two partials 46 dB down** — Rate: 32; Flat (baseline): 41.07 dB; Model + scalefactors: 32.65; Model, zeroing only: 41.07
+- **same** — Rate: 64; Flat (baseline): 60.36 dB; Model + scalefactors: 53.87; Model, zeroing only: 59.66
+- **same** — Rate: 128; Flat (baseline): 66.37 dB; Model + scalefactors: 63.81; Model, zeroing only: 63.94
 
 Three reasons it loses, in order of how much they cost:
 
@@ -1111,12 +1087,10 @@ the current one, forty two samples; window `w` reads `ext[6w+12 .. 6w+23]`, whic
 starts at the previous granule's sample 6. The three candidate offsets were built
 and the decoded impulse located against the same impulse coded as long blocks:
 
-| Anchor | Best lag | Correlation | Impulse peak |
-| --- | --- | --- | --- |
-| long block reference | 254 | 0.9968 | 0.6075 |
-| 0, six samples early | 237 | 0.9950 | 0.6087 |
-| 6 | 246 | 0.9941 | 0.3773 |
-| 12 | 254 | 0.9922 | 0.6009 |
+- **long block reference** — Best lag: 254; Correlation: 0.9968; Impulse peak: 0.6075
+- **0, six samples early** — Best lag: 237; Correlation: 0.9950; Impulse peak: 0.6087
+- **6** — Best lag: 246; Correlation: 0.9941; Impulse peak: 0.3773
+- **12** — Best lag: 254; Correlation: 0.9922; Impulse peak: 0.6009
 
 Anchor 12 is the one whose lag equals the long block reference to the sample, and
 that is the property that matters: a stream that switches block types must not put
@@ -1154,12 +1128,10 @@ logarithm of the window's peak ratio - and asks for none of it
 the one signal that needs it. A 200 sample 3 kHz burst, coded entirely as short
 blocks at 320 kbps:
 
-| Requested gain | Correlation | Peak | RMS ratio |
-| --- | --- | --- | --- |
-| none | 0.998554 | 0.6074 | 0.9922 |
-| one step | 0.266099 | 0.9441 | 2.3611 |
-| three steps | 0.684973 | 0.5519 | 0.9461 |
-| unclamped | 0.690319 | 0.5519 | 0.9461 |
+- **none** — Correlation: 0.998554; Peak: 0.6074; RMS ratio: 0.9922
+- **one step** — Correlation: 0.266099; Peak: 0.9441; RMS ratio: 2.3611
+- **three steps** — Correlation: 0.684973; Peak: 0.5519; RMS ratio: 0.9461
+- **unclamped** — Correlation: 0.690319; Peak: 0.5519; RMS ratio: 0.9461
 
 Dense music and a steady tone measure 1.000000 whether the gain is asked for or
 not, so they cannot vouch for it either way. The level moving by roughly 1.5
@@ -1175,12 +1147,10 @@ what closes the 128 kbps collapse rather than describes it: the output there is
 byte identical to an all long encode. Dense mono music, three seconds, one run,
 all short against all long:
 
-| Bitrate | Short | Long |
-| --- | --- | --- |
-| 320 kbps | 1.000000 | 1.000000 |
-| 192 kbps | 1.000000 | 1.000000 |
-| 160 kbps | 1.000000 | 1.000000 |
-| 128 kbps and below | refused, same bytes as long | 1.000000 |
+- **320 kbps** — Short: 1.000000; Long: 1.000000
+- **192 kbps** — Short: 1.000000; Long: 1.000000
+- **160 kbps** — Short: 1.000000; Long: 1.000000
+- **128 kbps and below** — Short: refused, same bytes as long; Long: 1.000000
 
 A run of short granules is bracketed by the transition windows. The format has
 four block types and the two the mode needs are the ones that enter and leave it:
@@ -1200,11 +1170,9 @@ What that stops costing is measurable on the material that showed the damage
 before. Three seconds of dense mono music, one run, both block types from the
 same source:
 
-| Bitrate | Switching (threshold 3) | All long |
-| --- | --- | --- |
-| 160 kbps | corr 0.999996, lag 1056 | corr 1.000000, lag 1056 |
-| 192 kbps | corr 1.000000, lag 1056 | corr 1.000000, lag 1056 |
-| 320 kbps | corr 0.999994, lag 1056 | corr 1.000000, lag 1056 |
+- **160 kbps** — Switching (threshold 3): corr 0.999996, lag 1056; All long: corr 1.000000, lag 1056
+- **192 kbps** — Switching (threshold 3): corr 1.000000, lag 1056; All long: corr 1.000000, lag 1056
+- **320 kbps** — Switching (threshold 3): corr 0.999994, lag 1056; All long: corr 1.000000, lag 1056
 
 The lag is the long block's to the sample, which is the property that matters:
 before the transition windows existed the same switch moved the timeline and took
@@ -1261,21 +1229,20 @@ not measure anything; the script now judges on the audible error and prints both
 numbers so nobody has to take that on trust.
 
 ## Tests
-| Program | What it proves |
-| --- | --- |
-| `test\platform\mp3_platform_test.dpr` | the acceptance test: three sample rates, mono and stereo, multi tone, determinism, 60 s stress |
-| `test\smoke\mp3_api_smoke.dpr` | every public symbol of every unit, normal path, boundary case and illegal input; 138 checks |
-| `test\stability\mp3_stability_test.dpr` | long run, 500 open/close cycles, random parameters, random and corrupted byte streams, truncation, seeks, four concurrent decoders |
-| `test\chaos\mp3_api_chaos.dpr` | a hostile caller: nil pointers, nonsense parameters, calls in the wrong order, files that are not what they claim, 4000 random API calls, heap balance; 245 checks |
-| `test\codec\mp3_encode_test.dpr` | per case encode quality table (tones, silence, impulse, noise) |
-| `test\codec\mp3_tone_snr_test.dpr` | one tone per frequency, seven points including both band edges, 60 dB floor; left tone against right digital silence, which must decode to zero; and white noise whose file size must match the bitrate, which is how a dropped frame shows up |
-| `test\codec\mp3_vbr_test.dpr` | per frame bitrate selection: the requested SNR is checked against the measured one on a tone, a six partial stereo signal and white noise, silence must collapse to the 32 kbps floor, the frame headers are rescanned to prove every one parses, and an unreachable target must saturate at 320 kbps |
-| `test\codec\mp3_sf_test.dpr` | per band scalefactor A/B: ten material and bitrate rows, each encoded, parsed frame by frame, decoded and measured; prints per partial amplitude error through a DFT bin probe, which is the view the energy weighted SNR hides. Passes with the feature on and off, and the delta between the two logs is the measurement |
-| `test\codec\conformance.ps1` | the same streams decoded by an outside decoder: 30 cases through ffmpeg, agreement required in dBFS, not in correlation |
-| `test\codec\mp3_emit.dpr` | the tool behind it: generate, encode, decode, compare two WAVs, locate where two decodes differ; `gen` takes an optional sixth argument, the short block threshold, so a long and a short encode of the same material can be diffed |
-| `test\codec\mp3_decode_test.dpr` | decoder against reference bit streams |
-| `test\codec\mp3_facade_test.dpr` | the facade round trip |
-| `test\simd\mp3_simd_test.dpr` | the optional kernels: build identity, switch behaviour, 2000 block parity, 20 s decode parity and speed, bad input; 17 checks |
+
+- **`test\platform\mp3_platform_test.dpr`** — the acceptance test: three sample rates, mono and stereo, multi tone, determinism, 60 s stress
+- **`test\smoke\mp3_api_smoke.dpr`** — every public symbol of every unit, normal path, boundary case and illegal input; 138 checks
+- **`test\stability\mp3_stability_test.dpr`** — long run, 500 open/close cycles, random parameters, random and corrupted byte streams, truncation, seeks, four concurrent decoders
+- **`test\chaos\mp3_api_chaos.dpr`** — a hostile caller: nil pointers, nonsense parameters, calls in the wrong order, files that are not what they claim, 4000 random API calls, heap balance; 245 checks
+- **`test\codec\mp3_encode_test.dpr`** — per case encode quality table (tones, silence, impulse, noise)
+- **`test\codec\mp3_tone_snr_test.dpr`** — one tone per frequency, seven points including both band edges, 60 dB floor; left tone against right digital silence, which must decode to zero; and white noise whose file size must match the bitrate, which is how a dropped frame shows up
+- **`test\codec\mp3_vbr_test.dpr`** — per frame bitrate selection: the requested SNR is checked against the measured one on a tone, a six partial stereo signal and white noise, silence must collapse to the 32 kbps floor, the frame headers are rescanned to prove every one parses, and an unreachable target must saturate at 320 kbps
+- **`test\codec\mp3_sf_test.dpr`** — per band scalefactor A/B: ten material and bitrate rows, each encoded, parsed frame by frame, decoded and measured; prints per partial amplitude error through a DFT bin probe, which is the view the energy weighted SNR hides. Passes with the feature on and off, and the delta between the two logs is the measurement
+- **`test\codec\conformance.ps1`** — the same streams decoded by an outside decoder: 30 cases through ffmpeg, agreement required in dBFS, not in correlation
+- **`test\codec\mp3_emit.dpr`** — the tool behind it: generate, encode, decode, compare two WAVs, locate where two decodes differ; `gen` takes an optional sixth argument, the short block threshold, so a long and a short encode of the same material can be diffed
+- **`test\codec\mp3_decode_test.dpr`** — decoder against reference bit streams
+- **`test\codec\mp3_facade_test.dpr`** — the facade round trip
+- **`test\simd\mp3_simd_test.dpr`** — the optional kernels: build identity, switch behaviour, 2000 block parity, 20 s decode parity and speed, bad input; 17 checks
 
 `mp3_platform_test` is the one that must pass everywhere. The others answer the
 questions a library has to survive before it ships: does every entry point keep
@@ -1323,17 +1290,15 @@ directly comparable across hosts, and they match everywhere.
 
 Current results, same sources:
 
-| Platform | Compiler | platform | smoke | stability | chaos | 60 s stereo encode |
-| --- | --- | --- | --- | --- | --- | --- |
-| Windows 11 x64 | fpc 3.2.2 | PASS | 138/138 | 25/25 | 245/245 | 13.3x realtime |
-| Windows 11 x64 | Delphi 37 dcc64 | PASS | 138/138 | 25/25 | 245/245 | 12.0x realtime |
-| Windows 11 x86 | Delphi 37 dcc32 | PASS | 138/138 | 25/25 | 245/245 | 17.5x realtime |
-| macOS 10.13.6 x64 | fpc 3.2.0 | PASS | 138/138 | 25/25 | 245/245 | 17.0x realtime |
-| Ubuntu 22.04 x64 | fpc 3.2.2 | PASS | 138/138 | 25/25 | 245/245 | 22.3x realtime |
-| Debian 13 aarch64 (QEMU TCG) | fpc 3.2.2 | PASS | 138/138 | 25/25 | 245/245 | 1.4x realtime |
-| Debian 13 aarch64 (qemu-user) | fpc 3.2.2 aarch64 | PASS | 138/138 | 25/25 | 245/245 | - |
-| FreeBSD 15.1 x64 | fpc 3.2.3 | PASS | 138/138 | 25/25 | 245/245 | 22.9x realtime |
-| Debian 13 i386 (qemu-user) | fpc 3.2.2 i386 | PASS | 138/138 | 25/25 | 245/245 | - |
+- **Windows 11 x64** — Compiler: fpc 3.2.2; platform: PASS; smoke: 138/138; stability: 25/25; chaos: 245/245; 60 s stereo encode: 13.3x realtime
+- **Windows 11 x64** — Compiler: Delphi 37 dcc64; platform: PASS; smoke: 138/138; stability: 25/25; chaos: 245/245; 60 s stereo encode: 12.0x realtime
+- **Windows 11 x86** — Compiler: Delphi 37 dcc32; platform: PASS; smoke: 138/138; stability: 25/25; chaos: 245/245; 60 s stereo encode: 17.5x realtime
+- **macOS 10.13.6 x64** — Compiler: fpc 3.2.0; platform: PASS; smoke: 138/138; stability: 25/25; chaos: 245/245; 60 s stereo encode: 17.0x realtime
+- **Ubuntu 22.04 x64** — Compiler: fpc 3.2.2; platform: PASS; smoke: 138/138; stability: 25/25; chaos: 245/245; 60 s stereo encode: 22.3x realtime
+- **Debian 13 aarch64 (QEMU TCG)** — Compiler: fpc 3.2.2; platform: PASS; smoke: 138/138; stability: 25/25; chaos: 245/245; 60 s stereo encode: 1.4x realtime
+- **Debian 13 aarch64 (qemu-user)** — Compiler: fpc 3.2.2 aarch64; platform: PASS; smoke: 138/138; stability: 25/25; chaos: 245/245; 60 s stereo encode: -
+- **FreeBSD 15.1 x64** — Compiler: fpc 3.2.3; platform: PASS; smoke: 138/138; stability: 25/25; chaos: 245/245; 60 s stereo encode: 22.9x realtime
+- **Debian 13 i386 (qemu-user)** — Compiler: fpc 3.2.2 i386; platform: PASS; smoke: 138/138; stability: 25/25; chaos: 245/245; 60 s stereo encode: -
 
 Which rows belong to which revision matters here. The alias reduction inverse
 was re-run on Windows x64 under fpc, dcc64 and dcc32, on macOS x64 and on Ubuntu
