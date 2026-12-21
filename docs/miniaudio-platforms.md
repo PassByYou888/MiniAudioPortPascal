@@ -6,14 +6,12 @@ on that operating system and the test asserted on the result.
 
 ## Verified runs
 
-| Host | OS | Compiler | Device backend | Result |
-| --- | --- | --- | --- | --- |
-| This workstation | Windows 11 | Delphi 13 (dcc32 / dcc64) | WASAPI, WinMM | 34 lanes PASS (`build/run_tests.ps1`) |
-| This workstation | Windows 11 | FPC 3.2.2 (x86_64-win64) | WASAPI, WinMM | 14 FPC lanes PASS (same script) |
-| 192.168.2.90 | Debian 13.7 x86_64 | FPC 3.2.2 | ALSA | 19/19 smoke PASS, `probe_alsa` 8/8 PASS |
-| 192.168.2.90 | Debian 13.7 x86_64 | Delphi 13 `dcclinux64` | ALSA | 19/19 smoke PASS (same binaries built by dcc, see the Delphi section) |
-| 192.168.2.105 | FreeBSD 15.1 amd64 | FPC 3.2.3 | Null (no Apple/ALSA frameworks) | 19/19 smoke PASS |
-| zfys-Mac-mini (192.168.2.146) | macOS 10.13.6 x86_64 | FPC 3.2.0 | CoreAudio | 19/19 smoke PASS, `probe_coreaudio` 8/8 PASS |
+- **This workstation** — OS: Windows 11; Compiler: Delphi 13 (dcc32 / dcc64); Device backend: WASAPI, WinMM; Result: 34 lanes PASS (`build/run_tests.ps1`)
+- **This workstation** — OS: Windows 11; Compiler: FPC 3.2.2 (x86_64-win64); Device backend: WASAPI, WinMM; Result: 14 FPC lanes PASS (same script)
+- **192.168.2.90** — OS: Debian 13.7 x86_64; Compiler: FPC 3.2.2; Device backend: ALSA; Result: 19/19 smoke PASS, `probe_alsa` 8/8 PASS
+- **192.168.2.90** — OS: Debian 13.7 x86_64; Compiler: Delphi 13 `dcclinux64`; Device backend: ALSA; Result: 19/19 smoke PASS (same binaries built by dcc, see the Delphi section)
+- **192.168.2.105** — OS: FreeBSD 15.1 amd64; Compiler: FPC 3.2.3; Device backend: Null (no Apple/ALSA frameworks); Result: 19/19 smoke PASS
+- **zfys-Mac-mini (192.168.2.146)** — OS: macOS 10.13.6 x86_64; Compiler: FPC 3.2.0; Device backend: CoreAudio; Result: 19/19 smoke PASS, `probe_coreaudio` 8/8 PASS
 
 Compile-only targets (no hardware here): the two iOS targets (iossimarm64,
 iosdevice64) and the two Android targets as far as *runtime* goes. Android is no
@@ -100,11 +98,9 @@ libraries it asks for. `-O<path>` ("external object and library directories") is
 the switch that reaches `ld-linux.exe`; the Delphi platform SDK that normally
 supplies these files is not installed here, so they are assembled by hand:
 
-| File | Source |
-| --- | --- |
-| `librtlhelper.a`, `librtlhelper_PIC.a` | `$(BDS)\lib\linux64\release` |
-| `libgcc_s.so`, `libc.so`, `libm.so`, `libpthread.so`, `libdl.so` | the target distro's `*.so.N`, copied under the unsuffixed name |
-| `libasound.so.2` **and** `asound.so.2` | the target distro (the ALSA unit names the SONAME literally, so the bare name is what `ld` opens) |
+- **`librtlhelper.a`, `librtlhelper_PIC.a`** — `$(BDS)\lib\linux64\release`
+- **`libgcc_s.so`, `libc.so`, `libm.so`, `libpthread.so`, `libdl.so`** — the target distro's `*.so.N`, copied under the unsuffixed name
+- **`libasound.so.2` **and** `asound.so.2`** — the target distro (the ALSA unit names the SONAME literally, so the bare name is what `ld` opens)
 
 ```powershell
 dcclinux64 -B -Q -NSSystem -U<repo> -U"<BDS>\lib\linux64\release" `
