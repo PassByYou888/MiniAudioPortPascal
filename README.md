@@ -88,7 +88,8 @@ Z 系音视频技术体系由**音视频应用框架**、**基础视频支持库
 
 > 本节不是法律意见。商业使用请结合所在法域咨询专业律师。
 
-- **著作权与许可**：本仓库的原有封装、整合、演示采集与文档按根目录 [`LICENSE`](LICENSE) 中的 MIT 许可证发布（Copyright (c) 2026 老张）；再分发时需保留版权声明与许可声明。MiniAudio 部分是对 [mackron/miniaudio](https://github.com/mackron/miniaudio) 0.11.26 公开 API 的 Pascal 移植，原有移植与注释由作者编写；各编解码库的来源与实现说明见 `docs/miniaudio.md`、`docs/mp3.md`、`docs/aac.md`、`docs/flac.md`、`docs/opus.md`。
+- **著作权与许可**：本仓库的原有封装、整合、演示采集与文档按根目录 [`LICENSE`](LICENSE) 中的 MIT 许可证发布（Copyright (c) 2026 老张）；再分发时需保留版权声明与许可声明。MiniAudio 部分是对 [mackron/miniaudio](https://github.com/mackron/miniaudio) 0.11.26 公开 API 的 Pascal 移植，上游 miniaudio 为 Unlicense / MIT-0 双许可，Pascal 移植与注释由作者编写；上游使用的 stb_vorbis、dr_wav 等子模块仍按其各自上游许可保留声明。各编解码库的来源与实现说明见 `docs/miniaudio.md`、`docs/mp3.md`、`docs/aac.md`、`docs/flac.md`、`docs/opus.md`。
+- **随仓库附带的 Z 基础辅助单元**：`src/` 的闭包并非全部为作者独家原创，还包含或整理了以下第三方组件，原版权与许可仍归各自权利人：`MA.Delphi.JsonDataObjects.pas`（JsonDataObjects，MIT，Copyright (c) 2015-2016 Andreas Hausladen）；`MA.MD5.pas` 及汇编（Peter Sawatzki / Maxim Masiutin 的公开工作，MPL-2.0 或 LGPL-3.0-or-later 双许可）；`MA.AES.pas`（历史来源注释：EldoS / Alexander Ionov）与 `MA.Int128.pas`（历史来源注释：eStreamSoftware/delphi-int128）；`MA.Cipher.imp_TBlowfish.inc`（mbed TLS 移植，Apache-2.0，ARM Limited）；`MA.Cipher.imp_TSerpent.inc`（Serpent 官方参考实现移植，上游未附明确许可文本，列为残余风险）；`MA.Snappy_Pas.pas`（Google Snappy 算法的纯 Pascal 实现，BSD-3-Clause）。再分发时应保留这些归属与许可声明。
 - **格式与实现**：仓库涉及 WAV、MP3（MPEG-1/2/2.5 Layer III 等）、AAC-LC（ADTS / M4A）、FLAC、Opus（CELT-only / Ogg Opus）、RIFF、Ogg 等公开格式；仓库不附带 ISO/IEC、IETF 等标准文本，仅包含互操作所需的实现代码与数据表。各编解码库的完整能力与子集限制以对应 `docs/*.md` 为准。
 - **算法**：滤波、重采样、MDCT / IMDCT、Huffman、量化、混音、空间化等均为公开的数学与工程方法；著作权通常保护具体代码表达，不延及抽象算法、数学公式或格式思想，不同法域的具体认定不同。
 - **专利**：不同格式的专利状态不同。就作者所知，Fraunhofer 的 MP3 主要相关专利已到期；AAC **不是免版税标准**，商业分发 AAC 编解码器在部分国家/地区可能需要 Via LA 等专利池许可，作者不提供任何专利许可（MIT 仅涉及代码著作权）；FLAC 与 Opus 设计为免版税开放标准，但专利具有地域性和时效性，作者无法对任何国家或地区的专利状况作保证。计划大规模商业分发、硬件嵌入或进入专利活跃市场前，请自行检索专利或咨询专业律师；详细说明见各 `docs/*.md`。
