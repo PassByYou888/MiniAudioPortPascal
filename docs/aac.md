@@ -6,17 +6,15 @@
 
 ## 目录与单元
 
-| 单元 | 职责 |
-| --- | --- |
-| `Z.AAC.Types.pas` | 基础类型、ADTS 头解析与构建、采样率索引映射 |
-| `Z.AAC.Tables.pas` / `Z.AAC.Tables.inc` | 规范表：窗、MDCT 旋转因子、Huffman 码表、scalefactor band、pow2/pow34 增益表 |
-| `Z.AAC.BitIO.pas` | 位级读写器（支持查找、跳位、溢出检测） |
-| `Z.AAC.Huffman.pas` | AAC Huffman 码本 1..11、esc 码、符号位读写 |
-| `Z.AAC.Filterbank.pas` | MDCT/IMDCT、长/短/起始/停止窗、合成与分析滤波器组 |
-| `Z.AAC.Decoder.pas` | AAC-LC 解码器：section/scalefactor、TNS、MS/IS、PNS、脉冲、短窗/过渡窗、ADTS 帧解码 |
-| `Z.AAC.Encoder.pas` | AAC-LC 编码器：分析滤波器组、量化、Huffman 自适应码本、二进制搜索帧预算、ADTS 输出 |
-| `Z.AAC.M4A.pas` | 精简 ISO BMFF M4A 读写：ADTS ↔ M4A、`moov` 解析、`stsd/mp4a/esds`、`stts/stsc/stsz/stco/co64` |
-| `Z.AAC.pas` | 对外门面：PCM/ADTS/WAV/M4A 的 `TCore_Stream` 编解码、探测与转换，文件入口只是 `TCore_FileStream` 薄包装 |
+- **`Z.AAC.Types.pas`** — 基础类型、ADTS 头解析与构建、采样率索引映射
+- **`Z.AAC.Tables.pas` / `Z.AAC.Tables.inc`** — 规范表：窗、MDCT 旋转因子、Huffman 码表、scalefactor band、pow2/pow34 增益表
+- **`Z.AAC.BitIO.pas`** — 位级读写器（支持查找、跳位、溢出检测）
+- **`Z.AAC.Huffman.pas`** — AAC Huffman 码本 1..11、esc 码、符号位读写
+- **`Z.AAC.Filterbank.pas`** — MDCT/IMDCT、长/短/起始/停止窗、合成与分析滤波器组
+- **`Z.AAC.Decoder.pas`** — AAC-LC 解码器：section/scalefactor、TNS、MS/IS、PNS、脉冲、短窗/过渡窗、ADTS 帧解码
+- **`Z.AAC.Encoder.pas`** — AAC-LC 编码器：分析滤波器组、量化、Huffman 自适应码本、二进制搜索帧预算、ADTS 输出
+- **`Z.AAC.M4A.pas`** — 精简 ISO BMFF M4A 读写：ADTS ↔ M4A、`moov` 解析、`stsd/mp4a/esds`、`stts/stsc/stsz/stco/co64`
+- **`Z.AAC.pas`** — 对外门面：PCM/ADTS/WAV/M4A 的 `TCore_Stream` 编解码、探测与转换，文件入口只是 `TCore_FileStream` 薄包装
 
 宿主程序只需要 `uses Z.AAC.Types, Z.AAC;`（Delphi 不会通过门面自动重导出类型单元）。直接调用 M4A 底层接口时再 `uses Z.AAC.M4A;`。
 
@@ -193,16 +191,14 @@ M4A / TCore_Stream 回归测试 `m4atest.pas`（74 项检查）覆盖：
 
 M4A / TCore_Stream 实测结果（全量回归，库修改后全部重跑）：
 
-| 目标平台 | 编译器 | 结果 |
-| --- | --- | --- |
-| Windows x64 | FPC 3.2.2 | 74 / 74 通过，参考 M4A SNR 135.64 dB |
-| Windows x64 | Delphi 13 (dcc64) | 74 / 74 通过，参考 M4A SNR 136.14 dB |
-| Windows x86 | FPC 3.2.2（`ppcross386` 交叉编译，本机原生运行） | 74 / 74 通过，参考 M4A SNR 136.64 dB |
-| Windows x86 | Delphi 13 (dcc32) | 74 / 74 通过，参考 M4A SNR 136.64 dB |
-| Linux x64 | FPC 3.2.2 原生 | 74 / 74 通过，参考 M4A SNR 136.32 dB |
-| Linux x64 | Delphi 13 Linux64 原生 | 74 / 74 通过，参考 M4A SNR 136.64 dB |
-| Linux aarch64 | FPC 3.2.2 交叉编译（`ppcrossa64` + `qemu-aarch64` 运行） | 74 / 74 通过，参考 M4A SNR 136.32 dB |
-| FreeBSD x64 | FPC 3.2.2 原生 | 74 / 74 通过，参考 M4A SNR 136.32 dB |
+- **Windows x64** — 编译器: FPC 3.2.2; 结果: 74 / 74 通过，参考 M4A SNR 135.64 dB
+- **Windows x64** — 编译器: Delphi 13 (dcc64); 结果: 74 / 74 通过，参考 M4A SNR 136.14 dB
+- **Windows x86** — 编译器: FPC 3.2.2（`ppcross386` 交叉编译，本机原生运行）; 结果: 74 / 74 通过，参考 M4A SNR 136.64 dB
+- **Windows x86** — 编译器: Delphi 13 (dcc32); 结果: 74 / 74 通过，参考 M4A SNR 136.64 dB
+- **Linux x64** — 编译器: FPC 3.2.2 原生; 结果: 74 / 74 通过，参考 M4A SNR 136.32 dB
+- **Linux x64** — 编译器: Delphi 13 Linux64 原生; 结果: 74 / 74 通过，参考 M4A SNR 136.64 dB
+- **Linux aarch64** — 编译器: FPC 3.2.2 交叉编译（`ppcrossa64` + `qemu-aarch64` 运行）; 结果: 74 / 74 通过，参考 M4A SNR 136.32 dB
+- **FreeBSD x64** — 编译器: FPC 3.2.2 原生; 结果: 74 / 74 通过，参考 M4A SNR 136.32 dB
 
 说明：Linux aarch64 一列为交叉编译后在 Debian 13.5 的 `qemu-user` 用户态模拟中实测；Windows x86 FPC 一列为在 Debian 上用 FPC 交叉编译到 PE32，再复制回 Windows 本机原生运行。FFmpeg 参考 M4A 与解码结果由 FFmpeg 9.0.2 生成。
 
