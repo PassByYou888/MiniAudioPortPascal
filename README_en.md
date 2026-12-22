@@ -313,3 +313,20 @@ All 31 screenshots below correspond to all 31 Delphi / Lazarus demos, covering M
 **_990_Opus_Studio — Opus CELT Codec Studio: choose channels, frame size (2.5/5/10/20 ms) and bitrate, run an encode→decode round trip and save packets and measurements.**
 
 ![lazarus _990_Opus_Studio](demos/screenshots/lazarus/Opus_demo/_990_Opus_Studio_screen.jpg)
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Audio Codec & Speech (S16)
+- Core Library (S01)
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 196,772
+- Physical lines: 245,325
+- Code files: 263
+- Language breakdown: Pascal 196,491 (99.9%); ASM 281 (0.1%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
