@@ -8,6 +8,8 @@
 
 > **Author's note**: miniaudio is known in the C community for being a single-header, dependency-free, cross-platform audio library — the audio foundation of choice for many projects. Bringing an audio stack of roughly 83,000 lines to Pascal is not a thin DLL wrapper: the device layer, DSP, engine, node graph and codec bridges are rewritten unit by unit in pure Pascal that Delphi and FPC can compile, debug and extend directly. This repository also ships the mature MP3 / AAC / FLAC / Opus codec libraries from the Z ecosystem and the foundation units they actually depend on, with the namespace renamed to `MA.*`. MIT open source; use it, modify it and integrate it freely.
 
+---
+
 ## Where to start
 
 If this is your first visit, read in this order:
@@ -20,6 +22,8 @@ If this is your first visit, read in this order:
 6. **[All demo screenshots](#all-demo-screenshots)** — all 31 real UI screenshots are placed at the very end of this file, so they do not interrupt reading.
 
 For the demo list and build steps, see [demos/README_en.md](demos/README_en.md); for the original technical notes, see [docs/README_en.md](docs/README_en.md); for an AI/agent entry point, hand over [llms.txt](llms.txt).
+
+---
 
 ## What this repository is for
 
@@ -61,30 +65,15 @@ If you only need one codec without the foundation framework, use the matching st
 
 All 31 real demo UI screenshots are placed together at the end of this file under [All demo screenshots](#all-demo-screenshots). The body stays readable; once you have read the features, jump to the end to see the actual UI behind each capability.
 
+---
+
 ## Standalone package note
 
 MiniAudioPortPascal originates from `Z.MiniAudio.*`, `Z.Sound.MiniAudio` and the original MiniAudio Pascal port in the Z ecosystem, and depends on `Z.Core`, `Z.Define.inc`, ZDB / ObjectData / MediaCenter and the MP3 / AAC / FLAC / Opus codec components. It is not a stripped zero-dependency library: all components and the foundation framework are packaged together with their original strong dependencies, then Pascal Unit Rewrite renames every `Z.*` unit and include to `MA.*`. The result is a complete audio project that compiles from `src/` while keeping the Z architecture style.
 
 This repository is **not** the official upstream of Z and does not include every Z module; it contains the framework and codec closure needed by the MiniAudio audio stack. It can be copied, modified, distributed and integrated directly, and can serve as a reference for migrating or coexisting with the original Z libraries in the `MA.*` namespace.
 
-## Related projects: the Z audio/video technology family
-
-The Z audio/video family consists of **audio/video application frameworks**, **basic video support libraries** and **basic audio support libraries**. The repositories have **no mandatory code dependency** on each other and each can be used standalone, yet they belong to one technical whole: the upper-layer application frameworks gather the codec libraries into a complete pure-Pascal media stack.
-
-- **Audio/video application frameworks (upper layer, gathering the codec libraries)**
-  - **[Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit)** — pure-Pascal audio/video container, playback and streaming framework: natively muxes and demuxes MP4 / MKV / FLAC, drives the H.264 / H.265 video codecs and the MP3 / AAC / FLAC / Opus audio codecs (shipped in its `dep/` under their original `Z.*` names), and provides RTSP/RTMP push and pull plus an audio-master A/V-synchronised native player.
-  - **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** — application-level Pascal audio framework: gathers the four basic audio codec libraries (as `MA.MP3.*` / `MA.AAC.*` / `MA.FLAC.*` / `MA.Opus.*`) with the MiniAudio engine, playback/capture, mixing and spatial audio into one unified `MA.*` audio stack.
-- **Basic video support libraries (video codecs, standalone repositories)**
-  - **[Z-H264](https://github.com/PassByYou888/Z-H264)** — pure-Pascal H.264 Baseline codec library: Annex-B stream Reader/Writer facade, slice-parallel multithreaded encoder, multithreaded decoder, Win64 x64 SIMD, GPL-3.0-or-later.
-  - **[Z-H265](https://github.com/PassByYou888/Z-H265)** — pure-Pascal H.265/HEVC intra-IRAP codec library: Annex-B stream Reader/Writer facade, 16x16-CTB intra encoder and decoder, slice-parallel multithreading and frame-batch decoding, Win64 x64 SIMD, GPL-3.0-or-later.
-- **Basic audio support libraries (audio codecs, mutually independent)**
-  - **[Z-MP3](https://github.com/PassByYou888/Z-MP3)** — standalone pure-Pascal MP3 codec library (MPEG-1 Layer III encoder + decoder with WAV / ID3 / Xing-LAME support).
-  - **[Z-AAC](https://github.com/PassByYou888/Z-AAC)** — standalone pure-Pascal AAC-LC codec library (ADTS / M4A / WAV I/O).
-  - **[Z-Flac](https://github.com/PassByYou888/Z-Flac)** — standalone pure-Pascal native FLAC codec library.
-  - **[Z-Opus](https://github.com/PassByYou888/Z-Opus)** — standalone pure-Pascal Opus (CELT-only) and Ogg Opus codec library.
-- **Build tool**: **[Z-PasMake / pmmake](https://github.com/PassByYou888/Z-PasMake)** — generates and builds the demo projects of these repositories.
-
-**Where this repository fits**: this repository (MiniAudioPortPascal) is the **application framework** on the audio side: it gathers the four **basic audio support libraries** (shipped here as `MA.MP3.*` / `MA.AAC.*` / `MA.FLAC.*` / `MA.Opus.*`) together with the MiniAudio engine, playback/capture, mixing and spatial audio. Towards video, the player in [Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit) uses a bundled MiniAudio playback subset and combines the video codec libraries [Z-H264](https://github.com/PassByYou888/Z-H264) and [Z-H265](https://github.com/PassByYou888/Z-H265) with the four audio codecs, MP4 / MKV / FLAC containers and RTSP/RTMP streaming into the full audio/video stack.
+---
 
 ## Algorithms, copyright and patents
 
@@ -97,6 +86,8 @@ The Z audio/video family consists of **audio/video application frameworks**, **b
 - **Patents**: patent status differs by format. To the author's knowledge, the main Fraunhofer MP3 patents have expired; AAC **is not royalty-free**, and commercial AAC encoder/decoder distribution may require patent-pool licenses such as Via LA in some jurisdictions; the author grants no patent license (MIT covers copyright only). FLAC and Opus are designed as royalty-free open standards, but patents are territorial and time-limited and the author makes no guarantee for any jurisdiction. Before large-scale commercial distribution, hardware embedding or entering patent-active markets, perform your own patent search or consult a lawyer; see each `docs/*.md` for details.
 - **Names and marks**: `MiniAudioPortPascal`, `MiniAudio`, `Z`, `MA`, `MP3`, `AAC`, `FLAC` and `Opus` are used only to describe provenance or format compatibility and do not imply official endorsement, sponsorship or certification by mackron, Xiph.Org, IETF, ISO/IEC, Fraunhofer, Dolby or any patent pool.
 - **No warranty**: provided "as is", without express or implied warranty; use at your own risk. See [`LICENSE`](LICENSE).
+
+---
 
 ## Repository layout and usage
 
@@ -144,6 +135,8 @@ pmmake demos\pmmake.pms --build --mode=Release
 
 Lazarus `.lpi` files embed a relative `OtherUnitFiles` path to `src/`. Delphi `.dproj` files intentionally carry no unit search path (`emitpaths = off`); use the Delphi global Library path or the `DCC_UnitSearchPath` environment variable shown above (`demos\delphi\MP3_Demo` is the shared helper folder for the Delphi MP3 demos). More details in [`demos/README_en.md`](demos/README_en.md).
 
+---
+
 ## Status and boundaries
 
 - **Compile verification this round (2026-12-20, Windows x64)**:
@@ -158,19 +151,65 @@ Lazarus `.lpi` files embed a relative `OtherUnitFiles` path to `src/`. Delphi `.
 - **Cross-platform and dependency boundaries**: Windows backends (WASAPI / WinMM) and FPC / Delphi Win64 compile chains were verified; other platform backends ship as source and need setup and verification per `docs/miniaudio-platforms.md`. Some high-level units (`MA.Sound` / `MA.Sound.MiniAudio`) rely on the bundled ZDB / MediaCenter / ObjectData support units.
 - **Not promised**: no product-level SLA or long-term compatibility guarantee; runtime on macOS, Linux, Android or mobile is not verified. Files under `docs/` keep the original `Z.*` and source-path wording from the source tree; map `Z.` → `MA.` for this repository.
 
+---
+
 ## License
 
 **MIT**, see [`LICENSE`](LICENSE). Use, copy, modify, merge, publish, distribute, sublicense and sell freely; keep the copyright and license notice when redistributing. Patent licenses are not granted by MIT.
 
-## Author
+---
 
-**老张 (GitHub: PassByYou888)**
+## Related projects: the Z audio/video technology family
 
-Author of the Z foundation library and toolchain. This project brings the widely used C miniaudio library and the mature audio stack from the Z ecosystem to the Pascal community, preserving its engineering capabilities while making it easier for external projects to adopt under the `MA.*` namespace.
+The Z audio/video family consists of **audio/video application frameworks**, **basic video support libraries** and **basic audio support libraries**. The repositories have **no mandatory code dependency** on each other and each can be used standalone, yet they belong to one technical whole: the upper-layer application frameworks gather the codec libraries into a complete pure-Pascal media stack.
 
-Issues, PRs and direct integration are welcome. Please compile and verify your own use case before adopting it.
+- **Audio/video application frameworks (upper layer, gathering the codec libraries)**
+  - **[Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit)** — pure-Pascal audio/video container, playback and streaming framework: natively muxes and demuxes MP4 / MKV / FLAC, drives the H.264 / H.265 video codecs and the MP3 / AAC / FLAC / Opus audio codecs (shipped in its `dep/` under their original `Z.*` names), and provides RTSP/RTMP push and pull plus an audio-master A/V-synchronised native player.
+  - **[MiniAudioPortPascal](https://github.com/PassByYou888/MiniAudioPortPascal)** — application-level Pascal audio framework: gathers the four basic audio codec libraries (as `MA.MP3.*` / `MA.AAC.*` / `MA.FLAC.*` / `MA.Opus.*`) with the MiniAudio engine, playback/capture, mixing and spatial audio into one unified `MA.*` audio stack.
+- **Basic video support libraries (video codecs, standalone repositories)**
+  - **[Z-H264](https://github.com/PassByYou888/Z-H264)** — pure-Pascal H.264 Baseline codec library: Annex-B stream Reader/Writer facade, slice-parallel multithreaded encoder, multithreaded decoder, Win64 x64 SIMD, GPL-3.0-or-later.
+  - **[Z-H265](https://github.com/PassByYou888/Z-H265)** — pure-Pascal H.265/HEVC intra-IRAP codec library: Annex-B stream Reader/Writer facade, 16x16-CTB intra encoder and decoder, slice-parallel multithreading and frame-batch decoding, Win64 x64 SIMD, GPL-3.0-or-later.
+- **Basic audio support libraries (audio codecs, mutually independent)**
+  - **[Z-MP3](https://github.com/PassByYou888/Z-MP3)** — standalone pure-Pascal MP3 codec library (MPEG-1 Layer III encoder + decoder with WAV / ID3 / Xing-LAME support).
+  - **[Z-AAC](https://github.com/PassByYou888/Z-AAC)** — standalone pure-Pascal AAC-LC codec library (ADTS / M4A / WAV I/O).
+  - **[Z-Flac](https://github.com/PassByYou888/Z-Flac)** — standalone pure-Pascal native FLAC codec library.
+  - **[Z-Opus](https://github.com/PassByYou888/Z-Opus)** — standalone pure-Pascal Opus (CELT-only) and Ogg Opus codec library.
+- **Build tool**: **[Z-PasMake / pmmake](https://github.com/PassByYou888/Z-PasMake)** — generates and builds the demo projects of these repositories.
 
-**2026**, maintained as needed; no product-level SLA is promised.
+**Where this repository fits**: this repository (MiniAudioPortPascal) is the **application framework** on the audio side: it gathers the four **basic audio support libraries** (shipped here as `MA.MP3.*` / `MA.AAC.*` / `MA.FLAC.*` / `MA.Opus.*`) together with the MiniAudio engine, playback/capture, mixing and spatial audio. Towards video, the player in [Z-MediaKit](https://github.com/PassByYou888/Z-MediaKit) uses a bundled MiniAudio playback subset and combines the video codec libraries [Z-H264](https://github.com/PassByYou888/Z-H264) and [Z-H265](https://github.com/PassByYou888/Z-H265) with the four audio codecs, MP4 / MKV / FLAC containers and RTSP/RTMP streaming into the full audio/video stack.
+
+---
+
+## Technology Systems
+
+Classified by source files:
+
+- Audio Codec & Speech (S16)
+- Core Library (S01)
+
+---
+
+## Code Statistics
+
+- Code lines (non-empty, non-comment): 196,772
+- Physical lines: 245,325
+- Code files: 263
+- Language breakdown: Pascal 196,491 (99.9%); ASM 281 (0.1%)
+- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
+
+---
+
+## Hypothetical AI Regeneration Cost Estimate
+
+> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
+>
+> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
+
+- Source size: about 2,410,741 tokens (estimated at 3.34 characters/token)
+- Estimated token consumption: about 48,214,820 input tokens, about 19,285,928 output tokens
+- DeepSeek (deepseek-v4-pro daytime): about ¥955 ($134)
+- Claude (Claude Sonnet 5.5/5.6): about ¥2,054 ($289)
+- GPT (GPT-6.2 Sol): about ¥2,054 ($289)
 
 ---
 
@@ -318,31 +357,12 @@ All 31 screenshots below correspond to all 31 Delphi / Lazarus demos, covering M
 
 ---
 
-## Technology Systems
+## Author
 
-Classified by source files:
+**老张 (GitHub: PassByYou888)**
 
-- Audio Codec & Speech (S16)
-- Core Library (S01)
+Author of the Z foundation library and toolchain. This project brings the widely used C miniaudio library and the mature audio stack from the Z ecosystem to the Pascal community, preserving its engineering capabilities while making it easier for external projects to adopt under the `MA.*` namespace.
 
-## Code Statistics
+Issues, PRs and direct integration are welcome. Please compile and verify your own use case before adopting it.
 
-- Code lines (non-empty, non-comment): 196,772
-- Physical lines: 245,325
-- Code files: 263
-- Language breakdown: Pascal 196,491 (99.9%); ASM 281 (0.1%)
-- Counting rules: code lines are non-empty, non-comment lines; binaries and form/project descriptor files are excluded.
-
----
-
-## Hypothetical AI Regeneration Cost Estimate
-
-> Note: This repository was not necessarily written entirely by AI; much of the code may be human-written. The figures below are only a hypothetical budget for regenerating the entire codebase with AI from scratch, not actual expenses. Based on December 2026 API list prices (1 USD ≈ 7.1 CNY), assuming daytime work (no DeepSeek off-peak discount) and, based on statistical estimates, an average of 3 or more failed attempts per project; here we conservatively assume 3 failures (1 success + 3 failed retries = 4 attempts in total), with 5x source tokens for input and 2x for output per attempt, excluding caching and Batch discounts.
->
-> No project is conjured out of thin air: every project is built through repeated failures, setbacks, and retries, which is the normal way an AI agent develops software. Before agents and the AI era became mainstream, the author also frequently overturned his own designs and architectures; each overturn was a step forward, and each overturn meant starting over from scratch. Traces of this evolution can be seen in projects such as ZServer4D and in the path from ZNet to ZNetV2.
-
-- Source size: about 2,410,741 tokens (estimated at 3.34 characters/token)
-- Estimated token consumption: about 48,214,820 input tokens, about 19,285,928 output tokens
-- DeepSeek (deepseek-v4-pro daytime): about ¥955 ($134)
-- Claude (Claude Sonnet 5.5/5.6): about ¥2,054 ($289)
-- GPT (GPT-6.2 Sol): about ¥2,054 ($289)
+**2026**, maintained as needed; no product-level SLA is promised.
