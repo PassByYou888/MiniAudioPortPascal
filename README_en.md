@@ -1,8 +1,12 @@
+# MiniAudioPortPascal
+
+> **Z-series open-source navigation**: this project is part of the Z-series open-source ecosystem. Project entry [zpascal.net/capability/miniaudio.html](https://zpascal.net/capability/miniaudio.html) · Capability and download overview [zpascal.net](https://zpascal.net/) · Desktop workbench [Z-Studio](https://zpascal.net/zstudio.html) · GitHub [@PassByYou888](https://github.com/PassByYou888) · Feedback [Issues](https://github.com/PassByYou888/MiniAudioPortPascal/issues)
+
+> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md)
+
 ﻿# MiniAudioPortPascal
 
 > **Development philosophy: human-centered, AI-assisted.** All of Lao Zhang's projects follow this principle: without AI, people can still competently take over and continue the existing development. For example, you can take a repository's code and carry on development completely independently of AI, relying on the source code, documentation and standard engineering workflows; AI is a force that accelerates development, not a barrier to taking over a project.
-
-> Chinese version: [README.md](README.md) | English version: [README_en.md](README_en.md) | Demos: [demos/README_en.md](demos/README_en.md) | Technical notes: [docs/README_en.md](docs/README_en.md) | LLM index: [llms.txt](llms.txt)
 
 **MiniAudioPortPascal: a major pure-Pascal port of the widely used C audio library miniaudio — a full rewrite from audio device backends and DSP up to the engine layer. One `MA.*` namespace with native Pascal MP3 / AAC / FLAC / Opus codecs, playback/capture, mixing and spatial audio, plus 31 Delphi / Lazarus demos; MIT.**
 
