@@ -10,6 +10,7 @@ object _997_AAC_Encode_Form: T_997_AAC_Encode_Form
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
@@ -22,6 +23,7 @@ object _997_AAC_Encode_Form: T_997_AAC_Encode_Form
     Height = 34
     Caption = 'Z.AAC Encode'
     Font.Height = -26
+    Font.Quality = fqCleartypeNatural
     Font.Style = [fsBold]
     ParentFont = False
   end
@@ -99,6 +101,7 @@ object _997_AAC_Encode_Form: T_997_AAC_Encode_Form
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
     Font.Height = -15
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Consolas'
     Font.Style = []
     ParentFont = False

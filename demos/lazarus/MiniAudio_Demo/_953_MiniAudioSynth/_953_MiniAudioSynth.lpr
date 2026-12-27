@@ -30,6 +30,7 @@ uses
   Forms, LCLProc,
   _950_Kit,
   _953_MiniAudioSynth_Frm;
+{$R *.res}
 
 type
   { FPC only accepts a method here, not a plain procedure.  The handler also
@@ -63,6 +64,8 @@ end;
 var
   LLogger: TExcLogger;
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MiniAudio 953 - Synth';
   LLogger := TExcLogger.Create;

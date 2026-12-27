@@ -31,6 +31,7 @@ uses
   Forms, LCLProc,
   _950_Kit,
   _952_MiniAudioPlayer_Frm;
+{$R *.res}
 
 type
   { FPC only accepts a method here, not a plain procedure.  The handler also
@@ -64,6 +65,8 @@ end;
 var
   LLogger: TExcLogger;
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MiniAudio 952 - Player';
   LLogger := TExcLogger.Create;

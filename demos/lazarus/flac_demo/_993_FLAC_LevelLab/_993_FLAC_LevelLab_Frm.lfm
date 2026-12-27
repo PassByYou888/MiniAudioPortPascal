@@ -10,6 +10,7 @@ object _993_FLAC_LevelLab_Form: T_993_FLAC_LevelLab_Form
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
@@ -22,6 +23,7 @@ object _993_FLAC_LevelLab_Form: T_993_FLAC_LevelLab_Form
     Height = 34
     Caption = 'Z.FLAC Compression Level Lab'
     Font.Height = -24
+    Font.Quality = fqCleartypeNatural
     Font.Style = [fsBold]
     ParentFont = False
   end
@@ -68,6 +70,7 @@ object _993_FLAC_LevelLab_Form: T_993_FLAC_LevelLab_Form
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
     Font.Height = -16
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Consolas'
     Font.Style = []
     ParentFont = False

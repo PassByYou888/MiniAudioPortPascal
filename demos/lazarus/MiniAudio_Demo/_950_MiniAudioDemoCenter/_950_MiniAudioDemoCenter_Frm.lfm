@@ -9,6 +9,7 @@ object MiniAudioDemoCenterForm: T_950_MiniAudioDemoCenter_Frm
   Font.CharSet = DEFAULT_CHARSET
   Font.Color = 2105376
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
@@ -36,6 +37,7 @@ object MiniAudioDemoCenterForm: T_950_MiniAudioDemoCenter_Frm
       Font.CharSet = DEFAULT_CHARSET
       Font.Color = 2105376
       Font.Height = -24
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = [fsBold]
       ParentFont = False
@@ -50,6 +52,7 @@ object MiniAudioDemoCenterForm: T_950_MiniAudioDemoCenter_Frm
       Font.CharSet = DEFAULT_CHARSET
       Font.Color = 8421504
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -69,6 +72,7 @@ object MiniAudioDemoCenterForm: T_950_MiniAudioDemoCenter_Frm
       Font.CharSet = DEFAULT_CHARSET
       Font.Color = 2105376
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -86,6 +90,7 @@ object MiniAudioDemoCenterForm: T_950_MiniAudioDemoCenter_Frm
       Font.CharSet = DEFAULT_CHARSET
       Font.Color = 8421504
       Font.Height = -16
+      Font.Quality = fqCleartypeNatural
       Font.Name = 'Segoe UI'
       Font.Style = []
       ParentFont = False
@@ -121,6 +126,7 @@ object MiniAudioDemoCenterForm: T_950_MiniAudioDemoCenter_Frm
     Font.CharSet = DEFAULT_CHARSET
     Font.Color = 2105376
     Font.Height = -21
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Segoe UI'
     Font.Style = [fsBold]
     ParentFont = False
@@ -146,6 +152,7 @@ object MiniAudioDemoCenterForm: T_950_MiniAudioDemoCenter_Frm
     Font.CharSet = DEFAULT_CHARSET
     Font.Color = 2105376
     Font.Height = -16
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Segoe UI'
     Font.Style = [fsBold]
     ParentFont = False

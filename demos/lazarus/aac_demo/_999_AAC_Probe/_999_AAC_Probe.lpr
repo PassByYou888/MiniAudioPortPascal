@@ -20,6 +20,7 @@ uses
   Interfaces, Forms, SysUtils,
   _999_AAC_Probe_Frm in '_999_AAC_Probe_Frm.pas' {_999_AAC_Probe_Form},
   _AAC_Demo_Common in '..\_AAC_Demo_Common.pas';
+{$R *.res}
 
 begin
   RequireDerivedFormResource := True;

@@ -22,6 +22,7 @@ uses
   Interfaces, Forms, SysUtils,
   _993_FLAC_LevelLab_Frm in '_993_FLAC_LevelLab_Frm.pas' {_993_FLAC_LevelLab_Form},
   _FLAC_Demo_Common in '..\_FLAC_Demo_Common.pas';
+{$R *.res}
 
 begin
   RequireDerivedFormResource := True;

@@ -20,6 +20,7 @@ uses
   Interfaces, Forms, SysUtils,
   _997_AAC_Encode_Frm in '_997_AAC_Encode_Frm.pas' {_997_AAC_Encode_Form},
   _AAC_Demo_Common in '..\_AAC_Demo_Common.pas';
+{$R *.res}
 
 begin
   RequireDerivedFormResource := True;

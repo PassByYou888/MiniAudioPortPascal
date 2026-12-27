@@ -19,6 +19,7 @@ uses
   Interfaces, Forms, SysUtils,
   _990_FLAC_HelloWorld_Frm in '_990_FLAC_HelloWorld_Frm.pas' {_990_FLAC_HelloWorld_Form},
   _FLAC_Demo_Common in '..\_FLAC_Demo_Common.pas';
+{$R *.res}
 
 begin
   RequireDerivedFormResource := True;

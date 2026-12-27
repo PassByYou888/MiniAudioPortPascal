@@ -10,6 +10,7 @@ object _991_FLAC_Encode_Form: T_991_FLAC_Encode_Form
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -16
+  Font.Quality = fqCleartypeNatural
   Font.Name = 'Segoe UI'
   Font.Style = []
   Position = poScreenCenter
@@ -22,6 +23,7 @@ object _991_FLAC_Encode_Form: T_991_FLAC_Encode_Form
     Height = 34
     Caption = 'Z.FLAC Encode Workbench'
     Font.Height = -24
+    Font.Quality = fqCleartypeNatural
     Font.Style = [fsBold]
     ParentFont = False
   end
@@ -136,6 +138,7 @@ object _991_FLAC_Encode_Form: T_991_FLAC_Encode_Form
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
     Font.Height = -16
+    Font.Quality = fqCleartypeNatural
     Font.Name = 'Consolas'
     Font.Style = []
     ParentFont = False

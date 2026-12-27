@@ -20,6 +20,7 @@ uses
   Interfaces, Forms, SysUtils,
   _990_Opus_Studio_Frm in '_990_Opus_Studio_Frm.pas' {_990_Opus_Studio_Form},
   _Opus_Demo_Common in '..\_Opus_Demo_Common.pas';
+{$R *.res}
 
 begin
   RequireDerivedFormResource := True;

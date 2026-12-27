@@ -22,6 +22,7 @@ uses
   Interfaces, Forms, SysUtils,
   _991_FLAC_Encode_Frm in '_991_FLAC_Encode_Frm.pas' {_991_FLAC_Encode_Form},
   _FLAC_Demo_Common in '..\_FLAC_Demo_Common.pas';
+{$R *.res}
 
 begin
   RequireDerivedFormResource := True;

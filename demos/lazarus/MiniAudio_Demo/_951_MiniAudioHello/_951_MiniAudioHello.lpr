@@ -28,6 +28,7 @@ uses
   Forms, LCLProc,
   _950_Kit,
   _951_MiniAudioHelloForm;
+{$R *.res}
 
 type
   { FPC only accepts a method here, not a plain procedure.  The handler also
@@ -61,6 +62,8 @@ end;
 var
   LLogger: TExcLogger;
 begin
+  RequireDerivedFormResource := True;
+  Application.Scaled := True;
   Application.Initialize;
   Application.Title := 'MiniAudio 951 - Hello World';
   LLogger := TExcLogger.Create;

@@ -19,6 +19,7 @@ uses
   Interfaces, Forms, SysUtils,
   _996_AAC_HelloWorld_Frm in '_996_AAC_HelloWorld_Frm.pas' {_996_AAC_HelloWorld_Form},
   _AAC_Demo_Common in '..\_AAC_Demo_Common.pas';
+{$R *.res}
 
 begin
   RequireDerivedFormResource := True;
