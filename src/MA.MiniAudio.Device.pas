@@ -556,7 +556,8 @@ begin
     FPlaybackRing := TmaPcmRingBuffer.Create(FNativeFormat, FNativeChannels,
       FNativeFramesPerPeriod * FPeriods + 8, FAllocationCallbacks);
   end;
-  if (FConfig.DeviceType and ma_device_type_capture) <> 0 then
+  if ((FConfig.DeviceType and ma_device_type_capture) <> 0) or
+    (FConfig.DeviceType = ma_device_type_loopback) then
   begin
     FCaptureConverter := TmaDataConverter.Create(FNativeFormat, FClientFormat,
       FNativeChannels, FClientChannels, FNativeRate, FClientRate,
@@ -670,7 +671,8 @@ begin
   end;
   if (FConfig.DeviceType and ma_device_type_playback) <> 0 then
     FillPlayback(FNativeFramesPerPeriod, False);
-  if (FConfig.DeviceType and ma_device_type_capture) <> 0 then
+  if ((FConfig.DeviceType and ma_device_type_capture) <> 0) or
+    (FConfig.DeviceType = ma_device_type_loopback) then
     DrainCapture(FNativeFramesPerPeriod, False);
 end;
 

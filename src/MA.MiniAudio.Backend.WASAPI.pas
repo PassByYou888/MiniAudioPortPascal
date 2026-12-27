@@ -40,6 +40,7 @@ type
   private
     FHost: TmaDeviceHost;
     FIsPlayback: Boolean;
+    FIsLoopback: Boolean;
     FEnumerator: IUnknown;
     FDevice: IUnknown;
     FClient: IUnknown;
@@ -136,6 +137,7 @@ const
   COINIT_MULTITHREADED_ = 0;
   AUDCLNT_SHAREMODE_SHARED = 0;
   AUDCLNT_STREAMFLAGS_EVENTCALLBACK = $00040000;
+  AUDCLNT_STREAMFLAGS_LOOPBACK      = $00020000;
   WAVE_FORMAT_IEEE_FLOAT_ = 3;
   WAVE_FORMAT_EXTENSIBLE_ = 65534;
   AUDCLNT_BUFFERFLAGS_SILENT = 2;
@@ -412,12 +414,14 @@ var
   closest: PWaveFormatEx;
   usedFormat: PWaveFormatEx;
   defaultPeriod, minPeriod, bufferDuration: Int64;
+  streamFlags: DWORD;
   deviceIdPtr: PWideChar;
   devIdWide: string;
   i, count: Integer;
 begin
   FHost := aHost;
   FIsPlayback := (aDescriptor.DeviceType and ma_device_type_playback) <> 0;
+  FIsLoopback := aDescriptor.DeviceType = ma_device_type_loopback;
   Result := MA_FAILED_TO_OPEN_BACKEND_DEVICE;
 
   if not EnsureEnumerator then
@@ -437,7 +441,7 @@ begin
   end;
   if device = nil then
   begin
-    if FIsPlayback then
+    if FIsPlayback or FIsLoopback then
       hr := enumerator.GetDefaultAudioEndpoint(eRender, eConsole, device)
     else
       hr := enumerator.GetDefaultAudioEndpoint(eCapture, eConsole, device);
@@ -491,7 +495,10 @@ begin
     aDescriptor.Periods := 8;
 
   bufferDuration := Int64(aDescriptor.PeriodSizeInFrames) * aDescriptor.Periods * REFTIMES_PER_SEC div aDescriptor.SampleRate;
-  hr := client.Initialize(AUDCLNT_SHAREMODE_SHARED, AUDCLNT_STREAMFLAGS_EVENTCALLBACK,
+  streamFlags := AUDCLNT_STREAMFLAGS_EVENTCALLBACK;
+  if FIsLoopback then
+    streamFlags := streamFlags or AUDCLNT_STREAMFLAGS_LOOPBACK;
+  hr := client.Initialize(AUDCLNT_SHAREMODE_SHARED, streamFlags,
     bufferDuration, 0, usedFormat, nil);
   if closest <> nil then
     CoTaskMemFree(closest);
@@ -661,6 +668,7 @@ var
   render: IAudioRenderClient;
   capture: IAudioCaptureClient;
   padding, writable, frames, flags, nextPacket: UINT;
+  remaining, chunk: UINT;
   data: PByte;
   got: ma_uint32;
   hr: HResult;
@@ -715,8 +723,29 @@ begin
       hr := capture.GetBuffer(data, frames, flags, pos, qpc);
       if hr <> MA_S_OK then
         Break;
-      if (frames > 0) and ((flags and AUDCLNT_BUFFERFLAGS_SILENT) = 0) and (data <> nil) then
-        FHost.BackendWriteFrames(data, frames, got);
+      if frames > 0 then
+      begin
+        if ((flags and AUDCLNT_BUFFERFLAGS_SILENT) = 0) and (data <> nil) then
+          FHost.BackendWriteFrames(data, frames, got)
+        else
+        begin
+          { Loopback and capture devices emit silent packets while the system
+            or microphone is quiet. Forward them as zero samples so the
+            capture clock keeps advancing; dropping them shortens recordings
+            and breaks A/V synchronisation. }
+          remaining := frames;
+          while remaining > 0 do
+          begin
+            if (FPeriodFrames > 0) and (remaining > FPeriodFrames) then
+              chunk := FPeriodFrames
+            else
+              chunk := remaining;
+            FillChar(PByte(FScratch)^, NativeUInt(chunk) * FChannels * 4, 0);
+            FHost.BackendWriteFrames(FScratch, chunk, got);
+            Dec(remaining, chunk);
+          end;
+        end;
+      end;
       capture.ReleaseBuffer(frames);
       if capture.GetNextPacketSize(nextPacket) <> MA_S_OK then
         Break;

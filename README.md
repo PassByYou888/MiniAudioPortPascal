@@ -34,6 +34,7 @@
 - **一站式 Pascal 音频栈**：在 `MA.MiniAudio.*` 的 MiniAudio Pascal API 之上，完整带入 `MA.MP3.*`、`MA.AAC.*`、`MA.FLAC.*`、`MA.Opus.*` 四个原生 Pascal 编解码库，以及 `MA.Sound` / `MA.Sound.MiniAudio` 高层声音适配层，可用于播放、采集、解码、编码、混音、空间音效和离线 PCM 渲染。
 - **保留 Z 体系强依赖风格**：基础框架源码随仓库一起发布，包括 `MA.Core`、`MA.Define.inc`、ZDB / ObjectData / MediaCenter 等支撑单元；不剥离、不改写依赖架构，只把原来的 `Z.*` 单元与 include 前缀统一重命名为 `MA.*`，结构与原 Z 体系保持同构，便于对照和移植。
 - **完整可编译的源码集**：`src/` 共 197 个文件 = 134 个 `.pas` + 59 个 `.inc` + 3 个 `.obj` + 1 个 `.s`。193 个 `Z.*` 源码 / include 已全部映射为 `MA.*`；`Z.MD5_32.obj`、`Z.MD5_64.obj` 与 `mp3_sse2_win64.obj` / `.s` 按链接原名保留。
+- **Windows 系统声音环回采集（WASAPI loopback）**：WASAPI 后端支持 `ma_device_type_loopback`，使用默认渲染端点加 `AUDCLNT_STREAMFLAGS_LOOPBACK` 实时采集系统正在播放的声音；系统静音或无声时仍向采集时钟补零样本，保证录屏 / 录屏视频的音画同步不缩短、不漂移。
 - **双编译器演示与真实截图**：31 个界面 demo（20 个 Lazarus/FPC + 11 个 Delphi）覆盖 MiniAudio、MP3、AAC、FLAC、Opus，统一由 `pmmake` 生成 / 重构工程；仓库附带每个 demo 对应的 31 张界面截图，全部在 `demos/screenshots/`，并统一展示在本文末尾。
 - **方便二次开发和 AI 接手**：原始母体的详细技术笔记收录在 `docs/`，`llms.txt` 提供面向大语言模型和自动化代理的仓库索引；`src/` 内部的单元前缀、include 和 demo 引用均已统一为 `MA.*`。
 
